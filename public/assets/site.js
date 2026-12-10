@@ -334,49 +334,9 @@
     });
   });
 
-  /* ---- web builds: typed URL + real screenshots when they exist ---- */
-  $$('[data-typer]').forEach(function (el) {
-    var list = JSON.parse(el.dataset.typer || '[]'), i = 0; if (reduce || !list.length) return;
-    function type(word, k) { el.textContent = word.slice(0, k); if (k < word.length) setTimeout(function () { type(word, k + 1); }, 70); else setTimeout(erase, 1800); }
-    function erase() { var w = el.textContent; if (w.length) { el.textContent = w.slice(0, -1); setTimeout(erase, 30); } else { i = (i + 1) % list.length; type(list[i], 1); } }
-    setTimeout(erase, 1400);
-  });
   $$('[data-shot]').forEach(function (el) {
     var im = new Image(); im.onload = function () { el.style.cssText += ";background:url(\"" + el.dataset.shot + "\") top center/cover"; el.classList.add('shot'); }; im.src = el.dataset.shot;
   });
-
-  /* ---- web builds: spray-paint cursor over dark sections ---- */
-  var spray = document.getElementById('spray');
-  if (spray && !reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    var ctx = spray.getContext('2d'), dots = [], dpr = Math.min(2, devicePixelRatio || 1), run = 0, lx = null, ly = null;
-    var COL = ['255,72,0', '2,170,180', '61,99,214'];
-    function size() { spray.width = innerWidth * dpr; spray.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    size(); addEventListener('resize', size);
-    var hue = 0;
-    document.addEventListener('pointermove', function (e) {
-      var t = e.target;
-      if (t.closest && t.closest('.card, input, textarea, .chips, .bw .scr, body.light')) { lx = null; return; }
-      var dx = lx === null ? 0 : e.clientX - lx, dy = ly === null ? 0 : e.clientY - ly, sp = Math.min(40, Math.hypot(dx, dy));
-      lx = e.clientX; ly = e.clientY; hue = (hue + sp / 260) % 3;
-      var col = COL[Math.floor(hue)], n = 6 + sp * .6;
-      for (var k = 0; k < n; k++) {
-        var a = Math.random() * 6.283, r = Math.pow(Math.random(), 1.8) * (10 + sp * .9);
-        dots.push({ x: e.clientX + Math.cos(a) * r, y: e.clientY + Math.sin(a) * r, s: Math.random() * 1.9 + .5, life: 1, c: col, vy: Math.random() * .25 });
-      }
-      if (dots.length > 2600) dots.splice(0, dots.length - 2600);
-      if (!run) run = requestAnimationFrame(draw);
-    });
-    function draw() {
-      ctx.clearRect(0, 0, innerWidth, innerHeight);
-      for (var i = dots.length - 1; i >= 0; i--) {
-        var d = dots[i]; d.life -= .012 + (1 - d.life) * .01; d.y += d.vy; d.s *= .997;   /* dissolve: fades, drips a hair, shrinks */
-        if (d.life <= 0) { dots.splice(i, 1); continue; }
-        ctx.fillStyle = 'rgba(' + d.c + ',' + (d.life * .85).toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(d.x, d.y, d.s, 0, 6.283); ctx.fill();
-      }
-      run = dots.length ? requestAnimationFrame(draw) : 0;
-    }
-  }
 
   /* ---- film pop-up: watch a client film without leaving the site ---- */
   var box;
