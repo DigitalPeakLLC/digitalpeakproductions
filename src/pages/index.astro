@@ -99,7 +99,7 @@ import Contact from '../components/Contact.astro'
     justify-content: center;
     gap: 8px clamp(16px, 2vw, 32px);
     font-family: var(--hd);
-    font-size: clamp(18px, 1.65vw, 25px);
+    font-size: clamp(17px, 1.55vw, 23px);
     line-height: 1.35;
     color: var(--w);
   }
@@ -114,6 +114,7 @@ import Contact from '../components/Contact.astro'
   .studio-credentials strong { color: var(--gold); }
   .studio-credentials li:nth-child(2) strong { color: var(--t2); }
   @media (min-width: 761px) {
+    .studio-credentials li:first-child { margin-inline-end: 28px; }
     .studio-credentials li + li::before {
       content: "";
       display: inline-block;
@@ -128,15 +129,15 @@ import Contact from '../components/Contact.astro'
     .studio-credentials { padding-block: 20px; }
     .studio-credentials ul {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(max-content, 1.16fr) minmax(0, 1fr);
       align-items: start;
-      gap: 16px;
+      gap: 16px 48px;
       font-size: 14px;
     }
     .studio-credentials strong {
       display: block;
       margin-bottom: 4px;
-      font-size: clamp(18px, 5.4vw, 28px);
+      font-size: clamp(17px, 5.1vw, 26px);
       line-height: 1.15;
     }
     .studio-credentials li:last-child {

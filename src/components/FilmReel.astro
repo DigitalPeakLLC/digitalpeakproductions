@@ -2,13 +2,13 @@
 interface Props { showDragCue?: boolean }
 const { showDragCue = false } = Astro.props
 ---
-{showDragCue && <p class="drag-cue">
+<p class:list={['drag-cue', { 'phone-cue': !showDragCue }]}>
   <svg aria-hidden="true" width="36" height="10" viewBox="0 0 36 10"><path d="M35 5H1m4-4L1 5l4 4" /></svg>
   Swipe to explore
   <svg aria-hidden="true" width="36" height="10" viewBox="0 0 36 10"><path d="M1 5h34m-4-4 4 4-4 4" /></svg>
-</p>}
+</p>
 <div class="wrap reel-container">
-  <div class="reelstage" style={showDragCue ? undefined : "margin-top:40px"}>
+  <div class="reelstage">
     <div class="reelwrap">
       <div class="reel" role="list" aria-label="Case studies"><slot /></div>
     </div>
@@ -26,4 +26,11 @@ const { showDragCue = false } = Astro.props
 <style>
   .drag-cue svg { fill: none; stroke: currentColor; }
   .drag-cue { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 40px 0 0.75rem; text-align: center; font-size: 0.8125rem; color: var(--m); }
+  @media (min-width: 601px) {
+    .phone-cue { display: none; }
+    .phone-cue + .reel-container .reelstage { margin-top: 40px; }
+  }
+  @media (max-width: 600px) {
+    .reelstage .reelnav { display: none; }
+  }
 </style>
