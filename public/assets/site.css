@@ -465,6 +465,7 @@ body.light .h1,body.light .h2{font-weight:600;letter-spacing:.02em}
 body.light .h1 em,body.light .h2 em{color:#0f7d84;font-weight:600}
 body.light .kick{color:#0f7d84}
 body.light .card{background:#fff}
+body.light .dp-form :is(label,.fl){color:var(--w);font-size:16px}
 body.light .field input{background:#fbfaf7;border-color:rgba(20,20,22,.18);color:#141416}
 body.light .chip{border-color:rgba(20,20,22,.2);color:#141416}
 body.light .chip[aria-pressed=true]{background:#141416;border-color:#141416;color:#fbfaf7}
