@@ -1,0 +1,56 @@
+---
+import OrganizationSchema from '../../components/OrganizationSchema.astro'
+import ProjectHero from '../../components/ProjectHero.astro'
+import NextProject from '../../components/NextProject.astro'
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import Tracking from '../../components/Tracking.astro'
+import SiteStyles from '../../components/SiteStyles.astro'
+
+const projectTitle = "Hyatt Centric South Beach"
+const contactHref = `/?project=${encodeURIComponent(projectTitle)}#contact`
+---
+<SiteLayout active="/work" {contactHref}>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyatt Centric South Beach Hotel Video Production Case Study | Digital Peak</title>
+<meta name="description" content="Hotel video production for Hyatt Centric South Beach in Miami: lifestyle films and ads that increased engagement and corporate clientele.">
+<link rel="canonical" href="https://digitalpeakproductions.com/project/hyatt">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Digital Peak Productions">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hyatt Centric South Beach Hotel Video Production Case Study | Digital Peak">
+<meta property="og:description" content="Hotel video production for Hyatt Centric South Beach in Miami: lifestyle films and ads that increased engagement and corporate clientele.">
+<meta property="og:url" content="https://digitalpeakproductions.com/project/hyatt">
+<meta property="og:image" content="https://i.vimeocdn.com/video/2017393913-8febfcbd316af98ed7053597368e20d72a44330e842082ad8e710bb43c7ddcfd-d_1280x720?r=pad">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hyatt Centric South Beach Hotel Video Production Case Study | Digital Peak">
+<meta name="twitter:description" content="Hotel video production for Hyatt Centric South Beach in Miami: lifestyle films and ads that increased engagement and corporate clientele.">
+<meta name="theme-color" content="#050506">
+<SiteStyles />
+<OrganizationSchema image="https://i.vimeocdn.com/video/2017393913-8febfcbd316af98ed7053597368e20d72a44330e842082ad8e710bb43c7ddcfd-d_1280x720?r=pad" />
+<script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Hyatt Centric South Beach", "about": "Luxury lifestyle content for a South Beach hotel that lifted engagement and corporate bookings.", "creator": {"@id": "https://digitalpeakproductions.com/#org"}, "url": "https://digitalpeakproductions.com/project/hyatt"}</script>
+<script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://digitalpeakproductions.com/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://digitalpeakproductions.com/work"}, {"@type": "ListItem", "position": 3, "name": "Hyatt Centric", "item": "https://digitalpeakproductions.com/project/hyatt"}]}</script>
+<Tracking />
+</Fragment>
+<main id="main">
+<ProjectHero
+  title={projectTitle}
+  category="Hospitality · 2025"
+  theme="l-pool"
+  poster="/media/hyatt-centric-south-beach-rooftop-pool-loop.webp"
+  deliverables={["Hero Film", "Room & Amenity Shorts", "Paid Social Cutdowns", "Lifestyle Photography"]}
+  filmUrl="https://player.vimeo.com/video/1085764023?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800"
+>
+  <Fragment slot="credit"> <span class="credit"><a href="https://www.isaacm.com/" target="_blank" rel="noopener">with Isaac Maiselman ↗</a></span></Fragment>
+</ProjectHero>
+<section class="sec"><div class="wrap cs-body">
+<article class="prose"><p style="font-size:22px;color:var(--w)">Hyatt Centric sells a neighborhood as much as a hotel. For their South Beach property we blended Hyatt's brand tone with Miami Beach energy: rooftop, rooms, dining and the street outside.</p><h2>The brief</h2><p>Show the hotel as the best way to experience South Beach, for leisure guests and for the corporate groups the property wanted more of.</p><h2>The approach</h2><p>Directed by Isaac Maiselman and shot by Digital Peak, the project followed our standard 4–6 week flow: pre-planning, a tight production window and two to three weeks of post.</p><p>We built a library of hero, room and lifestyle content cut for the website, paid social and the sales team.</p><h2>The result</h2><p>The new content drove a significant increase in engagement and a boost in corporate clientele, and it became the template for the hospitality work that followed.</p>
+<div class="gallery"><div class="ph wide" data-img="/images/hyatt-centric-south-beach-miami-rooftop-pool-hotel-film.webp" data-alt="Luxury lifestyle content for a South Beach hotel that lifted engagement and corporate bookings." role="img" aria-label="Luxury lifestyle content for a South Beach hotel that lifted engagement and corporate bookings."><span class="mtag">Photo · hyatt-centric-south-beach-miami-rooftop-pool-hotel-film.jpg</span></div><div class="loop l-pool" aria-hidden="true"><span class="mtag">Loop · Social cutdown · hyatt-centric-south-beach-rooftop-pool-cutdown-loop.mp4</span></div><div class="loop l-studio" aria-hidden="true"><span class="mtag">Loop · Behind the scenes · hyatt-centric-south-beach-rooftop-pool-bts-loop.mp4</span></div></div></article>
+<aside class="cs-side"><div class="card"><dl><div><dt>Client</dt><dd>Hyatt Centric</dd></div><div><dt>Category</dt><dd>Hospitality</dd></div><div><dt>Year</dt><dd>2025</dd></div><div><dt>Deliverables</dt><dd><ul style="margin:6px 0 0;padding-left:18px"><li>Hero Film</li><li>Room & Amenity Shorts</li><li>Paid Social Cutdowns</li><li>Lifestyle Photography</li></ul></dd></div></dl></div>
+<div class="card"><dl><div><dt>Director</dt><dd><a href=https://www.isaacm.com/ rel=noopener>Isaac Maiselman</a></dd></div><div><dt>Production company</dt><dd>Digital Peak Productions</dd></div><div><dt>Styling</dt><dd><a href=http://lynnserulla.com/ rel=noopener>Lynn Serulla</a></dd></div><div><dt>Post-production</dt><dd><a href=https://www.georgearietvideo.com/ rel=noopener>George Alexander</a></dd></div></dl></div><a class="btn solid" href={contactHref} style="width:100%">Make one like this</a></aside>
+</div></section>
+<NextProject href="/project/ecoflow" title="EcoFlow Trail Series" />
+
+</main>
+</SiteLayout>

@@ -1,0 +1,23 @@
+---
+import PlanShootLink from './PlanShootLink.astro'
+
+interface Props {
+  theme: string
+  poster: string
+  video?: string
+  backgroundVideo?: string
+  ctaLabel?: string
+}
+
+const { theme, poster, video, backgroundVideo, ctaLabel } = Astro.props
+---
+<section class="hero" aria-label="Introduction">
+  <div class:list={['loop', theme, 'has-media']} data-bg={poster} data-video={video} data-vbg={backgroundVideo} aria-hidden="true"></div>
+  <div class="fade" aria-hidden="true"></div>
+  <div class="curtain l" aria-hidden="true"></div>
+  <div class="curtain r" aria-hidden="true"></div>
+  <div class="hin">
+    <div><slot /></div>
+    <PlanShootLink label={ctaLabel} />
+  </div>
+</section>

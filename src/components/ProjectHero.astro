@@ -1,0 +1,22 @@
+---
+const { title, category, theme, poster, filmPoster = poster, backgroundVideo, deliverables, filmUrl, caption = title + " · the film" } = Astro.props
+---
+<section class="cs-hero">
+  <div class={`loop ${theme} has-media`} data-bg={poster} data-vbg={backgroundVideo} aria-hidden="true"></div>
+  <div class="wrap">
+    <a class="mono" href="/work" style="color:var(--m);text-decoration:none">← All work</a>
+    <span class="kick" style="margin-top:22px">{category}</span>
+    <h1 class="h1">{title}</h1>
+    <div class="chips-row">{deliverables.map((item: string) => <span>{item}</span>)}</div>
+  </div>
+</section>
+<section class="feat" aria-label={caption}>
+  <div class="wrap">
+    <div class={`vframe ${theme}`} data-bg={filmPoster}>
+      {filmUrl ? <button type="button" class="vplay" data-src={filmUrl} data-track={caption} aria-label={`Play ${caption}`}>
+        <span class="pbtn" aria-hidden="true"></span><span class="mono">Play the film</span>
+      </button> : <slot />}
+    </div>
+    <p class="vcap mono">{caption}<slot name="credit" /></p>
+  </div>
+</section>

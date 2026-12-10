@@ -1,0 +1,22 @@
+---
+import ContactDetails from './ContactDetails.astro'
+const { placeholder = 'e.g. Resort, e-bike brand, restaurant' } = Astro.props
+---
+<section class="sec" id="contact">
+<div class="wrap formwrap">
+<div><h2 class="h2">Tell us four things. <em>We'll take it from there.</em></h2><p class="lead" style="margin-top:20px">Landon or a producer will reach out within one business day with dates, a shot plan and pricing.</p>
+<ContactDetails /></div>
+<div class="card">
+<form class="dp-form" novalidate action="https://formsubmit.co/info@digitalpeakproductions.com" method="POST" data-q="How developed is your vision?">
+<div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="First and last…" required></div>
+<div class="field"><label for="f-contact">Best email or phone</label><input id="f-contact" name="contact" type="text" autocomplete="email" placeholder="So we can reach you…" required></div>
+<div class="field"><label for="f-prop">Business & location</label><input id="f-prop" name="property" type="text" placeholder={placeholder + "…"} required></div>
+<span class="fl" id="f-goal">How developed is your vision?</span>
+<div class="chips" role="group" aria-labelledby="f-goal"><button type="button" class="chip" aria-pressed="false" data-v="Just an idea">Just an idea</button><button type="button" class="chip" aria-pressed="false" data-v="Well thought out">Well thought out</button><button type="button" class="chip" aria-pressed="false" data-v="Storyboarded">Storyboarded</button><button type="button" class="chip" aria-pressed="false" data-v="Ready to shoot">Ready to shoot</button><button type="button" class="chip" aria-pressed="false" data-v="Post only: edit my footage">Post only: edit my footage</button><button type="button" class="chip" aria-pressed="false" data-v="Post only: color, sound &amp; finishing">Post only: color, sound &amp; finishing</button></div>
+<input type="hidden" name="goal" value="">
+<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit" class="btn solid submit">Book it</button>
+<p class="err" role="alert"></p>
+</form>
+<div class="ok" hidden tabindex="-1"><h3>You're on our call sheet.</h3><p>We'll reach out within one business day. Talk soon.</p></div>
+</div></div></section>

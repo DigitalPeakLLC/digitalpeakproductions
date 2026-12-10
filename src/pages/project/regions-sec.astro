@@ -1,0 +1,54 @@
+---
+import OrganizationSchema from '../../components/OrganizationSchema.astro'
+import ProjectHero from '../../components/ProjectHero.astro'
+import NextProject from '../../components/NextProject.astro'
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import Tracking from '../../components/Tracking.astro'
+import SiteStyles from '../../components/SiteStyles.astro'
+
+const projectTitle = "Regions Extra: Welcome to the SEC"
+const contactHref = `/?project=${encodeURIComponent(projectTitle)}#contact`
+---
+<SiteLayout active="/work" {contactHref}>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regions Extra: Welcome to the SEC on ESPN | Digital Peak Productions</title>
+<meta name="description" content="Digital Peak Productions shot and edited Regions Extra: Welcome to the SEC, an ESPN series introducing the conference&#x27;s new head coaches, including the Florida Gators&#x27; Jon Sumrall.">
+<link rel="canonical" href="https://digitalpeakproductions.com/project/regions-sec">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Digital Peak Productions">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Regions Extra: Welcome to the SEC on ESPN | Digital Peak Productions">
+<meta property="og:description" content="Digital Peak Productions shot and edited Regions Extra: Welcome to the SEC, an ESPN series introducing the conference&#x27;s new head coaches, including the Florida Gators&#x27; Jon Sumrall.">
+<meta property="og:url" content="https://digitalpeakproductions.com/project/regions-sec">
+<meta property="og:image" content="https://i.vimeocdn.com/video/2169428182-f8dfe9dbd9d9fcd3e976fbd78981a62e4500e3a0a4ce514f7a0f6b75b938eacf-d_1280x720?r=pad">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Regions Extra: Welcome to the SEC on ESPN | Digital Peak Productions">
+<meta name="twitter:description" content="Digital Peak Productions shot and edited Regions Extra: Welcome to the SEC, an ESPN series introducing the conference&#x27;s new head coaches, including the Florida Gators&#x27; Jon Sumrall.">
+<meta name="theme-color" content="#050506">
+<SiteStyles />
+<OrganizationSchema image="https://i.vimeocdn.com/video/2169428182-f8dfe9dbd9d9fcd3e976fbd78981a62e4500e3a0a4ce514f7a0f6b75b938eacf-d_1280x720?r=pad" />
+<script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Regions Extra: Welcome to the SEC", "about": "We shot and edited the whole series for ESPN, on the road with the SEC's new head coaches.", "creator": {"@id": "https://digitalpeakproductions.com/#org"}, "url": "https://digitalpeakproductions.com/project/regions-sec"}</script>
+<script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://digitalpeakproductions.com/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://digitalpeakproductions.com/work"}, {"@type": "ListItem", "position": 3, "name": "Regions × ESPN", "item": "https://digitalpeakproductions.com/project/regions-sec"}]}</script>
+<Tracking />
+</Fragment>
+<main id="main">
+<ProjectHero
+  title={projectTitle}
+  category="TV series · ESPN · 2026"
+  theme="l-bar"
+  poster="/media/regions-extra-welcome-to-the-sec-espn-jon-sumrall-loop.webp"
+  deliverables={["Full Series, Shot & Edited", "Multi-Camera Sit-Downs", "Travel Crew & Gear", "Broadcast Delivery"]}
+  filmUrl="https://player.vimeo.com/video/1201951792?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800"
+/>
+<section class="sec"><div class="wrap cs-body">
+<article class="prose"><p style="font-size:22px;color:var(--w)">Regions Extra: Welcome to the SEC introduced the conference's new head coaches to fans, and it premiered on ESPN. Digital Peak shot and edited the entire series.</p><h2>The series</h2><p>Each episode sits down with a new SEC head coach on his home turf, hosted by Peter Burns and Chris Doering. The Florida Gators episode with Jon Sumrall, featured here, is a good place to start.</p><h2>One crew, every campus</h2><p>We traveled as one team with the whole kit: cinema cameras, lighting, audio and drones. Fly in, build the interview set on campus, capture the coach and the place, pack out and hit the next stop.</p><p>Same crew at every stop means every episode looks and sounds like the same show, no matter whose stadium we were standing in.</p><h2>Tight timelines</h2><p>Network dates don't move. We turned each shoot into a finished, broadcast-ready episode on a compressed schedule, so the series hit ESPN on time, every time.</p>
+<div class="gallery"><div class="ph wide" data-img="/images/regions-extra-welcome-to-the-sec-espn-series.webp" data-alt="We shot and edited the whole series for ESPN, on the road with the SEC&#x27;s new head coaches." role="img" aria-label="We shot and edited the whole series for ESPN, on the road with the SEC&#x27;s new head coaches."><span class="mtag">Photo · regions-extra-welcome-to-the-sec-espn-series.jpg</span></div><div class="loop l-bar" aria-hidden="true"><span class="mtag">Loop · Social cutdown · regions-extra-welcome-to-the-sec-espn-jon-sumrall-cutdown-loop.mp4</span></div><div class="loop l-studio" aria-hidden="true"><span class="mtag">Loop · Behind the scenes · regions-extra-welcome-to-the-sec-espn-jon-sumrall-bts-loop.mp4</span></div></div></article>
+<aside class="cs-side"><div class="card"><dl><div><dt>Client</dt><dd>Regions × ESPN</dd></div><div><dt>Category</dt><dd>TV series · ESPN</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Deliverables</dt><dd><ul style="margin:6px 0 0;padding-left:18px"><li>Full Series, Shot & Edited</li><li>Multi-Camera Sit-Downs</li><li>Travel Crew & Gear</li><li>Broadcast Delivery</li></ul></dd></div></dl></div>
+<div class="card"><dl><div><dt>Production company</dt><dd>Digital Peak Productions</dd></div><div><dt>Presented by</dt><dd>Regions Bank</dd></div><div><dt>Network</dt><dd>ESPN</dd></div><div><dt>Hosts</dt><dd>Peter Burns & Chris Doering</dd></div></dl></div><a class="btn solid" href={contactHref} style="width:100%">Make one like this</a></aside>
+</div></section>
+<NextProject href="/project/florida-credit-union" title="Florida Credit Union" />
+
+</main>
+</SiteLayout>

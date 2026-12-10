@@ -1,0 +1,15 @@
+---
+const { active, light, contactHref } = Astro.props
+---
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+<a class="logo" href="/" aria-label="Digital Peak Productions home"><img src={light ? "/assets/logo-black.png" : "/assets/logo-white.png"} alt="Digital Peak" width="241" height="14"></a>
+<nav class="menu" aria-label="Main">
+<a href="/work" aria-current={active === "/work" ? "page" : undefined}>Our Work</a><a href="/about-us" aria-current={active === "/about-us" ? "page" : undefined}>The Team</a><a href="/blog" aria-current={active === "/blog" ? "page" : undefined}>Blog</a>
+<a class="btn solid" href={contactHref}>Book It</a>
+</nav>
+<button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+</div></header>
+<nav class="mnav" id="mnav" inert aria-label="Mobile">
+<a href="/">Home</a><a href="/work" aria-current={active === "/work" ? "page" : undefined}>Our Work</a><a href="/about-us" aria-current={active === "/about-us" ? "page" : undefined}>The Team</a><a href="/blog" aria-current={active === "/blog" ? "page" : undefined}>Blog</a><a href={contactHref}>Book It</a>
+</nav>

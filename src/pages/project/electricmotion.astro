@@ -1,0 +1,55 @@
+---
+import OrganizationSchema from '../../components/OrganizationSchema.astro'
+import ProjectHero from '../../components/ProjectHero.astro'
+import NextProject from '../../components/NextProject.astro'
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import Tracking from '../../components/Tracking.astro'
+import SiteStyles from '../../components/SiteStyles.astro'
+
+const projectTitle = "Electric Motion: launching the Escape"
+const contactHref = `/?project=${encodeURIComponent(projectTitle)}#contact`
+---
+<SiteLayout active="/work" {contactHref}>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electric Motion E-Bike Launch Video Production Case Study | Digital Peak</title>
+<meta name="description" content="Studio video production for Electric Motion&#x27;s Escape e-bike: sliders, macro and probe lenses, VO and 10+ micro-content cuts for Amazon and social ads.">
+<link rel="canonical" href="https://digitalpeakproductions.com/project/electricmotion">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Digital Peak Productions">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Electric Motion E-Bike Launch Video Production Case Study | Digital Peak">
+<meta property="og:description" content="Studio video production for Electric Motion&#x27;s Escape e-bike: sliders, macro and probe lenses, VO and 10+ micro-content cuts for Amazon and social ads.">
+<meta property="og:url" content="https://digitalpeakproductions.com/project/electricmotion">
+<meta property="og:image" content="https://i.vimeocdn.com/video/2017498297-0a568c6943808b02baa03affb727d00abd85f69081dcce47c4718627bd84e60b-d_1280x720?r=pad">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Electric Motion E-Bike Launch Video Production Case Study | Digital Peak">
+<meta name="twitter:description" content="Studio video production for Electric Motion&#x27;s Escape e-bike: sliders, macro and probe lenses, VO and 10+ micro-content cuts for Amazon and social ads.">
+<meta name="theme-color" content="#050506">
+<SiteStyles />
+<OrganizationSchema image="https://i.vimeocdn.com/video/2017498297-0a568c6943808b02baa03affb727d00abd85f69081dcce47c4718627bd84e60b-d_1280x720?r=pad" />
+<script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Electric Motion: launching the Escape", "about": "A studio launch for the Escape e-bike, repurposed into 10+ ads for Amazon and social.", "creator": {"@id": "https://digitalpeakproductions.com/#org"}, "url": "https://digitalpeakproductions.com/project/electricmotion"}</script>
+<script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://digitalpeakproductions.com/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://digitalpeakproductions.com/work"}, {"@type": "ListItem", "position": 3, "name": "Electric Motion", "item": "https://digitalpeakproductions.com/project/electricmotion"}]}</script>
+<Tracking />
+</Fragment>
+<main id="main">
+<ProjectHero
+  title={projectTitle}
+  category="Social advertising · 2025"
+  theme="l-studio"
+  poster="https://i.vimeocdn.com/video/2017498297-0a568c6943808b02baa03affb727d00abd85f69081dcce47c4718627bd84e60b-d_960x540?r=pad"
+  filmPoster="https://i.vimeocdn.com/video/2017498297-0a568c6943808b02baa03affb727d00abd85f69081dcce47c4718627bd84e60b-d_1280x720?r=pad"
+  deliverables={["Launch Film", "10+ Micro-Content Cuts", "Studio Product Photography"]}
+  filmUrl="https://player.vimeo.com/video/1085849359?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800"
+/>
+<section class="sec"><div class="wrap cs-body">
+<article class="prose"><p style="font-size:22px;color:var(--w)">Electric Motion was bringing the Escape to the American market and needed launch content that made the build quality obvious in a two-second scroll.</p><h2>In the studio</h2><p>We built the base layer in the studio with sliders, macro and probe lenses, getting in close enough to show off the finish and engineering of the bike.</p><h2>Sound and story</h2><p>A final layer of sound design and voiceover brought the piece to life.</p><h2>Built to be repurposed</h2><p>The hero spot was repurposed into more than ten pieces of micro-content, and it became a standout performer on Amazon and other online retailers.</p>
+<div class="gallery"><div class="ph wide" data-img="/images/electric-motion-escape-electric-bike-macro-studio-launch-film.webp" data-alt="A studio launch for the Escape e-bike, repurposed into 10+ ads for Amazon and social." role="img" aria-label="A studio launch for the Escape e-bike, repurposed into 10+ ads for Amazon and social."><span class="mtag">Photo · electric-motion-escape-electric-bike-macro-studio-launch-film.jpg</span></div><div class="loop l-studio" aria-hidden="true"><span class="mtag">Loop · Social cutdown · electric-motion-escape-ebike-macro-studio-cutdown-loop.mp4</span></div><div class="loop l-studio" aria-hidden="true"><span class="mtag">Loop · Behind the scenes · electric-motion-escape-ebike-macro-studio-bts-loop.mp4</span></div></div></article>
+<aside class="cs-side"><div class="card"><dl><div><dt>Client</dt><dd>Electric Motion</dd></div><div><dt>Category</dt><dd>Social advertising</dd></div><div><dt>Year</dt><dd>2025</dd></div><div><dt>Deliverables</dt><dd><ul style="margin:6px 0 0;padding-left:18px"><li>Launch Film</li><li>10+ Micro-Content Cuts</li><li>Studio Product Photography</li></ul></dd></div></dl></div>
+<div class="card"><dl><div><dt>Production company</dt><dd>Digital Peak Productions</dd></div></dl></div><a class="btn solid" href={contactHref} style="width:100%">Make one like this</a></aside>
+</div></section>
+<NextProject href="/project/lungtank" title="LungTank" />
+
+</main>
+</SiteLayout>

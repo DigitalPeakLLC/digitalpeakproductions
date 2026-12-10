@@ -1,0 +1,104 @@
+---
+import SocialIcon from "./SocialIcon.astro"
+import ContactIcon from "./ContactIcon.astro"
+const { light, contactHref } = Astro.props
+const services = [
+  { href: '/hospitality', label: 'Hospitality' },
+  { href: '/transport', label: 'E-Transport' },
+  { href: '/watersports', label: 'Watersports' },
+  { href: '/realestate', label: 'Real Estate' },
+  { href: '/weddings', label: 'Weddings' },
+  { href: '/heykeywest', label: 'Florida Keys' },
+  { href: '/website', label: 'Web Build' },
+]
+---
+<footer class="foot">
+<div class="wrap">
+<div class="fgrid">
+  <div class="footer-brand">
+    <a class="logo" href="/" aria-label="Digital Peak Productions home"><img src={light ? "/assets/logo-black.png" : "/assets/logo-white.png"} alt="Digital Peak" width="241" height="14"></a>
+    <button type="button" class="egg" data-trust aria-label="Who trusts us"><span></span><span></span><span></span></button>
+    <span class="footer-location"><span class="location-label">Key West, Florida<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="var(--o)" stroke-width="0.5" stroke-dasharray="3 6" stroke-linecap="round" stroke-opacity="0.75" vector-effect="non-scaling-stroke" /></svg></span></span>
+    <span class="footer-keys" aria-hidden="true"></span>
+  </div>
+  <div class="footer-service-directory">
+    <h4>Services</h4>
+    <ul>{services.map(({ href, label }) => <li><a {href}>{label}</a></li>)}</ul>
+  </div>
+  <div class="footer-contact">
+    <h4>Contact</h4>
+    <ul>
+      <li><a href="mailto:info@digitalpeakproductions.com">
+        <ContactIcon name="email" />
+        <span class="footer-desktop">info@digitalpeakproductions.com</span><span class="footer-mobile">Email</span></a></li>
+      <li><a href="tel:+13057673465">
+        <ContactIcon name="phone" />
+        <span class="footer-desktop">(305) 767-3465</span><span class="footer-mobile">Call</span></a></li>
+      <li><a href="https://www.instagram.com/digitalpeakproductions/" rel="noopener">
+        <svg class="contact-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+        Instagram</a></li>
+      <li class="footer-desktop"><a href="https://www.facebook.com/DigitalPeakLLC/" rel="noopener">
+        <SocialIcon name="facebook" />
+        Facebook</a></li>
+      <li class="footer-desktop"><a href="https://www.linkedin.com/in/landonjoness" rel="noopener">
+        <SocialIcon name="linkedin" />
+        LinkedIn</a></li>
+      {contactHref !== '#contact' && <li class="footer-booking"><a class="btn solid" href={contactHref}>Book a shoot</a></li>}
+    </ul>
+  </div>
+  <nav class="footer-studio" aria-label="Studio">
+    <h4>Studio</h4>
+    <ul>
+      <li><a href="/work">Our work</a></li>
+      <li><a href="/about-us">The team</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li class="footer-desktop"><a href="/privacy">Privacy policy</a></li>
+    </ul>
+  </nav>
+  <details class="footer-mobile footer-services">
+    <summary>Services</summary>
+    <ul>{services.map(({ href, label }) => <li><a {href}>{label}</a></li>)}</ul>
+  </details>
+</div>
+<div class="fbot">
+  <span>© <span data-year>2026</span> Digital Peak Productions LLC</span>
+  <span class="footer-desktop">Emmy Award · VisitFL “The Henry” · FAA Part 107 certified</span>
+  <a class="footer-mobile" href="/privacy">Privacy</a>
+</div>
+</div></footer>
+<dialog class="trust" id="trust" aria-label="Trusted by">
+<button type="button" class="x" aria-label="Close">×</button>
+<span class="kick o" style="text-align:center">You found it</span>
+<img loading="lazy" decoding="async" src="/images/digital-peak-productions-client-logo-wall-marriott-hyatt-ecoflow-2026.webp" alt="Brands that trust Digital Peak Productions, including WeGym, EcoFlow, Bad Birdie, JW Marriott, Renaissance Hotels, Hyatt, Afimilk, Airhead, LungTank, Regions, HeyBike, Race World Offshore, Vice, USA Today, Bloomberg, the National Marine Sanctuary Foundation, Florida Credit Union and Captains for Clean Water" loading="lazy">
+<a class="btn solid" href={contactHref} data-close>Join them</a>
+</dialog>
+
+<style>
+  @media (min-width: 901px) {
+    .footer-brand { --map-gap: 48px; }
+    .footer-keys {
+      grid-column: 1 / -1;
+      width: min(100%, 320px);
+      position: relative;
+      aspect-ratio: 314 / 139;
+      margin-top: var(--map-gap);
+      background: url('/assets/florida-keys.svg?v=4') left center / contain no-repeat;
+    }
+    .footer-location {
+      width: min(100%, 320px);
+      container-type: inline-size;
+    }
+    .location-label { position: relative; display: inline-block; }
+    .location-label svg {
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 6px);
+      width: calc(41.7325cqw - 50%);
+      height: calc(39.0223cqw + var(--map-gap) - 6px);
+      overflow: visible;
+    }
+  }
+  @media (max-width: 900px) {
+    .footer-keys, .location-label svg { display: none; }
+  }
+</style>

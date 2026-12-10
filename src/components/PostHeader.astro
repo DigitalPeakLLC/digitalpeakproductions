@@ -1,0 +1,11 @@
+---
+const { title, category, date, readTime, author = "Landon Jones" } = Astro.props
+---
+<header class="post-head">
+  <div class="wrap">
+    <a class="mono" href="/blog" style="color:var(--m);text-decoration:none">← The Digital Peak blog</a>
+    <span class="kick" style="margin-top:22px">{category}</span>
+    <h1 class="h1">{title}</h1>
+    <div class="post-meta mono"><span>{date}</span><span>{readTime}</span><span>By {author}</span></div>
+  </div>
+</header>

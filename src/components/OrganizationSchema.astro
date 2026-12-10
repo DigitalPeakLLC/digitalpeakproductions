@@ -1,0 +1,42 @@
+---
+const { image = "https://digitalpeakproductions.com/images/digital-peak-productions-showreel-cover-key-west-video-production.jpg" } = Astro.props
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://digitalpeakproductions.com/#org",
+  "name": "Digital Peak Productions",
+  "url": "https://digitalpeakproductions.com/",
+  "logo": "https://digitalpeakproductions.com/images/digital-peak-productions-logo-white.png",
+  "description": "Emmy Award-winning video production and photography for hotels, resorts and brands. Based in Key West, Florida.",
+  "email": "info@digitalpeakproductions.com",
+  "telephone": "+13057673465",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Key West",
+    "addressRegion": "FL",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    "Florida Keys",
+    "Key West",
+    "Florida",
+    "United States",
+    "Caribbean"
+  ],
+  "founder": {
+    "@type": "Person",
+    "name": "Landon Jones"
+  },
+  "award": [
+    "Emmy Award",
+    "VisitFL “The Henry”"
+  ],
+  "sameAs": [
+    "https://www.facebook.com/DigitalPeakLLC/",
+    "https://www.instagram.com/digitalpeakproductions/",
+    "https://www.linkedin.com/in/landonjoness"
+  ],
+  image,
+}
+---
+<script type="application/ld+json" set:html={JSON.stringify(organization).replaceAll("<", "\\u003c")} />

@@ -1,0 +1,9 @@
+---
+const { href, title } = Astro.props
+---
+<div class="wrap">
+  <a class="nextproj" href={href}>
+    <span><span class="mono">Next project</span><b>{title}</b></span>
+    <span aria-hidden="true">→</span>
+  </a>
+</div>

@@ -1,0 +1,18 @@
+---
+import PostCard from './PostCard.astro'
+import type posts from '../data/post-cards.json'
+
+interface Props {
+  links: (keyof typeof posts)[]
+}
+
+const { links } = Astro.props
+---
+<section class="sec">
+  <div class="wrap">
+    <div class="sh">
+      <div><h2 class="h2">More from the blog.</h2></div>
+    </div>
+    <div class="posts">{links.map(href => <PostCard {href} />)}</div>
+  </div>
+</section>

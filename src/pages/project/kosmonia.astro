@@ -1,0 +1,55 @@
+---
+import OrganizationSchema from '../../components/OrganizationSchema.astro'
+import ProjectHero from '../../components/ProjectHero.astro'
+import NextProject from '../../components/NextProject.astro'
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import Tracking from '../../components/Tracking.astro'
+import SiteStyles from '../../components/SiteStyles.astro'
+
+const projectTitle = "Kosmonia: Reflections that sell"
+const contactHref = `/?project=${encodeURIComponent(projectTitle)}#contact`
+---
+<SiteLayout active="/work" {contactHref}>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kosmonia Luxury Mirror Product Video Case Study | Digital Peak</title>
+<meta name="description" content="Product and social ad production for Kosmonia&#x27;s luxury mirrors: a combined brand ad and talent-led spots built for a global audience, finished ahead of schedule and under budget.">
+<link rel="canonical" href="https://digitalpeakproductions.com/project/kosmonia">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Digital Peak Productions">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kosmonia Luxury Mirror Product Video Case Study | Digital Peak">
+<meta property="og:description" content="Product and social ad production for Kosmonia&#x27;s luxury mirrors: a combined brand ad and talent-led spots built for a global audience, finished ahead of schedule and under budget.">
+<meta property="og:url" content="https://digitalpeakproductions.com/project/kosmonia">
+<meta property="og:image" content="https://i.vimeocdn.com/video/2017465490-ef9c897e8c497d39654d250d72b8434d5b2bebd58e5a35ab5d61e0afde59c1b0-d_1280x720?r=pad">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kosmonia Luxury Mirror Product Video Case Study | Digital Peak">
+<meta name="twitter:description" content="Product and social ad production for Kosmonia&#x27;s luxury mirrors: a combined brand ad and talent-led spots built for a global audience, finished ahead of schedule and under budget.">
+<meta name="theme-color" content="#050506">
+<SiteStyles />
+<OrganizationSchema image="https://i.vimeocdn.com/video/2017465490-ef9c897e8c497d39654d250d72b8434d5b2bebd58e5a35ab5d61e0afde59c1b0-d_1280x720?r=pad" />
+<script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Kosmonia: Reflections that sell", "about": "Social ads that sell a luxury mirror brand worldwide, delivered ahead of schedule and under budget.", "creator": {"@id": "https://digitalpeakproductions.com/#org"}, "url": "https://digitalpeakproductions.com/project/kosmonia"}</script>
+<script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://digitalpeakproductions.com/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://digitalpeakproductions.com/work"}, {"@type": "ListItem", "position": 3, "name": "Kosmonia", "item": "https://digitalpeakproductions.com/project/kosmonia"}]}</script>
+<Tracking />
+</Fragment>
+<main id="main">
+<ProjectHero
+  title={projectTitle}
+  category="Product · luxury mirrors · 2024"
+  theme="l-room"
+  poster="https://i.vimeocdn.com/video/2017465490-ef9c897e8c497d39654d250d72b8434d5b2bebd58e5a35ab5d61e0afde59c1b0-d_960x540?r=pad"
+  filmPoster="https://i.vimeocdn.com/video/2017465490-ef9c897e8c497d39654d250d72b8434d5b2bebd58e5a35ab5d61e0afde59c1b0-d_1280x720?r=pad"
+  deliverables={["Combined Brand Ad", "Talent-Led Social Spots", "International Versions"]}
+  filmUrl="https://player.vimeo.com/video/1085813656?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800"
+/>
+<section class="sec"><div class="wrap cs-body">
+<article class="prose"><p style="font-size:22px;color:var(--w)">Kosmonia makes luxury mirrors. They asked us to turn a reflection into a story, and to make it work for social audiences from New York to Shanghai.</p><h2>The brief</h2><p>Redefine how luxury mirrors are sold online: elegant, aspirational and built for the scroll, with versions ready for international markets.</p><h2>The work</h2><p>We built a combined brand ad plus talent-led spots like “Conquer with Jess” and “Madi's Morning Glow,” each showing the mirror as part of a daily ritual, not just a product on a wall.</p><h2>The result</h2><p>Careful planning and a tight shoot meant the project finished ahead of schedule and under budget, with a library of social ads ready to run worldwide.</p>
+<div class="gallery"><div class="ph wide" data-img="/images/kosmonia-luxury-mirror-product-social-ad.webp" data-alt="Social ads that sell a luxury mirror brand worldwide, delivered ahead of schedule and under budget." role="img" aria-label="Social ads that sell a luxury mirror brand worldwide, delivered ahead of schedule and under budget."><span class="mtag">Photo · kosmonia-luxury-mirror-product-social-ad.jpg</span></div><div class="loop l-room" aria-hidden="true"><span class="mtag">Loop · Social cutdown · kosmonia-luxury-mirror-social-ad-cutdown-loop.mp4</span></div><div class="loop l-studio" aria-hidden="true"><span class="mtag">Loop · Behind the scenes · kosmonia-luxury-mirror-social-ad-bts-loop.mp4</span></div></div></article>
+<aside class="cs-side"><div class="card"><dl><div><dt>Client</dt><dd>Kosmonia</dd></div><div><dt>Category</dt><dd>Product · luxury mirrors</dd></div><div><dt>Year</dt><dd>2024</dd></div><div><dt>Deliverables</dt><dd><ul style="margin:6px 0 0;padding-left:18px"><li>Combined Brand Ad</li><li>Talent-Led Social Spots</li><li>International Versions</li></ul></dd></div></dl></div>
+<div class="card"><dl><div><dt>Production company</dt><dd>Digital Peak Productions</dd></div></dl></div><a class="btn solid" href={contactHref} style="width:100%">Make one like this</a></aside>
+</div></section>
+<NextProject href="/project/bad-birdie" title="Bad Birdie · Troon Caddie Open" />
+
+</main>
+</SiteLayout>

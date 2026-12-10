@@ -1,0 +1,17 @@
+---
+import ContactIcon from './ContactIcon.astro'
+---
+<div class="contacts">
+  <a href="mailto:info@digitalpeakproductions.com">
+    <ContactIcon name="email" />info@digitalpeakproductions.com
+  </a>
+  <a href="tel:+13057673465">
+    <ContactIcon name="phone" />
+    <span><small>Call or text</small> <strong>(305) 767-3465</strong></span>
+  </a>
+</div>
+
+<style>
+  small { display: block; color: var(--m); font-size: 14px; font-weight: 500; }
+  strong { white-space: nowrap; }
+</style>

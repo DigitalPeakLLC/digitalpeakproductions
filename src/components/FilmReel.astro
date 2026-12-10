@@ -1,0 +1,29 @@
+---
+interface Props { showDragCue?: boolean }
+const { showDragCue = false } = Astro.props
+---
+{showDragCue && <p class="drag-cue">
+  <svg aria-hidden="true" width="36" height="10" viewBox="0 0 36 10"><path d="M35 5H1m4-4L1 5l4 4" /></svg>
+  Swipe to explore
+  <svg aria-hidden="true" width="36" height="10" viewBox="0 0 36 10"><path d="M1 5h34m-4-4 4 4-4 4" /></svg>
+</p>}
+<div class="wrap reel-container">
+  <div class="reelstage" style={showDragCue ? undefined : "margin-top:40px"}>
+    <div class="reelwrap">
+      <div class="reel" role="list" aria-label="Case studies"><slot /></div>
+    </div>
+    <div class="reelnav">
+      <button type="button" data-dir="prev" aria-label="Previous project">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+      </button>
+      <button type="button" data-dir="next" aria-label="Next project">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .drag-cue svg { fill: none; stroke: currentColor; }
+  .drag-cue { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 40px 0 0.75rem; text-align: center; font-size: 0.8125rem; color: var(--m); }
+</style>

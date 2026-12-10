@@ -1,0 +1,15 @@
+---
+import posts from '../data/post-cards.json'
+const { href } = Astro.props as { href: keyof typeof posts }
+const { image, alt, imageLabel, meta, title } = posts[href]
+---
+<a class="post" href={href}>
+  <div class="ph " data-img={image} data-alt={alt} role="img" aria-label={alt}>
+    <span class="mtag">{imageLabel}</span>
+  </div>
+  <div class="pb">
+    <span class="mono">{meta}</span>
+    <h3>{title}</h3>
+    <span class="more">Read →</span>
+  </div>
+</a>
