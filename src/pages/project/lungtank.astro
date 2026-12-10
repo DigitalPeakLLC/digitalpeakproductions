@@ -1,4 +1,5 @@
 ---
+import Testimonial from '../../components/Testimonial.astro'
 import OrganizationSchema from '../../components/OrganizationSchema.astro'
 import ProjectHero from '../../components/ProjectHero.astro'
 import NextProject from '../../components/NextProject.astro'
@@ -39,15 +40,15 @@ const contactHref = `/?project=${encodeURIComponent(projectTitle)}#contact`
   category="Social advertising · 2024"
   theme="l-sea"
   poster="/media/lungtank-underwater-breathing-key-west-reef-loop.webp"
-  deliverables={["Social Ad Suite", "Underwater & Aerial Library", "Website Content"]}
+  summary="Social ads filmed above and below the water in Key West."
   filmUrl="https://player.vimeo.com/video/1085792622?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800"
   backgroundVideo="1085792622"
 />
 <section class="sec"><div class="wrap cs-body">
-<article class="prose"><p style="font-size:22px;color:var(--w)">LungTank, the Australian underwater breathing-tank brand, came to Key West for social ads that show what the product feels like in the water.</p><h2>Below the surface</h2><p>Landon and George worked the reefs with underwater housings and GoPros, chasing the color and detail of Key West's marine life while keeping the product the hero of every frame.</p><h2>Above it</h2><p>Drones added scale and context, so the ads move between the open water and an intimate underwater point of view.</p><h2>The cut</h2><p>In post we edited, graded and tailored each ad to its platform, built to spark curiosity and drive action.</p><figure class="quote" style="margin:40px 0"><p>They had ideas we had never even thought about. It brought new life to our site and ads.</p><cite>— LungTank</cite></figure>
+<article class="prose"><p style="font-size:22px;color:var(--w)">LungTank, the Australian underwater breathing-tank brand, came to Key West for social ads that show what the product feels like in the water.</p><h2>Below the surface</h2><p>Landon and George worked the reefs with underwater housings and GoPros, chasing the color and detail of Key West's marine life while keeping the product the hero of every frame.</p><h2>Above it</h2><p>Drones added scale and context, so the ads move between the open water and an intimate underwater point of view.</p><h2>The cut</h2><p>In post we edited, graded and tailored each ad to its platform, built to spark curiosity and drive action.</p><Testimonial author="LungTank">They had ideas we had never even thought about. It brought new life to our site and ads.</Testimonial>
 <div class="gallery"><div class="ph wide" data-img="/images/lungtank-diver-breathing-from-mini-dive-tank-underwater-key-west.webp" data-alt="Underwater and aerial social ads for an Australian dive-tech brand, shot in Key West." role="img" aria-label="Underwater and aerial social ads for an Australian dive-tech brand, shot in Key West."><span class="mtag">Photo · lungtank-diver-breathing-from-mini-dive-tank-underwater-key-west.jpg</span></div><div class="loop l-sea" aria-hidden="true"><span class="mtag">Loop · Social cutdown · lungtank-underwater-breathing-key-west-reef-cutdown-loop.mp4</span></div><div class="loop l-studio" aria-hidden="true"><span class="mtag">Loop · Behind the scenes · lungtank-underwater-breathing-key-west-reef-bts-loop.mp4</span></div></div></article>
 <aside class="cs-side"><div class="card"><dl><div><dt>Client</dt><dd>LungTank</dd></div><div><dt>Category</dt><dd>Social advertising</dd></div><div><dt>Year</dt><dd>2024</dd></div><div><dt>Deliverables</dt><dd><ul style="margin:6px 0 0;padding-left:18px"><li>Social Ad Suite</li><li>Underwater & Aerial Library</li><li>Website Content</li></ul></dd></div></dl></div>
-<div class="card"><dl><div><dt>Production company</dt><dd>Digital Peak Productions</dd></div><div><dt>Underwater & aerial</dt><dd>Landon Jones & George Alexander</dd></div></dl></div><a class="btn line" href="https://lungtank.com/" rel="noopener" style="width:100%">See the content live</a><a class="btn solid" href={contactHref} style="width:100%">Make one like this</a></aside>
+<div class="card"><dl><div><dt>Production company</dt><dd>Digital Peak Productions</dd></div><div><dt>Underwater & aerial</dt><dd>Landon Jones & George Alexander</dd></div></dl></div><a class="btn line" href="https://lungtank.com/" rel="noopener" style="width:100%" target="_blank">See the content live</a><a class="btn solid" href={contactHref} style="width:100%">Make one like this</a></aside>
 </div></section>
 <NextProject href="/project/clark-university" title="Clark University · TechQuest" />
 

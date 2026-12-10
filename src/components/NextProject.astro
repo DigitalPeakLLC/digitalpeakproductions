@@ -1,9 +1,39 @@
 ---
 const { href, title } = Astro.props
 ---
-<div class="wrap">
-  <a class="nextproj" href={href}>
-    <span><span class="mono">Next project</span><b>{title}</b></span>
-    <span aria-hidden="true">→</span>
-  </a>
-</div>
+<nav class="wrap project-nav" aria-label="Project navigation">
+  <div class="project-links">
+    <a class="all-work" href="/work"><span aria-hidden="true">←</span> Back to all work</a>
+    <a class="nextproj" href={href}>
+      <span><span class="mono">Next project</span><b>{title}</b></span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</nav>
+
+<style>
+  .project-nav { margin-bottom: clamp(28px, 4vw, 56px); }
+  .project-links {
+    display: grid;
+    grid-template-columns: minmax(80px, 1fr) minmax(0, 4fr);
+    background: rgb(16 44 48 / 42%);
+    border-radius: 12px;
+  }
+  .all-work {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 16px clamp(10px, 1.5vw, 20px);
+    background: var(--k2);
+    border-radius: 12px 0 0 12px;
+    border-right: 1px solid var(--line);
+    color: var(--w);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .all-work:hover { color: var(--t2); }
+  .nextproj { padding-inline: clamp(12px, 2vw, 28px); }
+  @media (max-width: 600px) {
+    .all-work { flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; font-size: 14px; line-height: 1.25; }
+  }
+</style>

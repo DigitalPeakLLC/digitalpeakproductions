@@ -1,5 +1,5 @@
 ---
-const { title, category, theme, poster, filmPoster = poster, backgroundVideo, deliverables, filmUrl, caption = title + " · the film" } = Astro.props
+const { title, category, theme, poster, filmPoster = poster, backgroundVideo, summary, filmUrl, caption = title + " · the film" } = Astro.props
 ---
 <section class="cs-hero">
   <div class={`loop ${theme} has-media`} data-bg={poster} data-vbg={backgroundVideo} aria-hidden="true"></div>
@@ -7,7 +7,7 @@ const { title, category, theme, poster, filmPoster = poster, backgroundVideo, de
     <a class="mono" href="/work" style="color:var(--m);text-decoration:none">← All work</a>
     <span class="kick" style="margin-top:22px">{category}</span>
     <h1 class="h1">{title}</h1>
-    <div class="chips-row">{deliverables.map((item: string) => <span>{item}</span>)}</div>
+    <p class="project-summary">{summary}</p>
   </div>
 </section>
 <section class="feat" aria-label={caption}>
