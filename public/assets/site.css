@@ -433,8 +433,7 @@ body.light .foot{--footer-teal:#007178;--footer-blue:var(--n);--footer-orange:#a
 /* ---------- team ---------- */
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px}
 .mate{text-decoration:none;color:var(--w);display:block}
-.mate .ph{aspect-ratio:4/5;border-radius:14px;filter:grayscale(1);transition:filter .5s}
-.mate:hover .ph{filter:none}
+.mate .ph{aspect-ratio:4/5;border-radius:14px}
 .mate b{display:block;font-family:var(--hd);font-size:19px;margin-top:14px}
 .mate span{color:var(--m);font-size:14px}
 .creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0;border-top:1px solid var(--line)}
