@@ -2,12 +2,12 @@
 import OrganizationSchema from '../components/OrganizationSchema.astro'
 import RelatedPosts from '../components/RelatedPosts.astro'
 import PostHeader from '../components/PostHeader.astro'
-import Contact from '../components/Contact.astro'
+import PostAction from '../components/PostAction.astro'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import Tracking from '../components/Tracking.astro'
 import SiteStyles from '../components/SiteStyles.astro'
 ---
-<SiteLayout active="/blog">
+<SiteLayout active="/blog" contactHref="/#contact">
 <Fragment slot="head">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -58,19 +58,16 @@ import SiteStyles from '../components/SiteStyles.astro'
 <p>Call to Action:</p>
 <p>To sum it up, are you ready to start planning your dream wedding video in the Florida Keys? Contact us today for a free consultation, and we would love to get to know you! We&#x27;d love to hear about your vision and discuss how we can help you create a lasting memory of your special day.</p>
 <p>Keywords: wedding video, Florida Keys, wedding videographer, Key Largo, Key West, destination wedding, wedding film, videography packages, hire wedding videographer, Florida Keys wedding vendors, Islamorada, Marathon, FL Keys Wedding Info</p>
-<p>Published by landonj19 in</p>
-<p>Uncategorized</p>
 <figure><div class="ph " data-img="/images/blog/wedding-first-look-on-a-key-west-dock.webp" data-alt="A wedding first look on a dock in Key West" role="img" aria-label="A wedding first look on a dock in Key West"><span class="mtag">Photo · wedding-first-look-on-a-key-west-dock.jpg</span></div><figcaption>A wedding first look on a dock in Key West</figcaption></figure>
-<div class="textme" style="margin-top:50px"><b>Want this for your brand?</b><a href="/weddings">Weddings →</a></div>
-<p class="mono" style="color:var(--m);margin-top:30px">Tagged: Aerial Video · Digital Peak Productions · Drone · Florida Film Company · Florida Key&#x27;s Video Production · Video Produciton · Video Production Companies · Videographer · Wedding Films in Keys · Wedding Florida Keys · Share on Facebook · Share on Twitter · Share on LinkedIn</p></div>
-<aside><div class="toc"><span class="mono" style="color:var(--m)">In this article</span><ol><li><a href="#why-wedding-videography-is-a-must-have-in-the-florida-keys">Why Wedding Videography is a Must-Have in the Florida Keys:</a></li><li><a href="#what-sets-us-apart-expertise-in-the-florida-keys-wedding-sce">What Sets Us Apart: Expertise in the Florida Keys Wedding Scene:</a></li><li><a href="#tips-and-tricks-for-hiring-a-wedding-videographer-in-the-flo">Tips and Tricks for Hiring a Wedding Videographer in the Florida Keys:</a></li><li><a href="#essential-interview-questions-to-ask-your-potential-videogra">Essential Interview Questions to Ask Your Potential Videographer:</a></li><li><a href="#why-choose-digital-peak">Why Choose Digital Peak?</a></li></ol><a class="btn solid" href="#contact" style="margin-top:26px">Book a shoot day</a></div></aside></div>
+<PostAction href="/weddings#contact" label="Check your wedding date" />
+<p class="mono" style="color:var(--m);margin-top:30px">Tagged: Aerial Video · Digital Peak Productions · Drone · Florida Film Company · Florida Key&#x27;s Video Production · Video Produciton · Video Production Companies · Videographer · Wedding Films in Keys · Wedding Florida Keys</p></div>
+<aside><div class="toc"><span class="mono" style="color:var(--m)">In this article</span><ol><li><a href="#why-wedding-videography-is-a-must-have-in-the-florida-keys">Why Wedding Videography is a Must-Have in the Florida Keys:</a></li><li><a href="#what-sets-us-apart-expertise-in-the-florida-keys-wedding-sce">What Sets Us Apart: Expertise in the Florida Keys Wedding Scene:</a></li><li><a href="#tips-and-tricks-for-hiring-a-wedding-videographer-in-the-flo">Tips and Tricks for Hiring a Wedding Videographer in the Florida Keys:</a></li><li><a href="#essential-interview-questions-to-ask-your-potential-videogra">Essential Interview Questions to Ask Your Potential Videographer:</a></li><li><a href="#why-choose-digital-peak">Why Choose Digital Peak?</a></li></ol></div></aside></div>
 </article>
 <RelatedPosts links={[
   "/video-production-florida-keys-guide",
   "/showcasing-experiences-not-amenities-video",
   "/video-roi-hospitality-measuring-bookings",
 ]} />
-<Contact placeholder="e.g. Oceanfront resort, Islamorada" />
 
 </main>
 </SiteLayout>

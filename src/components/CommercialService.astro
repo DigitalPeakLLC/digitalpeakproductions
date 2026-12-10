@@ -1,0 +1,85 @@
+---
+interface Props {
+  title: string
+  intro: string
+  heroImage?: string
+  booking: string
+  contactHref: string
+  project: string
+  description: string
+  still: string
+  alt: string
+  film?: string
+  caseStudy?: string
+  packagesHeading: string
+  packages: { name: string; summary: string; items: string[] }[]
+  detailHeading: string
+}
+
+const { title, intro, heroImage, booking, contactHref, project, description, still, alt, film, caseStudy, packagesHeading, packages, detailHeading } = Astro.props
+---
+<section class:list={['service-hero', { 'placeholder-hero': !heroImage }]}>
+  {heroImage && <img src={heroImage} alt="" fetchpriority="high" />}
+  <div class="wrap">
+    {!heroImage && <span class="hero-placeholder">placeholder</span>}
+    <h1 class="h1">{title}</h1>
+    <p>{intro}</p>
+    <a class="btn solid" href={contactHref}>{booking}</a>
+  </div>
+</section>
+<div class="wrap service-body">
+  <section class="featured">
+    <div class="feature-copy">
+      <h2 class="h2">{project}</h2>
+      <p>{description}</p>
+      {caseStudy && <a class="story-link" href={caseStudy}>See the case study →</a>}
+    </div>
+    <div class="vframe">
+      <img loading="lazy" src={still} alt={alt} />
+      {film && <button class="vplay" type="button" data-src={film} data-track={project} aria-label={`Play the film: ${project}`}>
+        <span class="pbtn" aria-hidden="true"></span><span class="mono">Play the film</span>
+      </button>}
+    </div>
+  </section>
+  <section class="choices">
+    <h2 class="h2">{packagesHeading}</h2>
+    <div class="pkgs">
+      {packages.map(({ name, summary, items }) => <div class="pkg">
+        <h3>{name}</h3><p>{summary}</p>
+        <ul>{items.map(item => <li>{item}</li>)}</ul>
+      </div>)}
+    </div>
+  </section>
+  <section class="detail">
+    <h2 class="h2">{detailHeading}</h2>
+    <div class="detail-copy"><slot /></div>
+  </section>
+  <a class="btn solid" href={contactHref}>{booking}</a>
+</div>
+
+<style>
+  .service-hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: clamp(340px, 48vw, 560px); }
+  .service-hero.placeholder-hero { background: #999; color: #141416; }
+  .service-hero.placeholder-hero::before { content: none; }
+  .hero-placeholder { display: block; margin-bottom: 20px; }
+  .service-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .service-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #050506ed, #05050636), linear-gradient(90deg, #05050688, transparent); z-index: -1; }
+  .service-hero .wrap { width: 100%; padding-block: clamp(36px, 6vw, 80px); }
+  .service-hero .h1 { max-width: 17ch; font-size: clamp(36px, 5.6vw, 78px); text-wrap: balance; }
+  .service-hero p { max-width: 57ch; margin: 16px 0 22px; font-size: clamp(17px, 2vw, 21px); }
+  .service-body { padding-block: clamp(42px, 6vw, 80px); }
+  .service-body .h2 { font-size: clamp(28px, 3.5vw, 48px); text-wrap: balance; }
+  .featured, .detail { display: grid; gap: clamp(22px, 4vw, 56px); align-items: center; }
+  .featured { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); }
+  .featured .vframe img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .feature-copy p, .pkg p { margin: 14px 0; color: var(--m); }
+  .story-link, .detail-copy :global(a) { color: var(--t2); text-underline-offset: .2em; }
+  .choices, .detail { margin-top: clamp(38px, 6vw, 78px); }
+  .choices .pkgs { margin-top: 22px; }
+  .detail { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); align-items: start; border-top: 1px solid var(--line); padding-top: 28px; margin-bottom: 24px; }
+  .detail-copy { display: grid; gap: 18px; max-width: 64ch; }
+  .detail-copy :global(p) { margin: 0; }
+  @media (max-width: 700px) {
+    .featured, .detail { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

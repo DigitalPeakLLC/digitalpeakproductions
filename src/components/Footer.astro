@@ -1,16 +1,9 @@
 ---
+import { services } from "../data/services"
 import SocialIcon from "./SocialIcon.astro"
 import ContactIcon from "./ContactIcon.astro"
 const { light, contactHref } = Astro.props
-const services = [
-  { href: '/hospitality', label: 'Hospitality' },
-  { href: '/transport', label: 'E-Transport' },
-  { href: '/watersports', label: 'Watersports' },
-  { href: '/realestate', label: 'Real Estate' },
-  { href: '/weddings', label: 'Weddings' },
-  { href: '/heykeywest', label: 'Florida Keys' },
-  { href: '/website', label: 'Web Build' },
-]
+
 ---
 <footer class="foot">
 <div class="wrap">

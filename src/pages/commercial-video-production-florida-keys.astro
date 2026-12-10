@@ -2,12 +2,12 @@
 import OrganizationSchema from '../components/OrganizationSchema.astro'
 import RelatedPosts from '../components/RelatedPosts.astro'
 import PostHeader from '../components/PostHeader.astro'
-import Contact from '../components/Contact.astro'
+import PostAction from '../components/PostAction.astro'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import Tracking from '../components/Tracking.astro'
 import SiteStyles from '../components/SiteStyles.astro'
 ---
-<SiteLayout active="/blog">
+<SiteLayout active="/blog" contactHref="/#contact">
 <Fragment slot="head">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -67,30 +67,19 @@ import SiteStyles from '../components/SiteStyles.astro'
 <p>Commercial video production in the Florida Keys is a thrilling opportunity for filmmakers seeking to harness the incredible beauty and vibrant culture of this tropical paradise. While there are challenges related to travel logistics, permits, and weather conditions, the stunning landscapes, rich storytelling potential, and year-round filming opportunities make it a worthwhile pursuit.</p>
 <p>By thoroughly planning your production, collaborating with local talent, and leveraging the unique aspects of the Keys, you can maximize your filming experience. Whether you’re creating commercials, music videos, or feature films, the Florida Keys offer a captivating setting that will enhance your narrative and resonate with your audience.</p>
 <p>If you&#x27;re ready to embark on a filming adventure through the Keys or need assistance in navigating the logistics, feel free to reach out. Together, we can bring your vision to life in this incredible tropical paradise. Happy filming! 🌴🎥✨</p>
-<p>Published by landonj19 in</p>
-<p>Uncategorized</p>
-<p>Facebook</p>
-<p>Share on Facebook</p>
-<p>Twitter</p>
-<p>Share on Twitter</p>
-<p>LinkedIn</p>
-<p>Share on LinkedIn</p>
-<p>Comments</p>
-<p>No comments.</p>
 <figure><div class="ph " data-img="/images/blog/portable-power-station-camping-lifestyle-shoot-florida-keys.webp" data-alt="A portable power station at a Florida Keys campsite during a lifestyle shoot" role="img" aria-label="A portable power station at a Florida Keys campsite during a lifestyle shoot"><span class="mtag">Photo · portable-power-station-camping-lifestyle-shoot-florida-keys.jpg</span></div><figcaption>A portable power station at a Florida Keys campsite during a lifestyle shoot</figcaption></figure>
 <figure><div class="ph " data-img="/images/blog/commercial-shoot-model-on-set-key-west.webp" data-alt="A model on set during a Key West commercial shoot" role="img" aria-label="A model on set during a Key West commercial shoot"><span class="mtag">Photo · commercial-shoot-model-on-set-key-west.jpg</span></div><figcaption>A model on set during a Key West commercial shoot</figcaption></figure>
 <figure><div class="ph " data-img="/images/blog/behind-the-scenes-commercial-lighting-key-west-production-house.webp" data-alt="Behind the scenes of commercial lighting at a Key West shoot" role="img" aria-label="Behind the scenes of commercial lighting at a Key West shoot"><span class="mtag">Photo · behind-the-scenes-commercial-lighting-key-west-production-house.jpg</span></div><figcaption>Behind the scenes of commercial lighting at a Key West shoot</figcaption></figure>
 <figure><div class="ph " data-img="/images/lungtank-underwater-lifestyle-ad-key-west-florida.webp" data-alt="LungTank underwater lifestyle ad filmed in Key West" role="img" aria-label="LungTank underwater lifestyle ad filmed in Key West"><span class="mtag">Photo · lungtank-underwater-lifestyle-ad-key-west-florida.jpg</span></div><figcaption>LungTank underwater lifestyle ad filmed in Key West</figcaption></figure>
-<div class="textme" style="margin-top:50px"><b>Want this for your brand?</b><a href="/heykeywest">Florida Keys →</a></div>
+<PostAction href="/#contact" label="Plan a commercial shoot" />
 </div>
-<aside><div class="toc"><span class="mono" style="color:var(--m)">In this article</span><ol></ol><a class="btn solid" href="#contact" style="margin-top:26px">Book a shoot day</a></div></aside></div>
+</div>
 </article>
 <RelatedPosts links={[
   "/video-production-florida-keys-guide",
   "/showcasing-experiences-not-amenities-video",
   "/video-roi-hospitality-measuring-bookings",
 ]} />
-<Contact placeholder="e.g. Oceanfront resort, Islamorada" />
 
 </main>
 </SiteLayout>

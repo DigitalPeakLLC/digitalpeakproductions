@@ -2,12 +2,12 @@
 import OrganizationSchema from '../components/OrganizationSchema.astro'
 import RelatedPosts from '../components/RelatedPosts.astro'
 import PostHeader from '../components/PostHeader.astro'
-import Contact from '../components/Contact.astro'
+import PostAction from '../components/PostAction.astro'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import Tracking from '../components/Tracking.astro'
 import SiteStyles from '../components/SiteStyles.astro'
 ---
-<SiteLayout active="/blog">
+<SiteLayout active="/blog" contactHref="/#contact">
 <Fragment slot="head">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -57,19 +57,16 @@ import SiteStyles from '../components/SiteStyles.astro'
 <h2 id="call-to-action">Call to Action:</h2>
 <p>Plan your dream wedding film today! Contact Digital Peak Productions for a free consultation. Let&#x27;s create a film you&#x27;ll cherish forever.</p>
 <p>Keywords: wedding film locations florida keys, florida keys wedding venues, key west wedding videographer, destination wedding film, florida keys vendors, key west wedding locations, florida keys wedding planning</p>
-<p>Published by landonj19 in</p>
-<p>Uncategorized</p>
 <figure><div class="ph " data-img="/images/blog/bride-portrait-fort-zachary-taylor-beach-key-west.webp" data-alt="A bride on the shoreline at Fort Zachary Taylor in Key West" role="img" aria-label="A bride on the shoreline at Fort Zachary Taylor in Key West"><span class="mtag">Photo · bride-portrait-fort-zachary-taylor-beach-key-west.jpg</span></div><figcaption>A bride on the shoreline at Fort Zachary Taylor in Key West</figcaption></figure>
-<div class="textme" style="margin-top:50px"><b>Want this for your brand?</b><a href="/weddings">Weddings →</a></div>
-<p class="mono" style="color:var(--m);margin-top:30px">Tagged: Aerial Video · Digital Peak Productions · Drone · Florida Film Company · Florida Key&#x27;s Video Production · Underwater Video · Video Produciton · Video Production Companies · Videographer in Florida Keys · Wedding Films in Keys · Wedding Florida Keys · Share on Facebook · Share on Twitter · Share on LinkedIn</p></div>
-<aside><div class="toc"><span class="mono" style="color:var(--m)">In this article</span><ol><li><a href="#content-safari-5-film-locations">Content Safari: 5 Film Locations:</a></li><li><a href="#top-wedding-venues-in-the-florida-keys">Top Wedding Venues in the Florida Keys:</a></li><li><a href="#local-vendor-recommendations">Local Vendor Recommendations:</a></li><li><a href="#taste-the-keys-local-cuisine">Taste the Keys: Local Cuisine:</a></li><li><a href="#why-digital-peak-productions">Why Digital Peak Productions?</a></li><li><a href="#call-to-action">Call to Action:</a></li></ol><a class="btn solid" href="#contact" style="margin-top:26px">Book a shoot day</a></div></aside></div>
+<PostAction href="/weddings" label="Explore wedding films" />
+<p class="mono" style="color:var(--m);margin-top:30px">Tagged: Aerial Video · Digital Peak Productions · Drone · Florida Film Company · Florida Key&#x27;s Video Production · Underwater Video · Video Produciton · Video Production Companies · Videographer in Florida Keys · Wedding Films in Keys · Wedding Florida Keys</p></div>
+<aside><div class="toc"><span class="mono" style="color:var(--m)">In this article</span><ol><li><a href="#content-safari-5-film-locations">Content Safari: 5 Film Locations:</a></li><li><a href="#top-wedding-venues-in-the-florida-keys">Top Wedding Venues in the Florida Keys:</a></li><li><a href="#local-vendor-recommendations">Local Vendor Recommendations:</a></li><li><a href="#taste-the-keys-local-cuisine">Taste the Keys: Local Cuisine:</a></li><li><a href="#why-digital-peak-productions">Why Digital Peak Productions?</a></li><li><a href="#call-to-action">Call to Action:</a></li></ol></div></aside></div>
 </article>
 <RelatedPosts links={[
   "/video-production-florida-keys-guide",
   "/showcasing-experiences-not-amenities-video",
   "/video-roi-hospitality-measuring-bookings",
 ]} />
-<Contact placeholder="e.g. Oceanfront resort, Islamorada" />
 
 </main>
 </SiteLayout>

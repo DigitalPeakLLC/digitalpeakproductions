@@ -2,12 +2,12 @@
 import OrganizationSchema from '../components/OrganizationSchema.astro'
 import RelatedPosts from '../components/RelatedPosts.astro'
 import PostHeader from '../components/PostHeader.astro'
-import Contact from '../components/Contact.astro'
+import PostAction from '../components/PostAction.astro'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import Tracking from '../components/Tracking.astro'
 import SiteStyles from '../components/SiteStyles.astro'
 ---
-<SiteLayout active="/blog">
+<SiteLayout active="/blog" contactHref="/#contact">
 <Fragment slot="head">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -86,18 +86,15 @@ import SiteStyles from '../components/SiteStyles.astro'
 <p>When shooting in the studio, we can control all the lighting, so it matters less. Be smart when planning so your talent doesn&#x27;t have sweat stains ten minutes into shooting.</p>
 <h3 id="ready-to-elevate-your-brand">Ready to elevate your brand?</h3>
 <p>Video production is an investment in your business&#x27;s future. Don&#x27;t leave your brand&#x27;s story to chance. Partner with Digital Peak Productions, the Florida Keys&#x27; most trusted source for high-quality, effective video strategy.</p>
-<p>Published by landonj19 in</p>
-<p>Uncategorized</p>
-<div class="textme" style="margin-top:50px"><b>Want this for your brand?</b><a href="/hospitality">Hospitality →</a></div>
-<p class="mono" style="color:var(--m);margin-top:30px">Tagged: Digital Peak Productions · Florida Film Company · Florida Key&#x27;s Video Production · Underwater Video · Video Produciton · Share on Facebook · Share on Twitter · Share on LinkedIn</p></div>
-<aside><div class="toc"><span class="mono" style="color:var(--m)">In this article</span><ol><li><a href="#1-where-does-a-video-production-project-actually-start">1. Where Does a Video Production Project Actually Start?</a></li><li><a href="#2-how-many-people-are-needed-on-set">2. How Many People Are Needed on Set?</a></li><li><a href="#3-how-do-you-set-a-budget-for-video-production">3. How Do You Set a Budget for Video Production?</a></li><li><a href="#4-local-vs-miami-should-you-hire-a-local-production-company">4. Local vs. Miami: Should You Hire a Local Production Company?</a></li><li><a href="#5-does-the-gear-matter-do-you-need-a-cinema-camera">5. Does the Gear Matter? Do You Need a Cinema Camera?</a></li><li><a href="#6-high-quality-commercials-vs-ugc-what-style-do-i-need">6. High-Quality Commercials vs. UGC: What Style Do I Need?</a></li><li><a href="#7-how-long-does-production-take">7. How Long Does Production Take?</a></li><li><a href="#8-what-does-the-client-do-on-set">8. What Does the Client Do on Set?</a></li><li><a href="#9-do-we-need-permits-to-film-in-the-keys">9. Do We Need Permits to Film in the Keys?</a></li><li><a href="#10-what-is-a-model-release">10. What is a Model Release?</a></li><li><a href="#11-does-my-website-creative-need-to-match-my-social-media">11. Does My Website Creative Need to Match My Social Media?</a></li><li><a href="#12-when-is-the-best-time-for-video-production-in-the-florida">12. When is the Best Time for Video Production in the Florida Keys?</a></li><li><a href="#13-what-is-the-best-time-of-day-to-film">13. What is the Best Time of Day to Film?</a></li></ol><a class="btn solid" href="#contact" style="margin-top:26px">Book a shoot day</a></div></aside></div>
+<PostAction href="/#contact" label="Plan a shoot in the Keys" />
+<p class="mono" style="color:var(--m);margin-top:30px">Tagged: Digital Peak Productions · Florida Film Company · Florida Key&#x27;s Video Production · Underwater Video · Video Produciton</p></div>
+<aside><div class="toc"><span class="mono" style="color:var(--m)">In this article</span><ol><li><a href="#1-where-does-a-video-production-project-actually-start">1. Where Does a Video Production Project Actually Start?</a></li><li><a href="#2-how-many-people-are-needed-on-set">2. How Many People Are Needed on Set?</a></li><li><a href="#3-how-do-you-set-a-budget-for-video-production">3. How Do You Set a Budget for Video Production?</a></li><li><a href="#4-local-vs-miami-should-you-hire-a-local-production-company">4. Local vs. Miami: Should You Hire a Local Production Company?</a></li><li><a href="#5-does-the-gear-matter-do-you-need-a-cinema-camera">5. Does the Gear Matter? Do You Need a Cinema Camera?</a></li><li><a href="#6-high-quality-commercials-vs-ugc-what-style-do-i-need">6. High-Quality Commercials vs. UGC: What Style Do I Need?</a></li><li><a href="#7-how-long-does-production-take">7. How Long Does Production Take?</a></li><li><a href="#8-what-does-the-client-do-on-set">8. What Does the Client Do on Set?</a></li><li><a href="#9-do-we-need-permits-to-film-in-the-keys">9. Do We Need Permits to Film in the Keys?</a></li><li><a href="#10-what-is-a-model-release">10. What is a Model Release?</a></li><li><a href="#11-does-my-website-creative-need-to-match-my-social-media">11. Does My Website Creative Need to Match My Social Media?</a></li><li><a href="#12-when-is-the-best-time-for-video-production-in-the-florida">12. When is the Best Time for Video Production in the Florida Keys?</a></li><li><a href="#13-what-is-the-best-time-of-day-to-film">13. What is the Best Time of Day to Film?</a></li></ol></div></aside></div>
 </article>
 <RelatedPosts links={[
   "/showcasing-experiences-not-amenities-video",
   "/video-roi-hospitality-measuring-bookings",
   "/beyond-the-drone-shot-storytelling-techniques-that-sell-the-resort-experience",
 ]} />
-<Contact placeholder="e.g. Oceanfront resort, Islamorada" />
 
 </main>
 </SiteLayout>

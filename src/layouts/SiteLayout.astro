@@ -8,11 +8,40 @@ const { active, light = false, contactHref = "#contact" } = Astro.props
 <html lang="en">
 <head>
 <slot name="head" />
+<script is:inline>
+  if (document.referrer && performance.getEntriesByType('navigation')[0]?.type !== 'reload') {
+    const previous = new URL(document.referrer);
+    const page = path => path.replace(/(?:\.html|\/)$/, '');
+    const fromWedding = page(previous.pathname) === '/weddings';
+    const toWedding = page(location.pathname) === '/weddings';
+    if (previous.origin === location.origin && fromWedding !== toWedding) {
+      document.documentElement.classList.add(toWedding ? 'enter-light' : 'leave-light');
+    }
+  }
+</script>
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    .leave-light { --fade-from: #fbfaf7; }
+    .enter-light::after, .leave-light::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      background: var(--fade-from, #050506);
+      animation: reveal-page 1s ease-out both;
+    }
+    @keyframes reveal-page {
+      from { opacity: 1; }
+      to { opacity: 0; visibility: hidden; }
+    }
+  }
+</style>
 </head>
 <body class={light ? "light" : undefined}>
 <Header {active} {light} {contactHref} />
 <slot />
 <Footer {light} {contactHref} />
-<script is:inline src="/assets/site.js?v=12" defer></script>
+<script is:inline src="/assets/site.js?v=14" defer></script>
 </body>
 </html>

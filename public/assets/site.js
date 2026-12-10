@@ -37,6 +37,10 @@
     function setMenu(open) {
       burger.setAttribute('aria-expanded', String(open));
       burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (!open) {
+        var expanded = $('.drop.open > button', mnav);
+        if (expanded) expanded.click();
+      }
       mnav.inert = !open;
       pageContent.forEach(function (element) { element.inert = open; });
       mnav.classList.toggle('open', open);
@@ -56,6 +60,17 @@
     window.addEventListener('pageshow', function () { setMenu(false); });
   }
   $$('.drop > button').forEach(function (b) {
+    var disclosure = b.parentNode;
+    disclosure.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && disclosure.classList.contains('open')) {
+        event.stopPropagation();
+        b.click();
+        b.focus();
+      }
+    });
+    disclosure.addEventListener('focusout', function (event) {
+      if (!disclosure.contains(event.relatedTarget) && disclosure.classList.contains('open')) b.click();
+    });
     b.addEventListener('click', function () { var d = b.parentNode, o = !d.classList.contains('open'); d.classList.toggle('open', o); b.setAttribute('aria-expanded', o); });
   });
   document.addEventListener('click', function (e) { $$('.drop.open').forEach(function (d) { if (!d.contains(e.target)) { d.classList.remove('open'); $('button', d).setAttribute('aria-expanded', 'false'); } }); });
@@ -291,7 +306,9 @@
   /* ---- contact form: 4 fields → FormSubmit (AJAX), mailto fallback ---- */
   $$('form.dp-form').forEach(function (f) {
     var goal = $('input[name=goal]', f), err = $('.err', f);
-    var project = f.closest('#contact') && new URLSearchParams(location.search).get('project');
+    var inquiry = new URLSearchParams(location.search);
+    var project = f.closest('#contact') && inquiry.get('project');
+    var service = f.closest('#contact') && inquiry.get('service');
     $$('.chip', f).forEach(function (c) {
       c.addEventListener('click', function () { $$('.chip', f).forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); }); goal.value = c.dataset.v; err.textContent = ''; });
     });
@@ -305,6 +322,7 @@
       var btn = $('button[type=submit]', f); btn.disabled = true; var label = btn.textContent; btn.textContent = 'Sending…';
       var page = document.title.replace(/\s*\|.*$/, '');
       var q = f.dataset.q || 'Details'; var payload = { 'Name': data.name, 'Email or phone': data.contact, 'Property / business & location': data.property }; payload[q] = data.goal; Object.assign(payload, { 'Page': page, '_subject': (f.dataset.subject ? f.dataset.subject + ': ' + data.name : 'New shoot-day request: ' + data.property), '_template': 'table', '_captcha': 'false' });
+      if (service) payload['Service'] = service;
       if (project) payload['Reference project'] = project;
       function done() {
         var r = f.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + 80, 36, 220); pop();
@@ -314,6 +332,7 @@
       }
       function fallback() {
         var body = 'Name: ' + data.name + '\nEmail or phone: ' + data.contact + '\nProperty / business: ' + data.property + '\n' + (f.dataset.q || 'Details') + ' ' + data.goal + '\nPage: ' + page;
+        if (service) body += '\nService: ' + service;
         if (project) body += '\nReference project: ' + project;
         btn.disabled = false; btn.textContent = label;
         err.innerHTML = 'Our form couldn’t connect. <a href="mailto:' + FORM_TO + '?subject=' + encodeURIComponent('Shoot day request: ' + data.property) + '&body=' + encodeURIComponent(body) + '">Send it by email instead</a> and it lands in the same inbox.';

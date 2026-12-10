@@ -2,12 +2,12 @@
 import OrganizationSchema from '../components/OrganizationSchema.astro'
 import RelatedPosts from '../components/RelatedPosts.astro'
 import PostHeader from '../components/PostHeader.astro'
-import Contact from '../components/Contact.astro'
+import PostAction from '../components/PostAction.astro'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import Tracking from '../components/Tracking.astro'
 import SiteStyles from '../components/SiteStyles.astro'
 ---
-<SiteLayout active="/blog">
+<SiteLayout active="/blog" contactHref="/#contact">
 <Fragment slot="head">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -61,21 +61,18 @@ import SiteStyles from '../components/SiteStyles.astro'
 <p>A great resort video for a property in Key West should include snippets of Duval Street energy or the Hemingway House, just as a resort in Key Largo should hint at the coral reefs nearby. By weaving these off-property &quot;vibe checks&quot; into the resort narrative, you position your property as the gateway to the best of the Florida Keys. You are telling the guest: &quot;This is your home base for adventure.&quot;</p>
 <h2 id="wrap">Wrap!</h2>
 <p>The difference between a booking and a bounce often comes down to emotion. Does the potential guest feel a connection? By moving beyond the drone shot and the empty room tour, and instead focusing on narrative, talent, and sensory details, you transform your marketing assets. You stop selling amenities, which are commodities, and start selling experiences, which are priceless. At Digital Peak Productions, we specialize in capturing the unique soul of Florida Keys hospitality. Let’s turn your vibe into your most powerful sales tool.</p>
-<p>Published by landonj19 in</p>
-<p>Uncategorized</p>
 <figure><div class="ph " data-img="/images/blog/plated-seafood-dinner-sunset-resort-dining-florida-keys.webp" data-alt="Plated seafood dinner at sunset at a Florida Keys resort" role="img" aria-label="Plated seafood dinner at sunset at a Florida Keys resort"><span class="mtag">Photo · plated-seafood-dinner-sunset-resort-dining-florida-keys.jpg</span></div><figcaption>Plated seafood dinner at sunset at a Florida Keys resort</figcaption></figure>
 <figure><div class="ph " data-img="/images/blog/guests-wading-on-a-florida-keys-sandbar.webp" data-alt="Friends wading on a shallow Florida Keys sandbar" role="img" aria-label="Friends wading on a shallow Florida Keys sandbar"><span class="mtag">Photo · guests-wading-on-a-florida-keys-sandbar.jpg</span></div><figcaption>Friends wading on a shallow Florida Keys sandbar</figcaption></figure>
 <figure><div class="ph " data-img="/images/blog/drone-aerial-resort-pool-and-marina-florida-keys.webp" data-alt="Drone aerial of a resort pool and marina in the Florida Keys" role="img" aria-label="Drone aerial of a resort pool and marina in the Florida Keys"><span class="mtag">Photo · drone-aerial-resort-pool-and-marina-florida-keys.jpg</span></div><figcaption>Drone aerial of a resort pool and marina in the Florida Keys</figcaption></figure>
-<div class="textme" style="margin-top:50px"><b>Want this for your brand?</b><a href="/hospitality">Hospitality →</a></div>
-<p class="mono" style="color:var(--m);margin-top:30px">Tagged: Digital Peak Productions · Florida Film Company · Florida Key&#x27;s Video Production · Video Produciton · Share on Facebook · Share on Twitter · Share on LinkedIn</p></div>
-<aside><div class="toc"><span class="mono" style="color:var(--m)">In this article</span><ol><li><a href="#the-haunted-hotel-problem-why-you-need-talent">The &quot;Haunted Hotel&quot; Problem: Why You Need Talent</a></li><li><a href="#who-are-you-communicating-with">Who Are You Communicating With?</a></li><li><a href="#culinary-storytelling-beyond-the-plate">Culinary Storytelling: Beyond the Plate</a></li><li><a href="#the-poolside-afternoon-capturing-the-keys-energy">The Poolside Afternoon: Capturing the Keys Energy</a></li><li><a href="#contextualizing-the-location">Contextualizing the Location</a></li><li><a href="#wrap">Wrap!</a></li></ol><a class="btn solid" href="#contact" style="margin-top:26px">Book a shoot day</a></div></aside></div>
+<PostAction href="/?service=Hospitality#contact" label="Plan a resort shoot" />
+<p class="mono" style="color:var(--m);margin-top:30px">Tagged: Digital Peak Productions · Florida Film Company · Florida Key&#x27;s Video Production · Video Produciton</p></div>
+<aside><div class="toc"><span class="mono" style="color:var(--m)">In this article</span><ol><li><a href="#the-haunted-hotel-problem-why-you-need-talent">The &quot;Haunted Hotel&quot; Problem: Why You Need Talent</a></li><li><a href="#who-are-you-communicating-with">Who Are You Communicating With?</a></li><li><a href="#culinary-storytelling-beyond-the-plate">Culinary Storytelling: Beyond the Plate</a></li><li><a href="#the-poolside-afternoon-capturing-the-keys-energy">The Poolside Afternoon: Capturing the Keys Energy</a></li><li><a href="#contextualizing-the-location">Contextualizing the Location</a></li><li><a href="#wrap">Wrap!</a></li></ol></div></aside></div>
 </article>
 <RelatedPosts links={[
   "/video-production-florida-keys-guide",
   "/video-roi-hospitality-measuring-bookings",
   "/beyond-the-drone-shot-storytelling-techniques-that-sell-the-resort-experience",
 ]} />
-<Contact placeholder="e.g. Oceanfront resort, Islamorada" />
 
 </main>
 </SiteLayout>

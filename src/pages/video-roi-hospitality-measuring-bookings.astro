@@ -2,12 +2,12 @@
 import OrganizationSchema from '../components/OrganizationSchema.astro'
 import RelatedPosts from '../components/RelatedPosts.astro'
 import PostHeader from '../components/PostHeader.astro'
-import Contact from '../components/Contact.astro'
+import PostAction from '../components/PostAction.astro'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import Tracking from '../components/Tracking.astro'
 import SiteStyles from '../components/SiteStyles.astro'
 ---
-<SiteLayout active="/blog">
+<SiteLayout active="/blog" contactHref="/#contact">
 <Fragment slot="head">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -53,19 +53,16 @@ import SiteStyles from '../components/SiteStyles.astro'
 <figure><div class="ph " data-img="/images/blog/looe-key-coral-reef-sunbeams-underwater.webp" data-alt="Sunbeams over the coral reef at Looe Key" role="img" aria-label="Sunbeams over the coral reef at Looe Key"><span class="mtag">Photo · looe-key-coral-reef-sunbeams-underwater.jpg</span></div><figcaption>Sunbeams over the coral reef at Looe Key</figcaption></figure>
 <h2 id="choose-different">Choose Different</h2>
 <p>At Digital Peak Productions, we don&#x27;t just shoot beautiful footage; we build assets designed to convert. Our focus is to increase your video ROI for Hospitality. We encourage our partners to view video production not as an expense, but as a capital investment in their digital real estate. By shifting your focus from view counts to deep metrics like attribution, conversion lift, and time on site, you can confidently prove that your video strategy is the engine driving your direct bookings. Let’s create content that doesn’t just look expensive, but makes you profitable</p>
-<p>Published by landonj19 in</p>
-<p>Uncategorized</p>
 <figure><div class="ph " data-img="/images/blog/sailors-delight-red-sky-sailboat-key-west-sunset.webp" data-alt="Sailboat under a red sky at sunset off Key West" role="img" aria-label="Sailboat under a red sky at sunset off Key West"><span class="mtag">Photo · sailors-delight-red-sky-sailboat-key-west-sunset.jpg</span></div><figcaption>Sailboat under a red sky at sunset off Key West</figcaption></figure>
-<div class="textme" style="margin-top:50px"><b>Want this for your brand?</b><a href="/hospitality">Hospitality →</a></div>
-<p class="mono" style="color:var(--m);margin-top:30px">Tagged: Aerial Video · Digital Peak Productions · Drone · Florida Film Company · Florida Key&#x27;s Video Production · Underwater Video · Video Produciton · Video Production Companies · Share on Facebook · Share on Twitter · Share on LinkedIn</p></div>
-<aside><div class="toc"><span class="mono" style="color:var(--m)">In this article</span><ol><li><a href="#what-do-we-track">What Do We Track?</a></li><li><a href="#diving-deeper-in-roi-for-hospitality">Diving Deeper in ROI for Hospitality</a></li><li><a href="#what-is-real-roi">What is Real ROI?</a></li><li><a href="#choose-different">Choose Different</a></li></ol><a class="btn solid" href="#contact" style="margin-top:26px">Book a shoot day</a></div></aside></div>
+<PostAction href="/hospitality" label="Explore hospitality video" />
+<p class="mono" style="color:var(--m);margin-top:30px">Tagged: Aerial Video · Digital Peak Productions · Drone · Florida Film Company · Florida Key&#x27;s Video Production · Underwater Video · Video Produciton · Video Production Companies</p></div>
+<aside><div class="toc"><span class="mono" style="color:var(--m)">In this article</span><ol><li><a href="#what-do-we-track">What Do We Track?</a></li><li><a href="#diving-deeper-in-roi-for-hospitality">Diving Deeper in ROI for Hospitality</a></li><li><a href="#what-is-real-roi">What is Real ROI?</a></li><li><a href="#choose-different">Choose Different</a></li></ol></div></aside></div>
 </article>
 <RelatedPosts links={[
   "/video-production-florida-keys-guide",
   "/showcasing-experiences-not-amenities-video",
   "/beyond-the-drone-shot-storytelling-techniques-that-sell-the-resort-experience",
 ]} />
-<Contact placeholder="e.g. Oceanfront resort, Islamorada" />
 
 </main>
 </SiteLayout>

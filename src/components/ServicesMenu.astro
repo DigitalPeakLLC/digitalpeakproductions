@@ -1,0 +1,28 @@
+---
+import { services } from '../data/services'
+const { id } = Astro.props
+const currentPath = Astro.url.pathname.replace(/(?:\.html|\/)$/, '')
+---
+<div class="drop">
+  <button type="button" aria-expanded="false" aria-controls={id}>Services</button>
+  <div class="panel sub" id={id}>
+    {services.map(({ href, label }) => (
+      <>
+        {href === '/website' && <hr />}
+        <a {href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
+      </>
+    ))}
+  </div>
+</div>
+
+<style>
+  .panel hr {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 6px 0;
+  }
+  @media (max-width: 900px) {
+    .panel a:has(+ hr) { border-bottom: 0; }
+  }
+</style>

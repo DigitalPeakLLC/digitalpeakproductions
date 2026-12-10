@@ -2,12 +2,12 @@
 import OrganizationSchema from '../components/OrganizationSchema.astro'
 import RelatedPosts from '../components/RelatedPosts.astro'
 import PostHeader from '../components/PostHeader.astro'
-import Contact from '../components/Contact.astro'
+import PostAction from '../components/PostAction.astro'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import Tracking from '../components/Tracking.astro'
 import SiteStyles from '../components/SiteStyles.astro'
 ---
-<SiteLayout active="/blog">
+<SiteLayout active="/blog" contactHref="/#contact">
 <Fragment slot="head">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -49,21 +49,18 @@ import SiteStyles from '../components/SiteStyles.astro'
 <figure><div class="ph " data-img="/images/underwater-cinematographer-filming-in-a-florida-spring.webp" data-alt="Underwater cinematographer filming in a Florida spring" role="img" aria-label="Underwater cinematographer filming in a Florida spring"><span class="mtag">Photo · underwater-cinematographer-filming-in-a-florida-spring.jpg</span></div><figcaption>Underwater cinematographer filming in a Florida spring</figcaption></figure>
 <h2 id="contact-us-today">Contact us today!</h2>
 <p>To learn more about how we can help promote your Key West resort or hotel with underwater video, reach out to us today. You can contact us by emailing info@digitalpeakproductions.com or calling us at 352-359-4425. Our team is ready to work with you to create a custom video production that meets your unique needs and helps your business reach new heights.</p>
-<p>Published by landonj19 in</p>
-<p>Uncategorized</p>
 <figure><div class="ph " data-img="/images/blog/ginnie-springs-crystal-clear-water-underwater-cinematography.webp" data-alt="Crystal-clear water at Ginnie Springs during an underwater shoot" role="img" aria-label="Crystal-clear water at Ginnie Springs during an underwater shoot"><span class="mtag">Photo · ginnie-springs-crystal-clear-water-underwater-cinematography.jpg</span></div><figcaption>Crystal-clear water at Ginnie Springs during an underwater shoot</figcaption></figure>
 <figure><div class="ph " data-img="/images/blog/diver-silhouette-in-spring-cavern-light.webp" data-alt="Diver silhouetted in spring light during an underwater documentary shoot" role="img" aria-label="Diver silhouetted in spring light during an underwater documentary shoot"><span class="mtag">Photo · diver-silhouette-in-spring-cavern-light.jpg</span></div><figcaption>Diver silhouetted in spring light during an underwater documentary shoot</figcaption></figure>
 <figure><div class="ph " data-img="/images/landon-jones-freediving-blue-hole-underwater-camera.webp" data-alt="Landon Jones freediving with an underwater camera in a blue hole" role="img" aria-label="Landon Jones freediving with an underwater camera in a blue hole"><span class="mtag">Photo · landon-jones-freediving-blue-hole-underwater-camera.jpg</span></div><figcaption>Landon Jones freediving with an underwater camera in a blue hole</figcaption></figure>
-<div class="textme" style="margin-top:50px"><b>Want this for your brand?</b><a href="/watersports">Watersports →</a></div>
-<p class="mono" style="color:var(--m);margin-top:30px">Tagged: Digital Peak Productions · Florida Film Company · Florida Key&#x27;s Video Production · Underwater Video · Video Produciton · Share on Facebook · Share on Twitter · Share on LinkedIn</p></div>
-<aside><div class="toc"><span class="mono" style="color:var(--m)">In this article</span><ol><li><a href="#what-is-underwater-video-production">What is Underwater Video Production?</a></li><li><a href="#here-are-five-reasons-why-underwater-video-works">Here are five reasons why underwater video works:</a></li><li><a href="#can-we-do-that">Can we do that?</a></li><li><a href="#contact-us-today">Contact us today!</a></li></ol><a class="btn solid" href="#contact" style="margin-top:26px">Book a shoot day</a></div></aside></div>
+<PostAction href="/watersports" label="Explore underwater filming" />
+<p class="mono" style="color:var(--m);margin-top:30px">Tagged: Digital Peak Productions · Florida Film Company · Florida Key&#x27;s Video Production · Underwater Video · Video Produciton</p></div>
+<aside><div class="toc"><span class="mono" style="color:var(--m)">In this article</span><ol><li><a href="#what-is-underwater-video-production">What is Underwater Video Production?</a></li><li><a href="#here-are-five-reasons-why-underwater-video-works">Here are five reasons why underwater video works:</a></li><li><a href="#can-we-do-that">Can we do that?</a></li><li><a href="#contact-us-today">Contact us today!</a></li></ol></div></aside></div>
 </article>
 <RelatedPosts links={[
   "/video-production-florida-keys-guide",
   "/showcasing-experiences-not-amenities-video",
   "/video-roi-hospitality-measuring-bookings",
 ]} />
-<Contact placeholder="e.g. Oceanfront resort, Islamorada" />
 
 </main>
 </SiteLayout>
