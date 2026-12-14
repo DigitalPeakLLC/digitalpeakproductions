@@ -1,0 +1,35 @@
+---
+import OrganizationSchema from '../components/OrganizationSchema.astro'
+import SiteLayout from '../layouts/SiteLayout.astro'
+import Tracking from '../components/Tracking.astro'
+import SiteStyles from '../components/SiteStyles.astro'
+---
+<SiteLayout contactHref="/#contact">
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Digital Peak Productions</title>
+<meta name="description" content="This page moved. Explore video production by Digital Peak Productions.">
+<link rel="canonical" href="https://digitalpeakproductions.com/404">
+<meta name="robots" content="noindex, follow">
+<meta property="og:site_name" content="Digital Peak Productions">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Page not found | Digital Peak Productions">
+<meta property="og:description" content="This page moved. Explore video production by Digital Peak Productions.">
+<meta property="og:url" content="https://digitalpeakproductions.com/404">
+<meta property="og:image" content="https://digitalpeakproductions.com/images/digital-peak-productions-showreel-cover-key-west-video-production.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Page not found | Digital Peak Productions">
+<meta name="twitter:description" content="This page moved. Explore video production by Digital Peak Productions.">
+<meta name="theme-color" content="#050506">
+<SiteStyles />
+<OrganizationSchema />
+<Tracking />
+</Fragment>
+<main id="main">
+<section class="sec" style="padding-top:150px;min-height:70vh"><div class="wrap" style="text-align:center;max-width:760px">
+<span class="kick o">404 · Cut</span><h1 class="h1">That shot <em>didn't make the edit.</em></h1>
+<p class="lead" style="margin:24px auto 0">The page you're after moved or never existed. Here's where the good stuff lives:</p>
+<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px"><a class="btn solid" href="/">Home</a><a class="btn line" href="/work">Our work</a><a class="btn line" href="/hospitality">Hospitality</a><a class="btn line" href="/#contact">Book it</a></div></div></section>
+</main>
+</SiteLayout>

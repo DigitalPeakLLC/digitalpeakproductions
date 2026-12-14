@@ -1,0 +1,62 @@
+---
+import CommercialService from '../components/CommercialService.astro'
+import OrganizationSchema from '../components/OrganizationSchema.astro'
+import SiteLayout from '../layouts/SiteLayout.astro'
+import Tracking from '../components/Tracking.astro'
+import SiteStyles from '../components/SiteStyles.astro'
+const contactHref = "/?service=E-Transport#contact"
+---
+<SiteLayout {contactHref}>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Bike &amp; E-Transport Video Production | Digital Peak Productions</title>
+<meta name="description" content="Launch films and product content for e-bikes, scooters and power brands. Studio and on-location production from Digital Peak Productions.">
+<link rel="canonical" href="https://digitalpeakproductions.com/transport">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Digital Peak Productions">
+<meta property="og:type" content="website">
+<meta property="og:title" content="E-Bike &amp; E-Transport Video Production | Digital Peak Productions">
+<meta property="og:description" content="Launch films and product content for e-bikes, scooters and power brands. Studio and on-location production from Digital Peak Productions.">
+<meta property="og:url" content="https://digitalpeakproductions.com/transport">
+<meta property="og:image" content="https://digitalpeakproductions.com/images/digital-peak-productions-showreel-cover-key-west-video-production.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="E-Bike &amp; E-Transport Video Production | Digital Peak Productions">
+<meta name="twitter:description" content="Launch films and product content for e-bikes, scooters and power brands. Studio and on-location production from Digital Peak Productions.">
+<meta name="theme-color" content="#050506">
+<SiteStyles />
+<OrganizationSchema />
+<Tracking />
+</Fragment>
+<main id="main">
+<CommercialService
+  {contactHref}
+  title="Launch films for electric rides."
+  intro="Show riders the engineering up close and the bike in motion, from a retailer’s product page to its first social ad."
+  booking="Plan a product shoot"
+  project="Electric Motion Escape"
+  description="The US launch paired a film for the Escape with studio photography and more than ten short edits for product listings and social."
+  still="https://i.vimeocdn.com/video/2017498297-0a568c6943808b02baa03affb727d00abd85f69081dcce47c4718627bd84e60b-d_960x540?r=pad"
+  alt="Electric Motion Escape launch film"
+  film="https://player.vimeo.com/video/1085849359?autoplay=1&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;color=ff4800"
+  caseStudy="/project/electricmotion"
+  packagesHeading="Build your launch library"
+  detailHeading="From the studio to the trail"
+  packages={[
+    {
+      name: "The Launch Kit",
+      summary: "For a launch that needs to work across retail listings and social feeds.",
+      items: ["Hero launch film", "Retailer listing videos", "Ten or more short edits", "Macro and studio detail footage"],
+    },
+    {
+      name: "The Pro Package",
+      summary: "For a campaign with product films and a larger stills library.",
+      items: ["Two-minute brand film", "Two 45-second product films", "Two 20-second social ads", "100+ lifestyle and studio photos"],
+    },
+  ]}
+>
+  <p>Macro shots let a buyer inspect the drivetrain. Riding footage shows the whole machine at work. Together they give your product page both the close detail and the experience of the ride.</p>
+  <a href="https://youtu.be/KXu_zAFlaL4" target="_blank" rel="noopener" data-film="https://www.youtube-nocookie.com/embed/KXu_zAFlaL4?autoplay=1&amp;rel=0">Watch the HeyBike Ranger out on the trail →</a>
+</CommercialService>
+</main>
+</SiteLayout>

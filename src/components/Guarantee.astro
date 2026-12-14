@@ -1,0 +1,66 @@
+---
+const { design = false } = Astro.props
+---
+<section class="guarantee" id="guarantee" aria-labelledby="guarantee-title">
+  <div class="wrap">
+    <div>
+      <span class="tape">Our Guarantee</span>
+      <h2 class="h2" id="guarantee-title">
+        {design ? "If you don’t love the design," : <span class="condition">If your hero film doesn’t land,</span>}
+        <em>{design ? "we redesign it on us." : "we’ll reshoot it on us."}</em>
+      </h2>
+    </div>
+    <p>
+      <svg class="accent leading" viewBox="0 0 48 36" aria-hidden="true">
+        <path d="M4 8Q17 14 30 26Q15 16 4 8ZM27 2Q31 7 35 18Q29 10 27 2ZM1 26Q9 25 19 30Q8 28 1 26Z" />
+      </svg>
+      <svg class="accent trailing" viewBox="0 0 40 32" aria-hidden="true">
+        <path d="M6 6Q20 12 34 24Q19 15 6 6ZM4 16Q10 22 12 30Q6 22 4 16Z" />
+      </svg>
+      {design
+      ? "We review the design with you before the site goes live, so you can see how it looks and feels."
+      : "Before shoot day, we agree on the shot list and creative direction together so you know what to expect."}</p>
+  </div>
+</section>
+
+<style>
+  .guarantee {
+    padding-block: clamp(32px, 4vw, 60px);
+    background: var(--k2);
+    border-block: 1px solid var(--line);
+  }
+  .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(28px, 6vw, 84px);
+  }
+  h2 { font-size: clamp(30px, 3.25vw, 50px); line-height: 1.04; text-wrap: balance; }
+  .tape {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 6px 16px;
+    background: var(--tape);
+    color: #27231e;
+    font: italic 700 16px/1.2 var(--hd);
+    transform: rotate(-3deg);
+    clip-path: polygon(1% 1%, 100% 0, 98% 23%, 100% 43%, 98% 68%, 99% 98%, 0 100%, 2% 76%, 0 55%, 2% 29%);
+  }
+  .condition { display: block; font-size: .8em; margin-bottom: .18em; }
+  em { display: block; }
+  p {
+    position: relative;
+    margin: 20px auto;
+    width: calc(100% - 48px);
+    max-width: 35ch;
+    text-wrap: pretty;
+    color: var(--m);
+    line-height: 1.55;
+  }
+  .accent { position: absolute; fill: var(--t); opacity: .7; pointer-events: none; }
+  .leading { width: 44px; right: calc(100% - 14px); bottom: calc(100% - 5px); }
+  .trailing { width: 34px; left: calc(100% - 12px); top: calc(100% - 3px); opacity: .5; }
+  @media (max-width: 760px) {
+    .wrap { grid-template-columns: 1fr; gap: 20px; }
+  }
+</style>

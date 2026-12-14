@@ -1,0 +1,81 @@
+---
+import Testimonial from '../components/Testimonial.astro'
+import ContactDetails from '../components/ContactDetails.astro'
+import OrganizationSchema from '../components/OrganizationSchema.astro'
+import SiteLayout from '../layouts/SiteLayout.astro'
+import Tracking from '../components/Tracking.astro'
+import SiteStyles from '../components/SiteStyles.astro'
+---
+<SiteLayout light>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Florida Keys Wedding Videographer | Films from $12,000 | Digital Peak</title>
+<meta name="description" content="Cinematic wedding films in the Florida Keys and beyond. 100+ weddings since 2016. Collections from $12,000 with most US travel included.">
+<link rel="canonical" href="https://digitalpeakproductions.com/weddings">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Digital Peak Productions">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Florida Keys Wedding Videographer | Films from $12,000 | Digital Peak">
+<meta property="og:description" content="Cinematic wedding films in the Florida Keys and beyond. 100+ weddings since 2016. Collections from $12,000 with most US travel included.">
+<meta property="og:url" content="https://digitalpeakproductions.com/weddings">
+<meta property="og:image" content="https://digitalpeakproductions.com/images/digital-peak-productions-showreel-cover-key-west-video-production.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Florida Keys Wedding Videographer | Films from $12,000 | Digital Peak">
+<meta name="twitter:description" content="Cinematic wedding films in the Florida Keys and beyond. 100+ weddings since 2016. Collections from $12,000 with most US travel included.">
+<meta name="theme-color" content="#fbfaf7">
+<SiteStyles />
+<OrganizationSchema />
+<script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Wedding videography", "provider": {"@id": "https://digitalpeakproductions.com/#org"}, "areaServed": "Florida Keys", "offers": {"@type": "AggregateOffer", "lowPrice": "12000", "highPrice": "13600", "priceCurrency": "USD", "description": "Wedding film collections from $12,000, most US travel included"}}</script>
+<Tracking />
+</Fragment>
+<main id="main">
+<section class="w-hero">
+<div><h1 class="h1">Wedding films to <em>come back to.</em></h1>
+<p class="lead">The voices, the vows, and the people who came to celebrate with you, from the Florida Keys to destination weddings.</p>
+<a class="btn line" href="#contact">Tell us about your day</a></div></section>
+<section class="feat wedding-feature" id="films"><div class="wrap"><h2 class="h2">Kelsey &amp; Angel</h2><p class="lead">An intimate wedding in Puerto Rico, told through family moments and speeches.</p><div class="vframe l-blush" data-bg="https://i.vimeocdn.com/video/2017841644-a799b22d91a899021daa53f7c22e0532503a6c5fb2a9ae202c55d8576b186245-d_1280x720?r=pad"><button type="button" class="vplay" data-src="https://player.vimeo.com/video/1086136183?autoplay=1&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;color=ff4800" data-track="Kelsey and Angel’s wedding film" aria-label="Play Kelsey and Angel’s wedding film"><span class="pbtn" aria-hidden="true"></span><span class="mono">Play the film</span></button></div></div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="sh"><div><h2 class="h2">Collections from <em>$12,000.</em></h2></div><p class="lead">Three starting points, all with travel across most of the US included. Your day is unique, so every collection can flex.</p></div>
+<div class="pkgs pk3"><div class="pkg"><h3>The Highlight</h3><span class="when mono">$12,000 · 4–5 minute film</span><ul><li>Two Cinematographers</li><li>Eight Hours of Coverage</li><li>Simple, Clean 4–5 Minute Highlight Film</li><li>60-Second Social Version</li></ul></div>
+<div class="pkg feature"><h3>The Feature</h3><span class="when mono">$13,200 · 6–8 minute film</span><ul><li>Two Cinematographers</li><li>Ten Hours: Prep to Sparkler Exit</li><li>More in-Depth, Personal 6–8 Minute Feature</li><li>60-Second Social Version</li><li>Drone Shots of the Location (Venue Permitting)</li><li>Motion Graphic Titles</li></ul></div>
+<div class="pkg"><h3>The Feature + Goodies</h3><span class="when mono">$13,600 · 8–10 minute film</span><ul><li>Everything in The Feature, Cut to 8–10 Minutes</li><li>Exclusive Two-Hour Shoot at a Second Location</li><li>Ceremony, Speech and Toast Audio Woven in</li><li>Full-Length Ceremony Edit</li><li>Speeches-Only Edit</li></ul></div></div>
+<p class="lead" style="text-align:center;margin:34px auto 0;max-width:760px"><b>Every collection includes most travel around the US.</b> We're happy to add, modify or subtract anything. Films are delivered in two to three months, online and on a labeled USB keepsake.</p></div></section>
+<section class="wedding-planning"><div class="wrap">
+  <div>
+    <h2 class="h2">Before and after the day</h2>
+    <p>On the first call, we talk through the venue, the schedule, and which moments you want on film. Before the wedding, we coordinate with your photographer and planner.</p>
+    <p>After the wedding, your collection includes two rounds of revisions.</p>
+  </div>
+  <Testimonial author="Abbie M.">Immediate tears!! Thank you both so much for all the incredible work you put into capturing our wedding day. I am so thankful to have those memories, and you did an amazing job portraying the day.</Testimonial>
+</div></section>
+<section class="sec" id="contact">
+<div class="wrap formwrap">
+<div><h2 class="h2">Let’s <em>save the date.</em></h2><p class="lead" style="margin-top:20px">We'll reply within one business day with availability and our collections guide.</p>
+<ContactDetails /></div>
+<div class="card">
+<form class="dp-form" novalidate action="https://formsubmit.co/info@digitalpeakproductions.com" method="POST" data-q="What would you love to have?">
+<div class="field"><label for="f-name">Your names</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="First and last…" required></div>
+<div class="field"><label for="f-contact">Best email or phone</label><input id="f-contact" name="contact" type="text" autocomplete="email" placeholder="So we can reach you…" required></div>
+<div class="field"><label for="f-prop">Wedding date & venue</label><input id="f-prop" name="property" type="text" placeholder="e.g. May 2027, Key West…" required></div>
+<span class="fl" id="f-goal">What would you love to have?</span>
+<div class="chips" role="group" aria-labelledby="f-goal"><button type="button" class="chip" aria-pressed="false" data-v="Highlight film">Highlight film</button><button type="button" class="chip" aria-pressed="false" data-v="Full-length film">Full-length film</button><button type="button" class="chip" aria-pressed="false" data-v="Elopement">Elopement</button><button type="button" class="chip" aria-pressed="false" data-v="Destination weekend">Destination weekend</button></div>
+<input type="hidden" name="goal" value="">
+<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit" class="btn solid submit">Book our kick-off meeting</button>
+<p class="err" role="alert"></p>
+</form>
+<div class="ok" hidden tabindex="-1"><h3>We can't wait to hear about it.</h3><p>We'll reach out within one business day. Talk soon.</p></div>
+</div></div></section>
+
+</main>
+</SiteLayout>
+
+<style>
+  .w-hero { min-height: clamp(360px, 48vw, 580px); margin-top: 0; padding-block: clamp(44px, 6vw, 80px); }
+  .wedding-feature .lead { margin-block: 12px 24px; }
+  .wedding-planning .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(24px, 5vw, 72px); }
+  .wedding-planning p { margin-top: 16px; }
+  @media (max-width: 700px) {
+    .wedding-planning .wrap { grid-template-columns: 1fr; }
+  }
+</style>

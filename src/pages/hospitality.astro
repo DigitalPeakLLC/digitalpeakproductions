@@ -1,0 +1,62 @@
+---
+import CommercialService from '../components/CommercialService.astro'
+import OrganizationSchema from '../components/OrganizationSchema.astro'
+import SiteLayout from '../layouts/SiteLayout.astro'
+import Tracking from '../components/Tracking.astro'
+import SiteStyles from '../components/SiteStyles.astro'
+const contactHref = "/?service=Hospitality#contact"
+---
+<SiteLayout {contactHref}>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel &amp; Resort Video Production | Digital Peak Productions</title>
+<meta name="description" content="Hotel and resort video production from the Emmy-winning crew behind 25+ Marriott films. Content that sells your experiences faster than we can shoot them.">
+<link rel="canonical" href="https://digitalpeakproductions.com/hospitality">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Digital Peak Productions">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hotel &amp; Resort Video Production | Digital Peak Productions">
+<meta property="og:description" content="Hotel and resort video production from the Emmy-winning crew behind 25+ Marriott films. Content that sells your experiences faster than we can shoot them.">
+<meta property="og:url" content="https://digitalpeakproductions.com/hospitality">
+<meta property="og:image" content="https://digitalpeakproductions.com/images/digital-peak-productions-showreel-cover-key-west-video-production.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hotel &amp; Resort Video Production | Digital Peak Productions">
+<meta name="twitter:description" content="Hotel and resort video production from the Emmy-winning crew behind 25+ Marriott films. Content that sells your experiences faster than we can shoot them.">
+<meta name="theme-color" content="#050506">
+<SiteStyles />
+<OrganizationSchema />
+<Tracking />
+</Fragment>
+<main id="main">
+<CommercialService
+  {contactHref}
+  title="Films for hotels and resorts."
+  intro="Give guests a feel for your rooms, your neighborhood, and a day on the property."
+  booking="Plan a resort shoot"
+  project="Hyatt Centric South Beach"
+  description="From the rooftop pool to the street outside, the crew filmed the hotel as part of its Miami neighborhood. The campaign included a hero film, amenity shorts, and lifestyle photography."
+  still="/media/hyatt-centric-south-beach-rooftop-pool-loop.webp"
+  alt="The rooftop pool at Hyatt Centric South Beach"
+  film="https://player.vimeo.com/video/1085764023?autoplay=1&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;color=ff4800"
+  caseStudy="/project/hyatt"
+  packagesHeading="Choose your resort shoot"
+  detailHeading="What should guests see first?"
+  packages={[
+    {
+      name: "The Signature Day",
+      summary: "One production day for a property that needs a film and a fresh photo library.",
+      items: ["60–90 second hero film", "Five or more shorts covering dining, rooms, amenities, and location", "Property photo library"],
+    },
+    {
+      name: "The Pro Package",
+      summary: "A larger campaign built around a two-minute brand film.",
+      items: ["Two 45-second resort features", "Five 20-second social ads", "Lifestyle and property photography"],
+    },
+  ]}
+>
+  <p>A room tour answers one question. A morning on the terrace or dinner by the water answers another. Amenity shorts give each experience its own space alongside the main property film.</p>
+  <a href="/project/marriott">See the Marriott architecture and lifestyle campaign →</a>
+</CommercialService>
+</main>
+</SiteLayout>
