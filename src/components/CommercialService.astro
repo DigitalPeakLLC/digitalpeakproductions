@@ -2,6 +2,7 @@
 interface Props {
   title: string
   intro: string
+  heroVideo?: string
   heroImage?: string
   booking: string
   contactHref: string
@@ -13,25 +14,27 @@ interface Props {
   caseStudy?: string
   packagesHeading: string
   packages: { name: string; summary: string; items: string[] }[]
-  detailHeading: string
+  detailHeading?: string
 }
 
-const { title, intro, heroImage, booking, contactHref, project, description, still, alt, film, caseStudy, packagesHeading, packages, detailHeading } = Astro.props
+const { title, intro, heroVideo, heroImage, booking, contactHref, project, description, still, alt, film, caseStudy, packagesHeading, packages, detailHeading } = Astro.props
 ---
-<section class:list={['service-hero', { 'placeholder-hero': !heroImage }]}>
+<section class="service-hero">
+  {heroVideo && <video src={heroVideo} autoplay muted playsinline loop aria-hidden="true"></video>}
   {heroImage && <img src={heroImage} alt="" fetchpriority="high" />}
   <div class="wrap">
-    {!heroImage && <span class="hero-placeholder">placeholder</span>}
     <h1 class="h1">{title}</h1>
     <p>{intro}</p>
     <a class="btn solid" href={contactHref}>{booking}</a>
   </div>
 </section>
 <div class="wrap service-body">
+  <slot name="philosophy" />
   <section class="featured">
     <div class="feature-copy">
       <h2 class="h2">{project}</h2>
       <p>{description}</p>
+      <slot name="credit" />
       {caseStudy && <a class="story-link" href={caseStudy}>See the case study →</a>}
     </div>
     <div class="vframe">
@@ -41,28 +44,26 @@ const { title, intro, heroImage, booking, contactHref, project, description, sti
       </button>}
     </div>
   </section>
+  <slot name="second-feature" />
   <section class="choices">
     <h2 class="h2">{packagesHeading}</h2>
     <div class="pkgs">
       {packages.map(({ name, summary, items }) => <div class="pkg">
-        <h3>{name}</h3><p>{summary}</p>
-        <ul>{items.map(item => <li>{item}</li>)}</ul>
+        <h3>{name}</h3>{summary && <p>{summary}</p>}
+        {items.length > 0 && <ul>{items.map(item => <li>{item}</li>)}</ul>}
       </div>)}
     </div>
   </section>
-  <section class="detail">
+  {detailHeading && <section class="detail">
     <h2 class="h2">{detailHeading}</h2>
     <div class="detail-copy"><slot /></div>
-  </section>
-  <a class="btn solid" href={contactHref}>{booking}</a>
+  </section>}
+  {!heroVideo && <a class="btn solid" href={contactHref}>{booking}</a>}
 </div>
 
 <style>
   .service-hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: clamp(340px, 48vw, 560px); }
-  .service-hero.placeholder-hero { background: #999; color: #141416; }
-  .service-hero.placeholder-hero::before { content: none; }
-  .hero-placeholder { display: block; margin-bottom: 20px; }
-  .service-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .service-hero video, .service-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
   .service-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #050506ed, #05050636), linear-gradient(90deg, #05050688, transparent); z-index: -1; }
   .service-hero .wrap { width: 100%; padding-block: clamp(36px, 6vw, 80px); }
   .service-hero .h1 { max-width: 17ch; font-size: clamp(36px, 5.6vw, 78px); text-wrap: balance; }

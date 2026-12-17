@@ -511,7 +511,6 @@ body.light .lead{color:#55555c}
 .xmas-hero .h1{font-size:clamp(40px,6vw,88px);text-transform:none;letter-spacing:-.01em}
 .snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 140px 80px,rgba(255,255,255,.8),transparent),radial-gradient(1.5px 1.5px at 260px 140px,#fff,transparent),radial-gradient(2px 2px at 380px 50px,rgba(255,255,255,.7),transparent);background-size:420px 220px;animation:snow 14s linear infinite;opacity:.5}
 @keyframes snow{to{background-position:0 660px,40px 660px,-30px 660px,10px 660px}}
-.merch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 
 /* ---------- responsive ---------- */
 @media (max-width:1100px){.workgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.post-body{grid-template-columns:1fr}.toc{display:none}}
@@ -562,7 +561,7 @@ body.light .lead{color:#55555c}
   .mlist{display:grid;gap:18px}
   .mlist div{border-left:3px solid var(--o);padding:6px 0 6px 16px}
   .mlist b{font-family:var(--hd);font-size:19px;display:block}.mlist span{color:var(--m)}
-  .formwrap,.split,.cs-body,.merch{grid-template-columns:1fr;gap:34px}
+  .formwrap,.split,.cs-body{grid-template-columns:1fr;gap:34px}
   .cs-side{position:static}
   .card{padding:24px}
   .fgrid{grid-template-columns:1fr 1fr}
@@ -570,7 +569,10 @@ body.light .lead{color:#55555c}
   .wcard{aspect-ratio:4/3}
   .post.lead-post{grid-template-columns:1fr}.post.lead-post .ph{min-height:220px}
   .gallery{grid-template-columns:1fr}
-  .vert{min-height:260px}
+  .vert{min-height:220px;padding:16px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-content:end}
+  .vert .n{position:static;align-self:baseline}
+  .vert h3{align-self:baseline}
+  .vert p,.vert .service-link{grid-column:1 / -1}
   .vert .loop{filter:saturate(.9) brightness(.75)}
   .w-hero{min-height:700px;padding:130px 20px 90px}
 }
@@ -603,8 +605,8 @@ body.light dialog.trust{background:#000;color:#f5f5f2}
 body.light .pitem.team b{color:#0f7d84}
 
 /* ===== round 4 ===== */
-.verts-sec{padding-top:170px;padding-bottom:150px}
-.verts-sec .sh{margin-bottom:60px}
+.verts-sec{padding-top:100px;padding-bottom:150px}
+.verts-sec .sh{margin-bottom:32px}
 .feat{padding:56px 0 20px}
 .vframe{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#111;isolation:isolate}
 .vframe:not([style])::before{content:"";position:absolute;inset:-20%;background:var(--g);background-size:220% 220%;animation:drift 16s ease-in-out infinite alternate;z-index:-1;opacity:.6}
@@ -668,7 +670,12 @@ body.light .pitem.team b{color:#0f7d84}
 body.light .pkg li{color:#3b3b42}
 /* ---- round 6: work grid rack focus + next-showcase strip ---- */
 .workgrid .wcard{transition:filter .45s,opacity .45s,transform .45s}
-@media (hover:hover){.workgrid:has(.wcard:hover) .wcard:not(:hover){filter:blur(3px) saturate(.4);opacity:.55}}
+@media (hover:hover) {
+  .wcard .num, .wcard .info .mono { transition: filter .45s; }
+  .workgrid:has(.wcard:hover) .wcard:not(:hover) { opacity: .55; filter: saturate(.4); }
+  .workgrid:has(.wcard:hover) .wcard:not(:hover) :is(.num, .info .mono) { filter: blur(3px); }
+  .workgrid:has(.wcard:hover) .wcard:not(:hover) .loop { filter: blur(3px) saturate(.6) brightness(.7); }
+}
 .wfocus{position:relative;border-radius:14px;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;padding:30px;background:radial-gradient(80% 70% at 50% 40%,rgba(2,170,180,.12),transparent 70%),#08080a;border:1px solid #1d1d22}
 .wfocus .mono{color:var(--o)}
 .wfocus b{font-family:var(--hd);font-size:clamp(30px,3.2vw,48px);line-height:1;text-transform:uppercase}.wfocus b em{font-style:normal;color:var(--t)}
@@ -851,3 +858,5 @@ dialog.filmbox::backdrop{background:rgba(5,5,6,.88);backdrop-filter:blur(6px)}
   .foot .footer-booking { grid-column: 3; }
   .fbot { margin-top: 16px; border-top: 1px solid var(--line); }
 }
+
+#main .production-credit, #main .production-credit a { color: var(--w); }

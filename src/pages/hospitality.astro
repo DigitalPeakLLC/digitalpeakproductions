@@ -1,10 +1,14 @@
 ---
+import Contact from '../components/Contact.astro'
+import Guarantee from '../components/Guarantee.astro'
+import Timeline from '../components/Timeline.astro'
+import ServiceFeature from '../components/ServiceFeature.astro'
 import CommercialService from '../components/CommercialService.astro'
 import OrganizationSchema from '../components/OrganizationSchema.astro'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import Tracking from '../components/Tracking.astro'
 import SiteStyles from '../components/SiteStyles.astro'
-const contactHref = "/?service=Hospitality#contact"
+const contactHref = "#contact"
 ---
 <SiteLayout {contactHref}>
 <Fragment slot="head">
@@ -32,8 +36,9 @@ const contactHref = "/?service=Hospitality#contact"
 <CommercialService
   {contactHref}
   title="Films for hotels and resorts."
-  intro="Give guests a feel for your rooms, your neighborhood, and a day on the property."
-  booking="Plan a resort shoot"
+  intro="Content that sells your experiences faster than we can shoot them."
+  heroVideo="/media/hospitality-header.mp4"
+  booking="Book Your Shoot"
   project="Hyatt Centric South Beach"
   description="From the rooftop pool to the street outside, the crew filmed the hotel as part of its Miami neighborhood. The campaign included a hero film, amenity shorts, and lifestyle photography."
   still="/media/hyatt-centric-south-beach-rooftop-pool-loop.webp"
@@ -41,22 +46,36 @@ const contactHref = "/?service=Hospitality#contact"
   film="https://player.vimeo.com/video/1085764023?autoplay=1&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;color=ff4800"
   caseStudy="/project/hyatt"
   packagesHeading="Choose your resort shoot"
-  detailHeading="What should guests see first?"
   packages={[
     {
-      name: "The Signature Day",
-      summary: "One production day for a property that needs a film and a fresh photo library.",
-      items: ["60–90 second hero film", "Five or more shorts covering dining, rooms, amenities, and location", "Property photo library"],
+      name: "The Signature Package",
+      summary: "A two-day shoot covering the property and its amenities.",
+      items: ["One hero film", "Three amenity films", "One pinned social post"],
     },
     {
       name: "The Pro Package",
       summary: "A larger campaign built around a two-minute brand film.",
-      items: ["Two 45-second resort features", "Five 20-second social ads", "Lifestyle and property photography"],
+      items: ["Two 45-second resort features", "Five 20-second social ads", "Lifestyle and property photography", "Property walkthrough", "Two sales films covering meetings and event spaces"],
     },
   ]}
 >
-  <p>A room tour answers one question. A morning on the terrace or dinner by the water answers another. Amenity shorts give each experience its own space alongside the main property film.</p>
-  <a href="/project/marriott">See the Marriott architecture and lifestyle campaign →</a>
+  <section slot="philosophy" style="max-width:62ch;margin-bottom:clamp(38px,6vw,78px)">
+    <h2 class="h2">Our philosophy</h2>
+    <p>Guests want to picture a day at your property. We follow the details that make that day yours, from the first walk through the lobby to dinner on the terrace.</p>
+  </section>
+  <p class="production-credit" slot="credit">Made Possible by <a href="https://www.isaacm.com/" target="_blank" rel="noopener">Isaac M</a></p>
+  <ServiceFeature slot="second-feature" title="Marriott Cancun, An All-Inclusive Resort" still="/media/marriott-cancun.webp" film="https://player.vimeo.com/video/1254573342?autoplay=1&amp;dnt=1">
+    <p>Four days capturing the beauty, energy, and what makes this resort top tier. By mixing lifestyle with architecture, we not only spoke to the audience but they listened.</p>
+    <p class="production-credit">Made Possible by <a href="https://www.isaacm.com/" target="_blank" rel="noopener">Isaac M</a></p>
+    <a href="/project/marriott-cancun">See the case study →</a>
+  </ServiceFeature>
 </CommercialService>
+<Timeline />
+<video poster="/media/caribbean-hammock-home-hero.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true" style="display:block;width:100%;height:480px;object-fit:cover">
+  <source media="(max-width: 759px)" src="/media/caribbean-hammock-home-hero-m.mp4" type="video/mp4" />
+  <source src="/media/caribbean-hammock-home-hero.mp4" type="video/mp4" />
+</video>
+<Guarantee />
+<Contact service="Hospitality" />
 </main>
 </SiteLayout>

@@ -7,6 +7,7 @@ const { active, light = false, contactHref = "#contact" } = Astro.props
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any" />
 <slot name="head" />
 <script is:inline>
   if (document.referrer && performance.getEntriesByType('navigation')[0]?.type !== 'reload') {
@@ -42,6 +43,6 @@ const { active, light = false, contactHref = "#contact" } = Astro.props
 <Header {active} {light} {contactHref} />
 <slot />
 <Footer {light} {contactHref} />
-<script is:inline src="/assets/site.js?v=14" defer></script>
+<script is:inline src="/assets/site.js?v=16" defer></script>
 </body>
 </html>

@@ -1,10 +1,14 @@
 ---
+import Contact from '../components/Contact.astro'
+import Guarantee from '../components/Guarantee.astro'
+import Timeline from '../components/Timeline.astro'
+import ServiceFeature from '../components/ServiceFeature.astro'
 import CommercialService from '../components/CommercialService.astro'
 import OrganizationSchema from '../components/OrganizationSchema.astro'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import Tracking from '../components/Tracking.astro'
 import SiteStyles from '../components/SiteStyles.astro'
-const contactHref = "/?service=E-Transport#contact"
+const contactHref = "#contact"
 ---
 <SiteLayout {contactHref}>
 <Fragment slot="head">
@@ -32,16 +36,16 @@ const contactHref = "/?service=E-Transport#contact"
 <CommercialService
   {contactHref}
   title="Launch films for electric rides."
-  intro="Show riders the engineering up close and the bike in motion, from a retailer’s product page to its first social ad."
-  booking="Plan a product shoot"
+  intro="Content that sells your experiences faster than we can shoot them."
+  heroVideo="/media/e-transport-header.mp4"
+  booking="Book your Shoot"
   project="Electric Motion Escape"
-  description="The US launch paired a film for the Escape with studio photography and more than ten short edits for product listings and social."
+  description="Bringing the French company to US viewers. With a full day studio shoot, we were able to turn launch promos, teasers, photography, and social ads. Paired with Lifestyle content in the Florida Keys, this package was destined for success."
   still="https://i.vimeocdn.com/video/2017498297-0a568c6943808b02baa03affb727d00abd85f69081dcce47c4718627bd84e60b-d_960x540?r=pad"
   alt="Electric Motion Escape launch film"
   film="https://player.vimeo.com/video/1085849359?autoplay=1&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;color=ff4800"
   caseStudy="/project/electricmotion"
   packagesHeading="Build your launch library"
-  detailHeading="From the studio to the trail"
   packages={[
     {
       name: "The Launch Kit",
@@ -55,8 +59,14 @@ const contactHref = "/?service=E-Transport#contact"
     },
   ]}
 >
-  <p>Macro shots let a buyer inspect the drivetrain. Riding footage shows the whole machine at work. Together they give your product page both the close detail and the experience of the ride.</p>
-  <a href="https://youtu.be/KXu_zAFlaL4" target="_blank" rel="noopener" data-film="https://www.youtube-nocookie.com/embed/KXu_zAFlaL4?autoplay=1&amp;rel=0">Watch the HeyBike Ranger out on the trail →</a>
+  <ServiceFeature slot="second-feature" title="Hynox Flex" still="/media/hynox-flex.webp" film="https://player.vimeo.com/video/1249911007?autoplay=1&amp;dnt=1">
+    <p>Shooting across Florida for this Shenzhen based company gave us the versatility we needed to craft a full suite of deliverables. Pairing the right talent, unique scenarios, and a fun storyline, this project launched!</p>
+    <a href="https://hynoxbikes.com/products/flex" target="_blank" rel="noopener">See the content in action →</a>
+  </ServiceFeature>
 </CommercialService>
+<Timeline />
+<video src="/media/e-transport-header.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true" style="display:block;width:100%;height:480px;object-fit:cover"></video>
+<Guarantee />
+<Contact service="E-Transport" />
 </main>
 </SiteLayout>

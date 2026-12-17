@@ -1,0 +1,26 @@
+---
+interface Props {
+  title: string
+  still: string
+  film: string
+}
+const { title, still, film } = Astro.props
+---
+<section class="feature">
+  <div class="vframe">
+    <img src={still} alt="" loading="lazy" />
+    <button class="vplay" type="button" data-src={film} data-track={title} aria-label={`Play the film: ${title}`}>
+      <span class="pbtn" aria-hidden="true"></span><span class="mono">Play the film</span>
+    </button>
+  </div>
+  <div><h2 class="h2">{title}</h2><slot /></div>
+</section>
+<style>
+  .feature { display: grid; grid-template-columns: 1.4fr .8fr; align-items: center; gap: clamp(22px, 4vw, 56px); margin-block: clamp(38px, 6vw, 78px); }
+  .feature img { width: 100%; height: 100%; object-fit: cover; }
+  .feature :global(p) { color: var(--m); margin: 14px 0; }
+  @media (max-width: 700px) {
+    .feature { grid-template-columns: 1fr; }
+    .feature .vframe { order: 1; }
+  }
+</style>

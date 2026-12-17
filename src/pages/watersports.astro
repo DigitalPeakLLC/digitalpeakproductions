@@ -1,11 +1,14 @@
 ---
+import Contact from '../components/Contact.astro'
+import Guarantee from '../components/Guarantee.astro'
+import Timeline from '../components/Timeline.astro'
 import CommercialService from '../components/CommercialService.astro'
 import Testimonial from '../components/Testimonial.astro'
 import OrganizationSchema from '../components/OrganizationSchema.astro'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import Tracking from '../components/Tracking.astro'
 import SiteStyles from '../components/SiteStyles.astro'
-const contactHref = "/?service=Watersports#contact"
+const contactHref = "#contact"
 ---
 <SiteLayout {contactHref}>
 <Fragment slot="head">
@@ -34,25 +37,29 @@ const contactHref = "/?service=Watersports#contact"
   {contactHref}
   title="Built for the water. Shot in it."
   intro="Product films for brands whose gear needs to be seen from the boat, from the air, and under the surface."
-  booking="Plan a watersports shoot"
+  heroVideo="/media/watersports-header.mp4"
+  booking="Book your Shoot"
   project="LungTank in Key West"
   description="The crew took LungTank’s breathing tank underwater in the Keys to make social ads that show what using it feels like."
   still="/media/lungtank-underwater-breathing-key-west-reef-loop.webp"
   alt="A diver using LungTank equipment underwater"
   film="https://player.vimeo.com/video/1085792622?autoplay=1&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;color=ff4800"
   caseStudy="/project/lungtank"
-  packagesHeading="Films and footage for your gear"
-  detailHeading="Above and below the surface"
+  packagesHeading="Build a Package"
   packages={[
-    {
-      name: "Product campaign",
-      summary: "A main film with shorter pieces for the campaign.",
-      items: ["One- to two-minute brand film", "Two 45-second product films", "Five 20-second social teasers", "Three sales-focused edits"],
-    },
+    { name: "Starter Pack", summary: "", items: ["One-Minute Hero Film", "2x Social Shorts", "10+ Photos"] },
+    { name: "Pro Package", summary: "", items: ["Two-Minute Brand Film", "2x One-Minute Product Films", "5x Retargeting Ads", "60+ Photos"] },
+    { name: "Build Your Own", summary: "Got something in mind? Let’s make it happen.", items: [] },
   ]}
 >
-  <p>Underwater cinematography shows gear in use. Boat-to-boat tracking follows the action at water level, while aerials put the rider and the location in the same frame.</p>
-  <Testimonial author="LungTank">They had ideas we had never even thought about. It brought new life to our site and ads.</Testimonial>
+  <section slot="second-feature" class="sec">
+    <h2 class="h2">Above and below the surface</h2>
+    <p class="lead">Underwater cinematography shows gear in use. Boat-to-boat tracking follows the action at water level, while aerials put the rider and the location in the same frame.</p>
+    <Testimonial author="LungTank">They had ideas we had never even thought about. It brought new life to our site and ads.</Testimonial>
+  </section>
 </CommercialService>
+<Timeline />
+<Guarantee />
+<Contact service="Watersports" />
 </main>
 </SiteLayout>

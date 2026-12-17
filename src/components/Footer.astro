@@ -44,7 +44,6 @@ const { light, contactHref } = Astro.props
       <li><a href="/work">Our work</a></li>
       <li><a href="/about-us">The team</a></li>
       <li><a href="/blog">Blog</a></li>
-      <li class="footer-desktop"><a href="/privacy">Privacy policy</a></li>
     </ul>
   </nav>
   <details class="footer-mobile footer-services">
@@ -54,9 +53,9 @@ const { light, contactHref } = Astro.props
   {contactHref !== '#contact' && <a class="btn solid footer-booking" href={contactHref}>Book a shoot</a>}
 </div>
 <div class="fbot">
-  <span>© <span data-year>2026</span> Digital Peak Productions LLC</span>
-  <span class="footer-desktop">Emmy Award · VisitFL “The Henry” · FAA Part 107 certified</span>
-  <a class="footer-mobile" href="/privacy">Privacy</a>
+  <a href="/privacy">Privacy policy</a>
+  <span><a href="/website">Web Design</a> polished by <a href="https://henjiman.com/" target="_blank" rel="noopener">Ben Hayden</a></span>
+  <span class="copyright">© <span data-year>2026</span> Digital Peak Productions LLC</span>
 </div>
 </div></footer>
 <dialog class="trust" id="trust" aria-label="Trusted by">
@@ -67,6 +66,7 @@ const { light, contactHref } = Astro.props
 </dialog>
 
 <style>
+  .copyright { flex-basis: 100%; }
   @media (min-width: 901px) {
     .footer-brand { --map-gap: 48px; }
     .footer-keys {

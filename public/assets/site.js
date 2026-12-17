@@ -254,7 +254,7 @@
 
   /* ---- hero: side curtains ---- */
   $$('.hero').forEach(function (h) {
-    setTimeout(function () { h.classList.add('open'); }, reduce ? 0 : 150);
+    setTimeout(function () { h.classList.add('open'); }, reduce ? 0 : 50);
   });
 
   /* ---- easter egg: who trusts us ---- */
@@ -308,7 +308,7 @@
     var goal = $('input[name=goal]', f), err = $('.err', f);
     var inquiry = new URLSearchParams(location.search);
     var project = f.closest('#contact') && inquiry.get('project');
-    var service = f.closest('#contact') && inquiry.get('service');
+    var service = f.closest('#contact') && (f.dataset.service || inquiry.get('service'));
     $$('.chip', f).forEach(function (c) {
       c.addEventListener('click', function () { $$('.chip', f).forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); }); goal.value = c.dataset.v; err.textContent = ''; });
     });
