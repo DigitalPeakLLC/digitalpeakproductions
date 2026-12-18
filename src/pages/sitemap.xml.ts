@@ -3,30 +3,11 @@ import { getProjects } from '../data/projects'
 
 export const GET: APIRoute = async ({ site }) => {
   const projects = await getProjects()
-  const paths = [
-    '/',
-    '/hospitality',
-    '/transport',
-    '/watersports',
-    '/realestate',
-    '/weddings',
-    '/website',
-    '/about-us',
-    '/work',
-    '/blog',
-    '/privacy',
-    ...projects.map(({ id }) => `/project/${id}`),
-    '/video-production-florida-keys-guide',
-    '/showcasing-experiences-not-amenities-video',
-    '/video-roi-hospitality-measuring-bookings',
-    '/beyond-the-drone-shot-storytelling-techniques-that-sell-the-resort-experience',
-    '/wedding-videographer-florida-keys',
-    '/wedding-film-locations-florida-keys',
-    '/real-estate-content-preparation-checklist',
-    '/drone-filming-florida-keys-video-production',
-    '/underwater-video-production-for-key-west-resorts-and-hotels-5-reasons-why-it-works',
-    '/commercial-video-production-florida-keys',
-  ]
+  const pages = import.meta.glob('./**/*.astro', { query: '?raw', import: 'default', eager: true })
+  const paths = Object.entries(pages)
+    .filter(([file, source]) => !file.includes('[') && !/name=["']robots["'][^>]*noindex/i.test(String(source)))
+    .map(([file]) => file.slice(1).replace(/(\/index)?\.astro$/, '') || '/')
+  paths.push(...projects.map(({ id }) => `/project/${id}`))
   const urls = paths.map(path => `<url><loc>${new URL(path, site).href}</loc></url>`)
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

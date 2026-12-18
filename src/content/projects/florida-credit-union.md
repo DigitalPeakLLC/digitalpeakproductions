@@ -9,6 +9,8 @@ workThumbnail: https://i.vimeocdn.com/video/2160267900-ed1109f1924450d0bba87668c
 filmPoster: https://i.vimeocdn.com/video/2160267900-ed1109f1924450d0bba87668cca09ba0811daa5ab63e7c732f09f076cf581531-d_1280x720?r=pad
 summary: Ten commercials starring Danny Wuerffel, filmed over three shoot days in Florida.
 filmUrl: https://player.vimeo.com/video/1194540083?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800
+filmUploadDate: '2026-05-21'
+filmDuration: 30
 seo:
   title: Florida Credit Union TV Commercials with Danny Wuerffel | Digital Peak
   description: Digital Peak Productions produced ten Florida Credit Union TV commercials featuring Heisman Trophy

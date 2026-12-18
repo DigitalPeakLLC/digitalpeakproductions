@@ -9,6 +9,8 @@ workThumbnail: /media/lungtank-underwater-breathing-key-west-reef-loop.webp
 filmPoster: /media/lungtank-underwater-breathing-key-west-reef-loop.webp
 summary: Social ads filmed above and below the water in Key West.
 filmUrl: https://player.vimeo.com/video/1085792622?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800
+filmUploadDate: '2025-05-19'
+filmDuration: 70
 thumbnailVideo: '1085792622'
 seo:
   title: 'LungTank Underwater Video Production in Key West: Case Study | Digital Peak'

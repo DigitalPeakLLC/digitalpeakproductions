@@ -9,6 +9,8 @@ workThumbnail: /media/clark-university-techquest-apprenticeship-interviews-loop.
 filmPoster: /media/clark-university-techquest-apprenticeship-interviews-loop.webp
 summary: Eight films drawn from 14 documentary interviews about apprenticeship.
 filmUrl: https://player.vimeo.com/video/1085834130?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800
+filmUploadDate: '2025-05-19'
+filmDuration: 496
 bodyVideo: /media/clark-techxcel.mp4
 seo:
   title: Clark University Apprenticeship Video Production Case Study | Digital Peak

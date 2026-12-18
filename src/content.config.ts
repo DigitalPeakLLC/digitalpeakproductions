@@ -22,6 +22,8 @@ const projects = defineCollection({
     summary: z.string(),
     bodyVideo: z.string().optional(),
     filmUrl: z.url().optional(),
+    filmUploadDate: z.iso.date().optional(),
+    filmDuration: z.number().int().positive().optional(),
     thumbnailVideo: z.string().optional(),
     filmCredit: z.object({ text: z.string(), url: z.url() }).optional(),
     filmPlaceholder: z.string().optional(),
@@ -42,6 +44,8 @@ const projects = defineCollection({
       z.object({ image: z.string(), alt: z.string(), caption: z.string().optional() }),
       z.object({ theme: z.string(), caption: z.string() }),
     ])).default([]),
+  }).refine(project => !project.filmUrl || (project.filmUploadDate && project.filmDuration), {
+    message: 'Published films need filmUploadDate and filmDuration in seconds',
   }),
 })
 

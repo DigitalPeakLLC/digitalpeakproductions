@@ -34,12 +34,13 @@ Describe what the crew did and why.
 Describe what the client received.
 ```
 
-The template supplies the H1 from `title`. Use `##` for story sections. Choose an existing theme such as `l-sun`, `l-sea`, or `l-studio`. Assign the three images independently: `heroImage` fills the header, `workThumbnail` appears on Work and in selected reels, and `filmPoster` covers the player before playback. Local asset paths start at `/media/` or `/images/`. The SEO share image needs an absolute URL.
+The template supplies the H1 from `title`. Use `##` for story sections. Choose an existing theme such as `l-sun`, `l-sea`, or `l-studio`. Assign the three images independently: `heroImage` fills the header, `workThumbnail` appears on Work and in selected reels, and `filmPoster` provides the video thumbnail and player background. Local asset paths start at `/media/` or `/images/`. The SEO share image needs an absolute URL.
 
 ## Optional content
 
 | Field | What to supply |
 | --- | --- |
+| `filmUploadDate`, `filmDuration` | Required with `filmUrl`. Use the original upload date in quotes (YYYY-MM-DD) and the duration in whole seconds from Vimeo. |
 | `filmUrl`, `filmCredit` | A player embed URL, such as `https://player.vimeo.com/video/123456789?autoplay=1&dnt=1`. A linked credit takes `{ text, url }`. |
 | `facts`, `credits` | Each is a list of sidebar rows with `label`, `value`, and an optional `url`. A value may be a string or a list of strings for deliverables. Quote numeric text such as `"2027"`. |
 | `bodyVideo`, `testimonial`, `gallery` | These follow the story in that order. Supply a video path, a quote with `{ author, quote }`, or a list of images with `{ image, alt }`. |

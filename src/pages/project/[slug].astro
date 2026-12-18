@@ -23,8 +23,17 @@ const { title, category, theme, heroImage, filmPoster, summary, filmUrl, filmCre
 const contactHref = `/?project=${encodeURIComponent(title)}#contact`
 const canonical = new URL(`/project/${project.id}`, Astro.site).href
 const home = new URL('/', Astro.site).href
+const player = filmUrl ? new URL(filmUrl) : undefined
+player?.searchParams.delete('autoplay')
 const creativeWork = {
-  '@context': 'https://schema.org', '@type': 'CreativeWork', name: title,
+  ...(player && {
+    embedUrl: player.href,
+    thumbnailUrl: new URL(filmPoster, home).href,
+    description: summary,
+    uploadDate: project.data.filmUploadDate,
+    duration: `PT${project.data.filmDuration}S`,
+  }),
+  '@context': 'https://schema.org', '@type': player ? 'VideoObject' : 'CreativeWork', name: title,
   about: seo.about ?? project.data.reel?.description ?? summary,
   creator: { '@id': home + '#org' }, url: canonical,
 }
@@ -62,7 +71,7 @@ const breadcrumbs = {
     <Tracking />
   </Fragment>
   <main id="main">
-    <ProjectHero {title} {category} {theme} poster={heroImage} {filmPoster} {summary} {filmUrl}>
+    <ProjectHero {title} {category} {theme} poster={heroImage} {filmPoster} {summary} embedUrl={player?.href}>
       {filmCredit && <span slot="credit" class="credit"><a href={filmCredit.url} target="_blank" rel="noopener">{filmCredit.text}</a></span>}
       {project.data.filmPlaceholder && <Fragment>
         <span class="mtag" style="top:14px;bottom:auto">{project.data.filmPlaceholder}</span>

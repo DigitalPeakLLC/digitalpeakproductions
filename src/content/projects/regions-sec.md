@@ -9,8 +9,10 @@ workThumbnail: /media/regions-extra-welcome-to-the-sec-espn-jon-sumrall-loop.web
 filmPoster: /media/regions-extra-welcome-to-the-sec-espn-jon-sumrall-loop.webp
 summary: We shot and edited the ESPN series introducing the SEC’s new head coaches.
 filmUrl: https://player.vimeo.com/video/1201951792?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800
+filmUploadDate: '2026-06-16'
+filmDuration: 2947
 seo:
-  title: 'Regions Extra: Welcome to the SEC on ESPN | Digital Peak Productions'
+  title: Regions Extra SEC Documentary Series on ESPN | Digital Peak
   description: 'Digital Peak Productions shot and edited Regions Extra: Welcome to the SEC, an ESPN series introducing
     the conference''s new head coaches, including the Florida Gators'' Jon Sumrall.'
   image: https://i.vimeocdn.com/video/2169428182-f8dfe9dbd9d9fcd3e976fbd78981a62e4500e3a0a4ce514f7a0f6b75b938eacf-d_1280x720?r=pad

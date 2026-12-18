@@ -9,12 +9,14 @@ workThumbnail: /media/marriott-the-atterbury-hotel-hero-film-loop.webp
 filmPoster: /media/marriott-the-atterbury-hotel-hero-film-loop.webp
 summary: A hotel film pairing the Atterbury’s architecture with scenes of guest life.
 filmUrl: https://player.vimeo.com/video/1249910808?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800
+filmUploadDate: '2026-11-25'
+filmDuration: 94
 filmCredit:
   text: with Isaac Maiselman ↗
   url: https://www.isaacm.com/
 bodyVideo: /media/hospitality-property.mp4
 seo:
-  title: 'Autograph Collection: The Atterbury | Digital Peak'
+  title: The Atterbury Pittsburgh Hotel Brand Film | Digital Peak
   description: How Digital Peak Productions and director Isaac Maiselman film The Atterbury and resorts across the
     Marriott family, from Aruba and Curaçao to Costa Rica.
   image: https://digitalpeakproductions.com/images/marriott-caribbean-resort-couple-laughing-in-beach-hammock.jpg

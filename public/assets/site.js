@@ -344,6 +344,28 @@
     });
   });
 
+  var player = $('iframe[data-project-film]');
+  if (player) {
+    var origin = new URL(player.src).origin;
+    function listenForPlay() {
+      player.contentWindow.postMessage(JSON.stringify({ method: 'addEventListener', value: 'play' }), origin);
+    }
+    function onVideoMessage(event) {
+      if (event.origin !== origin || event.source !== player.contentWindow) return;
+      var data = event.data;
+      if (typeof data === 'string') {
+        try { data = JSON.parse(data); } catch (e) { return; }
+      }
+      if (data && data.event === 'play') {
+        track('ViewContent', 'video_start', { content_name: player.title, content_type: 'video' });
+        removeEventListener('message', onVideoMessage);
+      }
+    }
+    addEventListener('message', onVideoMessage);
+    player.addEventListener('load', listenForPlay);
+    listenForPlay();
+  }
+
   /* ---- Vimeo click-to-play (keeps pages light until someone hits play) ---- */
   $$('.vplay[data-src]').forEach(function (b) {
     b.addEventListener('click', function () {

@@ -9,6 +9,8 @@ workThumbnail: https://i.vimeocdn.com/video/2017421343-24e5543f9fb60e0e6f483601a
 filmPoster: https://i.vimeocdn.com/video/2017421343-24e5543f9fb60e0e6f483601a0fd35a2b5be0d5adf510e0839b4fad895157885-d_1280x720?r=pad
 summary: A five-minute golf documentary shot with six cameras.
 filmUrl: https://player.vimeo.com/video/1085786079?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800
+filmUploadDate: '2025-05-19'
+filmDuration: 60
 seo:
   title: Bad Birdie Troon Caddie Open Golf Documentary | Digital Peak Productions
   description: 'A golf documentary for Bad Birdie: three days and six cameras at Pinehurst Courses 7 and 8, telling

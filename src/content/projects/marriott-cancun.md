@@ -10,8 +10,10 @@ filmPoster: /media/marriott-cancun.webp
 summary: Four days in Cancun with Marriott-approved vendor Isaac Maiselman, filming a family stay and an architectural
   tour for the resort’s sales team.
 filmUrl: https://player.vimeo.com/video/1254573342?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800
+filmUploadDate: '2026-12-11'
+filmDuration: 72
 seo:
-  title: Marriott Cancun, An All-Inclusive Resort | Digital Peak
+  title: Marriott Cancun All-Inclusive Resort Film | Digital Peak
   description: Four days in Cancun with Marriott-approved vendor Isaac Maiselman, filming a family stay and an architectural
     tour for the resort’s sales team.
   image: https://digitalpeakproductions.com/media/marriott-cancun.webp

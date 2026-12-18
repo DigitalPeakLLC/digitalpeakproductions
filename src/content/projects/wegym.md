@@ -9,6 +9,8 @@ workThumbnail: /media/wegym-fitness-studio-product-launch-loop.webp
 filmPoster: /media/wegym-fitness-studio-product-launch-loop.webp
 summary: Five films, four performers, and one day in a Connecticut studio.
 filmUrl: https://player.vimeo.com/video/1085840399?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800
+filmUploadDate: '2025-05-19'
+filmDuration: 27
 seo:
   title: WeGym Fitness Product Launch Video Case Study | Digital Peak
   description: 'A single-day Connecticut studio shoot for WeGym: four performers, four scenes and four products,

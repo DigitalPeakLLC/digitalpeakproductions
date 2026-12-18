@@ -1,5 +1,5 @@
 ---
-const { title, category, theme, poster, filmPoster = poster, backgroundVideo, summary, filmUrl, caption = title + " · the film" } = Astro.props
+const { title, category, theme, poster, filmPoster = poster, backgroundVideo, summary, embedUrl, caption = title + " · the film" } = Astro.props
 ---
 <section class="cs-hero">
   <div class={`loop ${theme} has-media`} data-vbg={backgroundVideo} aria-hidden="true">
@@ -15,9 +15,7 @@ const { title, category, theme, poster, filmPoster = poster, backgroundVideo, su
 <section class="feat" aria-label={caption}>
   <div class="wrap">
     <div class={`vframe ${theme}`} data-bg={filmPoster}>
-      {filmUrl ? <button type="button" class="vplay" data-src={filmUrl} data-track={caption} aria-label={`Play ${caption}`}>
-        <span class="pbtn" aria-hidden="true"></span><span class="mono">Play the film</span>
-      </button> : <slot />}
+      {embedUrl ? <iframe src={embedUrl} title={caption} data-project-film loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe> : <slot />}
     </div>
     <p class="vcap mono">{caption}<slot name="credit" /></p>
   </div>

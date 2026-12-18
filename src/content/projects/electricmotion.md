@@ -9,6 +9,8 @@ workThumbnail: https://i.vimeocdn.com/video/2017498297-0a568c6943808b02baa03affb
 filmPoster: https://i.vimeocdn.com/video/2017498297-0a568c6943808b02baa03affb727d00abd85f69081dcce47c4718627bd84e60b-d_1280x720?r=pad
 summary: A US launch film and studio photography for the Escape electric motorcycle.
 filmUrl: https://player.vimeo.com/video/1085849359?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800
+filmUploadDate: '2025-05-19'
+filmDuration: 22
 seo:
   title: Electric Motion E-Bike Launch Video Production Case Study | Digital Peak
   description: 'Studio video production for Electric Motion''s Escape e-bike: sliders, macro and probe lenses, VO

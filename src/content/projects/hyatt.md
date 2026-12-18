@@ -9,6 +9,8 @@ workThumbnail: /media/hyatt-centric-south-beach-rooftop-pool-loop.webp
 filmPoster: /media/hyatt-centric-south-beach-rooftop-pool-loop.webp
 summary: A hotel film and a series of shorts that take guests from the rooms to the South Beach rooftop.
 filmUrl: https://player.vimeo.com/video/1085764023?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800
+filmUploadDate: '2025-05-19'
+filmDuration: 45
 filmCredit:
   text: with Isaac Maiselman ↗
   url: https://www.isaacm.com/
