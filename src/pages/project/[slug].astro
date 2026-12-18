@@ -1,0 +1,98 @@
+---
+import { render } from 'astro:content'
+import { getProjects } from '../../data/projects'
+import OrganizationSchema from '../../components/OrganizationSchema.astro'
+import ProjectHero from '../../components/ProjectHero.astro'
+import NextProject from '../../components/NextProject.astro'
+import Testimonial from '../../components/Testimonial.astro'
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import Tracking from '../../components/Tracking.astro'
+import SiteStyles from '../../components/SiteStyles.astro'
+
+export async function getStaticPaths() {
+  const projects = await getProjects()
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(index + 1) % projects.length] },
+  }))
+}
+
+const { project, next } = Astro.props
+const { Content } = await render(project)
+const { title, category, theme, heroImage, filmPoster, summary, filmUrl, filmCredit, seo, facts, credits, gallery, testimonial, liveUrl } = project.data
+const contactHref = `/?project=${encodeURIComponent(title)}#contact`
+const canonical = new URL(`/project/${project.id}`, Astro.site).href
+const home = new URL('/', Astro.site).href
+const creativeWork = {
+  '@context': 'https://schema.org', '@type': 'CreativeWork', name: title,
+  about: seo.about ?? project.data.reel?.description ?? summary,
+  creator: { '@id': home + '#org' }, url: canonical,
+}
+const breadcrumbs = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { name: 'Home', item: home },
+    { name: 'Work', item: new URL('/work', home).href },
+    { name: seo.breadcrumb ?? title, item: canonical },
+  ].map((item, index) => ({ '@type': 'ListItem', position: index + 1, ...item })),
+}
+---
+<SiteLayout active="/work" {contactHref}>
+  <Fragment slot="head">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description}>
+    <link rel="canonical" href={canonical}>
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:site_name" content="Digital Peak Productions">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content={seo.title}>
+    <meta property="og:description" content={seo.description}>
+    <meta property="og:url" content={canonical}>
+    <meta property="og:image" content={seo.image}>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={seo.title}>
+    <meta name="twitter:description" content={seo.description}>
+    <meta name="theme-color" content="#050506">
+    <SiteStyles />
+    <OrganizationSchema image={seo.image} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(creativeWork).replace(/</g, '\\u003c')} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbs).replace(/</g, '\\u003c')} />
+    <Tracking />
+  </Fragment>
+  <main id="main">
+    <ProjectHero {title} {category} {theme} poster={heroImage} {filmPoster} {summary} {filmUrl}>
+      {filmCredit && <span slot="credit" class="credit"><a href={filmCredit.url} target="_blank" rel="noopener">{filmCredit.text}</a></span>}
+      {project.data.filmPlaceholder && <Fragment>
+        <span class="mtag" style="top:14px;bottom:auto">{project.data.filmPlaceholder}</span>
+        <span class="vplay ghost" aria-hidden="true"><span class="pbtn"></span></span>
+      </Fragment>}
+    </ProjectHero>
+    <section class="sec"><div class="wrap cs-body">
+      <article class="prose">
+        <Content />
+        {project.data.bodyVideo && <video src={project.data.bodyVideo} autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;height:auto"></video>}
+        {testimonial && <Testimonial author={testimonial.author}>{testimonial.quote}</Testimonial>}
+        {gallery.length > 0 && <div class="gallery">
+          {gallery.map(item => {
+            if (!('image' in item)) return <div class={`loop ${item.theme}`} aria-hidden="true"><span class="mtag">{item.caption}</span></div>
+            if (item.caption) return <div class="ph wide" data-img={item.image} data-alt={item.alt} role="img" aria-label={item.alt}><span class="mtag">{item.caption}</span></div>
+            return <img loading="lazy" style="width:100%;height:auto" src={item.image} alt={item.alt} />
+          })}
+        </div>}
+      </article>
+      <aside class="cs-side">
+        {[facts, credits].filter(group => group.length > 0).map(group => <div class="card"><dl>
+          {group.map(({ label, value, url }) => <div><dt>{label}</dt><dd>
+            {Array.isArray(value) ? <ul style="margin:6px 0 0;padding-left:18px">{value.map(item => <li>{item}</li>)}</ul>
+              : url ? <a href={url} target="_blank" rel="noopener">{value}</a> : value}
+          </dd></div>)}
+        </dl></div>)}
+        {liveUrl && <a class="btn line" href={liveUrl} rel="noopener" style="width:100%" target="_blank">See the content live</a>}
+        <a class="btn solid" href={contactHref} style="width:100%">Make one like this</a>
+      </aside>
+    </div></section>
+    <NextProject href={`/project/${next.id}`} title={next.data.workTitle} />
+  </main>
+</SiteLayout>

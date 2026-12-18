@@ -1,0 +1,25 @@
+---
+import { getEntry } from 'astro:content'
+import FilmReel from './FilmReel.astro'
+
+interface Props {
+  picks: { id: string; title?: string; label?: string }[]
+  showDragCue?: boolean
+}
+const { picks, showDragCue } = Astro.props
+const cards = await Promise.all(picks.map(async pick => {
+  const project = await getEntry('projects', pick.id)
+  if (!project?.data.reel) throw new Error(`Missing project or reel details for "${pick.id}"`)
+  const { reel, workThumbnail, theme, thumbnailVideo } = project.data
+  return { ...reel, ...pick, workThumbnail, theme, thumbnailVideo }
+}))
+---
+<FilmReel {showDragCue}>
+  {cards.map(card => <a class="cell" href={`/project/${card.id}`}>
+    <div class={`loop ${card.theme} has-media`} data-bg={card.workThumbnail} data-vbg={card.thumbnailVideo} aria-hidden="true"></div>
+    <div class="meta">
+      <span class="mono">{card.label}</span><h3>{card.title}</h3><p>{card.description}</p>
+      <span class="cta">See the case study →</span>
+    </div>
+  </a>)}
+</FilmReel>

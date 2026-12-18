@@ -1,6 +1,6 @@
 ---
 import ContactDetails from '../components/ContactDetails.astro'
-import FilmReel from '../components/FilmReel.astro'
+import ProjectReel from '../components/ProjectReel.astro'
 import OrganizationSchema from '../components/OrganizationSchema.astro'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import Tracking from '../components/Tracking.astro'
@@ -48,7 +48,13 @@ import SiteStyles from '../components/SiteStyles.astro'
 </div>
 <section class="sec" id="proof" style="padding-bottom:0">
 <div class="wrap sh"><div><h2 class="h2">Our latest work.</h2></div><p class="lead" style="margin:0;max-width:320px">A few favorites from our crew.</p></div>
-<FilmReel><a class="cell" href="/project/ecoflow"><div class="loop l-forest has-media" data-bg="/media/ecoflow-trail-series-north-carolina-mountain-launch-loop.webp" aria-hidden="true"></div><div class="meta"><span class="mono">EcoFlow</span><h3>Product Launch</h3><p>A global launch film shot two days deep in the North Carolina backcountry.</p><span class="cta">See the case study →</span></div></a><a class="cell" href="/project/marriott"><div class="loop l-sun has-media" data-bg="/media/marriott-the-atterbury-hotel-hero-film-loop.webp" aria-hidden="true"></div><div class="meta"><span class="mono">Autograph Collection: The Atterbury</span><h3>Hero Film</h3><p>A two-day lifestyle and architecture shoot in Pittsburgh&#x27;s theater district, made with Isaac Maiselman.</p><span class="cta">See the case study →</span></div></a><a class="cell" href="/project/hyatt"><div class="loop l-pool has-media" data-bg="/media/hyatt-centric-south-beach-rooftop-pool-loop.webp" aria-hidden="true"></div><div class="meta"><span class="mono">Hyatt Centric</span><h3>Rooms &amp; Suites</h3><p>Luxury lifestyle content for a South Beach hotel that lifted engagement and corporate bookings.</p><span class="cta">See the case study →</span></div></a><a class="cell" href="/project/electricmotion"><div class="loop l-studio has-media" data-bg="https://i.vimeocdn.com/video/2017498297-0a568c6943808b02baa03affb727d00abd85f69081dcce47c4718627bd84e60b-d_960x540?r=pad" aria-hidden="true"></div><div class="meta"><span class="mono">Electric Motion</span><h3>Macro &amp; Studio</h3><p>A studio launch for the Escape e-bike, edited for retail listings and ads for Amazon and social.</p><span class="cta">See the case study →</span></div></a><a class="cell" href="/project/lungtank"><div class="loop l-sea has-media" data-bg="/media/lungtank-underwater-breathing-key-west-reef-loop.webp" data-vbg="1085792622" aria-hidden="true"></div><div class="meta"><span class="mono">LungTank</span><h3>Underwater</h3><p>Underwater and aerial social ads for an Australian dive-tech brand, shot in Key West.</p><span class="cta">See the case study →</span></div></a></FilmReel>
+<ProjectReel picks={[
+  { id: "ecoflow", label: "EcoFlow" },
+  { id: "marriott", label: "Autograph Collection: The Atterbury", title: "Hero Film" },
+  { id: "hyatt", label: "Hyatt Centric" },
+  { id: "electricmotion", label: "Electric Motion", title: "Macro & Studio" },
+  { id: "lungtank", label: "LungTank" },
+]} />
 </section>
 
 <section class="sec" id="contact">
