@@ -43,9 +43,9 @@ import Contact from '../components/Contact.astro'
 </FilmHero>
 <div class="studio-credentials">
   <ul class="wrap" aria-label="Studio credentials">
-    <li><a href="/about-us"><strong>Emmy-winning</strong> crew</a></li>
-    <li><strong>10+ years</strong> in commercial production</li>
-    <li>VisitFL: Henry Award</li>
+    <li><a href="/about-us"><strong>Emmy</strong> winning crew</a></li>
+    <li><a href="/work"><strong>10+ years</strong> in production</a></li>
+    <li><a href="https://www.visitflorida.com/" target="_blank" rel="noopener"><strong>Henry Award</strong> Visit Florida</a></li>
   </ul>
 </div>
 <section class="sec" id="proof" style="padding-bottom:0">
@@ -89,65 +89,46 @@ import Contact from '../components/Contact.astro'
   }
 
   .studio-credentials {
-    padding-block: clamp(16px, 2vw, 30px);
+    padding-block: clamp(18px, 2vw, 30px);
     border-block: 1px solid rgba(255, 255, 255, 0.05);
     background: #111114;
   }
   .studio-credentials ul {
     list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: center;
-    gap: 8px clamp(16px, 2vw, 32px);
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    max-width: 900px;
     font-family: var(--hd);
-    font-size: clamp(17px, 1.55vw, 23px);
-    line-height: 1.35;
-    color: var(--w);
+    font-size: clamp(12px, 1.5vw, 17px);
+    line-height: 1.3;
   }
-  .studio-credentials a {
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-color: #8e795b;
+  .studio-credentials a { display: block; color: var(--w); text-decoration: none; }
+  .studio-credentials a:hover { color: var(--w); }
+  .studio-credentials strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: clamp(15px, 4.2vw, 28px);
+    line-height: 1.15;
+    white-space: nowrap;
+    color: var(--gold);
     text-underline-offset: 0.2em;
     text-decoration-thickness: 1px;
   }
-  .studio-credentials a:is(:hover, :focus-visible) { text-decoration-color: var(--gold); }
-  .studio-credentials strong { color: var(--gold); }
   .studio-credentials li:nth-child(2) strong { color: var(--t2); }
-  @media (min-width: 761px) {
-    .studio-credentials li:first-child { margin-inline-end: 28px; }
-    .studio-credentials li + li::before {
-      content: "";
-      display: inline-block;
-      width: 1px;
-      height: 0.85em;
-      margin-right: clamp(16px, 2vw, 32px);
-      background: #5d5751;
-      vertical-align: -0.03em;
-    }
-  }
+  .studio-credentials li:nth-child(3) strong { color: var(--o2); }
+  .studio-credentials a:is(:hover, :focus-visible) strong { text-decoration: underline; }
   @media (max-width: 760px) {
-    .studio-credentials { padding-block: 16px; }
-    .studio-credentials ul {
-      display: grid;
-      grid-template-columns: minmax(max-content, 1.16fr) minmax(0, 1fr);
-      align-items: start;
-      gap: 16px 48px;
-      font-size: 14px;
-    }
-    .studio-credentials strong {
-      display: block;
-      margin-bottom: 4px;
-      font-size: clamp(17px, 5.1vw, 26px);
-      line-height: 1.15;
-    }
-    .studio-credentials li:last-child {
-      grid-column: 1 / -1;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      color: var(--m);
-      font-size: 13px;
-    }
+    .studio-credentials { padding-block: 10px; }
+    .studio-credentials ul { font-size: 11px; line-height: 1.2; }
+    .studio-credentials strong { margin-bottom: 1px; font-size: 14px; }
+    .home :global(.hin) { gap: 14px; padding-bottom: 24px; }
+    .home :global(.hin .plan-shoot) { min-height: 44px; gap: 12px; padding-left: 4px; }
+    .home :global(.hin .shutter) { width: 44px; height: 44px; }
+    .home :global(.hin .shutter .core) { width: 28px; height: 28px; }
+    .home :global(.hin .shutter .ring) { inset: -5px; }
+    .home :global(.hin .lbl) { font-size: 15px; }
+    .home :global(.hero .sub) { font-size: 16px; line-height: 1.45; margin-top: 14px; }
+    .home :global(.hero .fade) { background: linear-gradient(to top, var(--k), rgba(5, 5, 6, .66) 20%, rgba(5, 5, 6, .5) 40%, transparent 64%); }
   }
 </style>

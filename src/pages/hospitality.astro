@@ -8,6 +8,7 @@ import OrganizationSchema from '../components/OrganizationSchema.astro'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import Tracking from '../components/Tracking.astro'
 import SiteStyles from '../components/SiteStyles.astro'
+import { marriottCount } from '../data/hotels'
 const contactHref = "#contact"
 ---
 <SiteLayout {contactHref}>
@@ -77,6 +78,29 @@ const contactHref = "#contact"
   <source src="/media/caribbean-hammock-home-hero.mp4" type="video/mp4" />
 </video>
 <Guarantee />
+<section class="wrap isaac">
+  <img src="/media/atterbury-balcony-toast.webp" width="1600" height="896" loading="lazy" alt="Three friends toasting on a marble balcony in our film for The Atterbury, Autograph Collection" />
+  <div>
+    <h2 class="h2">The Marriott connection</h2>
+    <p>Isaac Maiselman is a Marriott-approved creator, and he’s the reason we’ve filmed {marriottCount} Marriott properties. He directs and our team shoots.</p>
+    <p>Between us, the parts that slow a hotel down are covered: brand standards, model and music licensing, and the right exports for every platform.</p>
+    <p><strong>With Marriott?</strong> Go straight to <a href="https://www.isaacm.com/contact" target="_blank" rel="noopener">Isaac</a>.<br><strong>With another brand?</strong> Reach out to <a href="https://www.isaacm.com/contact" target="_blank" rel="noopener">Isaac</a> or <a href={contactHref}>Digital Peak</a>.</p>
+    <a href="/project/marriott">See The Atterbury and the full hotel list →</a>
+  </div>
+</section>
 <Contact service="Hospitality" />
 </main>
 </SiteLayout>
+
+<style>
+  .isaac { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(22px, 4vw, 56px); padding-block: clamp(38px, 6vw, 78px); }
+  .isaac h2 { font-size: clamp(28px, 3.5vw, 48px); }
+  .isaac a { color: var(--t2); }
+  .isaac img { width: 100%; height: 100%; min-height: 300px; object-fit: cover; object-position: 78% 60%; border-radius: 18px; }
+  .isaac p { margin: 14px 0; color: var(--m); }
+  .isaac strong { color: var(--w); }
+  @media (max-width: 700px) {
+    .isaac { grid-template-columns: minmax(0, 1fr); }
+    .isaac img { min-height: 0; aspect-ratio: 16 / 10; }
+  }
+</style>

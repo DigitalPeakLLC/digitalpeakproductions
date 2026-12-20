@@ -38,7 +38,10 @@ credits:
   - label: Production company
     value: Digital Peak Productions
   - label: Underwater & aerial
-    value: Landon Jones & George Alexander
+    value: Landon Jones
+  - label: Underwater & aerial
+    value: George Alexander
+    url: https://www.thesunniside.com/
 liveUrl: https://lungtank.com/
 testimonial:
   author: LungTank
@@ -57,7 +60,7 @@ gallery:
 
 ## Below the surface
 
-Landon and George worked the reefs with underwater housings and GoPros, chasing the color and detail of Key West's marine life while keeping the product the hero of every frame.
+Landon and <a href="https://www.thesunniside.com/" target="_blank" rel="noopener">George</a> worked the reefs with underwater housings and GoPros, chasing the color and detail of Key West's marine life while keeping the product the hero of every frame.
 
 ## Above it
 

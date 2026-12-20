@@ -43,7 +43,7 @@ The fix is to set it by hand. Hold up something white or gray, like a dive slate
 
 ## What a real underwater shoot looks like
 
-[LungTank](/project/lungtank) is an Australian company that makes a breathing tank small enough to hold in one hand. They shipped it to the Keys and needed ads that showed what using it feels like. George and I worked the reefs with underwater housings and action cameras, and kept the product in the frame the whole time.
+[LungTank](/project/lungtank) is an Australian company that makes a breathing tank small enough to hold in one hand. They shipped it to the Keys and needed ads that showed what using it feels like. [George](https://www.thesunniside.com/) and I worked the reefs with underwater housings and action cameras, and kept the product in the frame the whole time.
 
 <div class="vframe">
 <img src="/media/lungtank-hero.webp" alt="" loading="lazy">

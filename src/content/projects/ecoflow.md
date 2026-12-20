@@ -39,6 +39,7 @@ credits:
     value: Angel Avalos, Cloud Cap Films
   - label: Cinematography
     value: George Alexander
+    url: https://www.thesunniside.com/
   - label: Stylist
     value: Maddi Dominger
     url: https://mhdominger.wixsite.com/maddidominger
