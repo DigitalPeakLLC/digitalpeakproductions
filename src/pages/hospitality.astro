@@ -11,8 +11,8 @@ import SiteStyles from '../components/SiteStyles.astro'
 import { marriottCount } from '../data/hotels'
 const contactHref = "#contact"
 const films = [
-  { title: 'Hyatt Centric South Beach', text: 'The rooftop, the rooms and the neighborhood around them.', still: '/media/hyatt-centric-south-beach-rooftop-pool-loop.webp', id: 1085764023, href: '/project/hyatt' },
-  { title: 'Marriott Cancun', text: 'Four days, one family and a resort full of reasons to stay.', still: '/media/marriott-cancun.webp', id: 1254573342, href: '/project/marriott-cancun' },
+  { title: ['Hyatt Centric', 'South Beach'], text: 'The rooftop, the rooms and the neighborhood around them.', still: '/media/hyatt-centric-south-beach-rooftop-pool-loop.webp', id: 1085764023, href: '/project/hyatt' },
+  { title: ['Marriott Cancun', 'All-Inclusive'], text: 'Four days, one family and a resort full of reasons to stay.', still: '/media/marriott-cancun.webp', id: 1254573342, href: '/project/marriott-cancun' },
 ]
 ---
 <SiteLayout {contactHref}>
@@ -20,18 +20,18 @@ const films = [
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hospitality Video Production: Florida Keys Hotels | Digital Peak</title>
-<meta name="description" content="Hotel and resort video production from the Emmy-winning crew behind 25+ Marriott films. Based in the Florida Keys, filming in six countries and counting.">
+<meta name="description" content="Hotel and resort video production from the Emmy-winning crew behind 25+ Marriott films. Based in the Florida Keys, filming in eight countries and counting.">
 <link rel="canonical" href="https://digitalpeakproductions.com/hospitality">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:site_name" content="Digital Peak Productions">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hospitality Video Production: Florida Keys Hotels | Digital Peak">
-<meta property="og:description" content="Hotel and resort video production from the Emmy-winning crew behind 25+ Marriott films. Based in the Florida Keys, filming in six countries and counting.">
+<meta property="og:description" content="Hotel and resort video production from the Emmy-winning crew behind 25+ Marriott films. Based in the Florida Keys, filming in eight countries and counting.">
 <meta property="og:url" content="https://digitalpeakproductions.com/hospitality">
 <meta property="og:image" content="https://digitalpeakproductions.com/images/digital-peak-productions-showreel-cover-key-west-video-production.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hospitality Video Production: Florida Keys Hotels | Digital Peak">
-<meta name="twitter:description" content="Hotel and resort video production from the Emmy-winning crew behind 25+ Marriott films. Based in the Florida Keys, filming in six countries and counting.">
+<meta name="twitter:description" content="Hotel and resort video production from the Emmy-winning crew behind 25+ Marriott films. Based in the Florida Keys, filming in eight countries and counting.">
 <meta name="theme-color" content="#050506">
 <SiteStyles />
 <OrganizationSchema />
@@ -41,8 +41,8 @@ const films = [
 <ServiceHero
   {contactHref}
   title="Films for hotels and resorts."
-  intro="We’ve filmed stays in six countries and counting, from Caribbean beaches to big-city skylines. Home base is Key West. The next stop is up to you."
-  video="/media/hospitality-header.mp4"
+  intro="We’ve filmed in eight countries and counting, from the Caribbean to Italy. Home base is Key West. The next stop is up to you."
+  video="/media/hospitality-hero.mp4"
   booking="Book Your Shoot"
 />
 <section class="wrap philosophy">
@@ -55,10 +55,11 @@ const films = [
   <source src="/media/caribbean-hammock-home-hero.mp4" type="video/mp4" />
 </video>
 <section class="wrap films" aria-label="Case studies">
+  <h2 class="proof-line">Don’t take our word for it. <span>Press play.</span></h2>
   {films.map(({ title, text, still, id, href }) => <div>
-    <a class="film" href={`https://vimeo.com/${id}`} data-film={`https://player.vimeo.com/video/${id}?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800`} aria-label={`Play the film: ${title}`}>
+    <a class="film" href={`https://vimeo.com/${id}`} data-film={`https://player.vimeo.com/video/${id}?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800`} aria-label={`Play the film: ${title.join(' ')}`}>
       <span class="still"><img src={still} alt="" loading="lazy" /><span class="play" aria-hidden="true"></span></span>
-      <h2>{title}</h2>
+      <h3>{title[0]}<br />{title[1]}</h3>
     </a>
     <p>{text}</p>
     <a class="story" {href}>Case study →</a>
@@ -88,9 +89,9 @@ const films = [
 <section class="wrap isaac">
   <img src="/media/atterbury-balcony-toast.webp" width="1600" height="896" loading="lazy" alt="Three friends toasting on a marble balcony in our film for The Atterbury, Autograph Collection" />
   <div>
-    <h2 class="h2">The Marriott connection</h2>
+    <h2 class="h2">Trusted Vendors</h2>
     <p>Isaac Maiselman is a Marriott-approved creator, and he’s the reason we’ve filmed {marriottCount} Marriott properties. He directs and our team shoots.</p>
-    <p>Between us, the parts that slow a hotel down are covered: brand standards, model and music licensing, and the right exports for every platform.</p>
+    <p>We handle all the logistics, from approvals to final exports. That keeps it easy and streamlined for your busy team.</p>
     <p><strong>With Marriott?</strong> Go straight to <a href="https://www.isaacm.com/contact" target="_blank" rel="noopener">Isaac</a>.<br><strong>With another brand?</strong> Reach out to <a href="https://www.isaacm.com/contact" target="_blank" rel="noopener">Isaac</a> or <a href={contactHref}>Digital Peak</a>.</p>
     <a href="/project/marriott">See The Atterbury and the full hotel list →</a>
   </div>
@@ -100,11 +101,15 @@ const films = [
 </SiteLayout>
 
 <style>
+  main :global(.service-hero) { min-height: min(86svh, 820px); }
+  main :global(.service-hero::before) { background: linear-gradient(0deg, #050506 1%, #050506b8 26%, #05050640 52%, #05050614 78%); }
   .philosophy { padding-block: clamp(44px, 6vw, 84px); }
   .philosophy .h2 { margin-bottom: 20px; font-size: clamp(28px, 3.5vw, 48px); }
   .philosophy p { max-width: 62ch; margin: 0 0 14px; font-size: clamp(18px, 1.5vw, 21px); text-wrap: pretty; }
   .resort-loop { display: block; width: 100%; height: 480px; object-fit: cover; }
   .films { display: grid; grid-template-columns: repeat(2, minmax(0, 480px)); gap: 24px clamp(14px, 2.4vw, 28px); padding-top: clamp(40px, 6vw, 80px); }
+  .proof-line { grid-column: 1 / -1; font: 500 clamp(14px, 4.4vw, 20px)/1.3 var(--hd); color: var(--m); }
+  .proof-line span { color: var(--w); }
   .films > div { display: flex; flex-direction: column; align-items: flex-start; }
   .film { display: block; width: 100%; color: var(--w); text-decoration: none; }
   .still { position: relative; display: block; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: var(--k2); }
@@ -112,7 +117,7 @@ const films = [
   .play { position: absolute; left: 16px; bottom: 16px; width: 54px; height: 54px; border-radius: 50%; background: rgba(245, 245, 242, .95); transition: background .3s; }
   .play::after { content: ""; position: absolute; left: 21px; top: 16px; border-left: 17px solid #050506; border-block: 11px solid transparent; }
   .film:hover .play { background: var(--o); }
-  .film h2 { margin-top: 14px; font-size: clamp(15px, 1.7vw, 22px); line-height: 1.15; text-wrap: balance; }
+  .film h3 { margin: 14px 0 0; font-size: clamp(15px, 1.7vw, 22px); line-height: 1.15; text-wrap: balance; }
   .films p { margin: 8px 0 10px; color: var(--m); line-height: 1.45; }
   .story { margin-top: auto; color: var(--t2); text-underline-offset: .2em; }
   .films .credit { grid-column: 1 / -1; margin: 0; }
@@ -126,6 +131,9 @@ const films = [
   .isaac p { margin: 14px 0; color: var(--m); }
   .isaac strong { color: var(--w); }
   @media (max-width: 700px) {
+    main :global(.service-hero) { min-height: min(80svh, 680px); }
+    main :global(.service-hero .wrap) { padding-bottom: 30px; }
+    main :global(.service-hero::before) { background: linear-gradient(0deg, #050506 1%, #050506cc 30%, #05050680 50%, #05050610 72%); }
     .resort-loop { height: min(58svh, 460px); }
     .still { aspect-ratio: 4/5; }
     .play { left: 12px; bottom: 12px; width: 44px; height: 44px; }
