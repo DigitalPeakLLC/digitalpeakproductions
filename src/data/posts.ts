@@ -9,6 +9,3 @@ export async function getPosts() {
     })
     .sort((a, b) => b.date.valueOf() - a.date.valueOf() || a.id.localeCompare(b.id))
 }
-
-export const longDate = (date: Date) =>
-  date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })

@@ -6,7 +6,7 @@ import PostHeader from '../components/PostHeader.astro'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import SiteStyles from '../components/SiteStyles.astro'
 import Tracking from '../components/Tracking.astro'
-import { getPosts, longDate } from '../data/posts'
+import { getPosts } from '../data/posts'
 
 export async function getStaticPaths() {
   const posts = await getPosts()
@@ -63,7 +63,7 @@ const crumbs = json({
 </Fragment>
 <main id="main">
 <article>
-<PostHeader title={post.title} category={post.category} date={longDate(post.date)} readTime={`${post.minutes} min read`} />
+<PostHeader title={post.title} category={post.category} readTime={`${post.minutes} min read`} />
 <div class="wrap post-body">
   <div class="prose">
     <img class="lead-image" src={post.image} alt={post.alt} fetchpriority="high" />
