@@ -1,0 +1,33 @@
+---
+interface Props {
+  title?: string
+  compact?: boolean
+  intro: string
+  video?: string
+  image?: string
+  booking: string
+  contactHref: string
+}
+
+const { title, compact = false, intro, video, image, booking, contactHref } = Astro.props
+---
+<section class="service-hero" data-video={video}>
+  {(image || video) && <img src={image ?? video?.replace(/\.mp4$/, ".webp")} alt="" fetchpriority="high" />}
+  <div class="wrap">
+    <h1 class:list={['h1', { compact }]}><slot name="title">{title}</slot></h1>
+    <p>{intro}</p>
+    <a class="btn solid" href={contactHref}>{booking}</a>
+  </div>
+</section>
+
+<style>
+  .service-hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: clamp(340px, 48vw, 560px); }
+  .service-hero :global(video), .service-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .service-hero.playing img { visibility: hidden; }
+  .service-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #050506ed, #05050636), linear-gradient(90deg, #05050688, transparent); z-index: -1; }
+  .service-hero .wrap { width: 100%; padding-block: clamp(36px, 6vw, 80px); }
+  .service-hero .h1 { max-width: 17ch; font-size: clamp(36px, 5.6vw, 78px); text-wrap: balance; }
+  .service-hero .h1.compact { max-width: 30ch; font-size: clamp(28px, 3.8vw, 54px); }
+  .service-hero p { max-width: 57ch; margin: 16px 0 22px; font-size: clamp(17px, 2vw, 21px); }
+  .service-hero .compact + p { text-wrap: pretty; }
+</style>
