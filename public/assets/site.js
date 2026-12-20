@@ -15,7 +15,7 @@
   }
   window.dpTrack = track;
   var PAGE = document.body.dataset.page || location.pathname;
-  if (/\/(project|blog)\//.test(location.pathname) || /hospitality|transport|watersports|realestate|weddings|website/.test(location.pathname))
+  if (/\/(project|blog)\//.test(location.pathname) || /hospitality|transport|watersports|realestate|weddings|website|key-west-video-production/.test(location.pathname))
     track('ViewContent', 'view_item', { content_name: document.title.replace(/\s*\|.*$/, ''), content_category: PAGE });
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a,button'); if (!a) return;
@@ -310,18 +310,25 @@
     var project = f.closest('#contact') && inquiry.get('project');
     var service = f.closest('#contact') && (f.dataset.service || inquiry.get('service'));
     $$('.chip', f).forEach(function (c) {
-      c.addEventListener('click', function () { $$('.chip', f).forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); }); goal.value = c.dataset.v; err.textContent = ''; });
+      c.addEventListener('click', function () {
+        var group = c.closest('.chips'), input = group.dataset.for ? f.elements[group.dataset.for] : goal;
+        $$('.chip', group).forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); });
+        input.value = c.dataset.v; err.textContent = '';
+      });
     });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var data = {}, bad = null;
       ['name', 'contact', 'property'].forEach(function (k) { var i = f.elements[k]; var v = (i.value || '').trim(); data[k] = v; i.setAttribute('aria-invalid', v ? 'false' : 'true'); if (!v && !bad) bad = i; });
       data.goal = goal.value;
-      if (bad || !data.goal) { err.textContent = 'Please fill in all four so we can come back with something useful.'; if (bad) bad.focus(); return; }
+      var extras = $$('.chips[data-for]', f).map(function (g) { return { label: g.dataset.label, name: g.dataset.for, value: f.elements[g.dataset.for].value, group: g }; });
+      var missing = extras.filter(function (x) { return !x.value; })[0];
+      if (bad || !data.goal || missing) { err.textContent = extras.length ? 'Please answer each question so we can come back with something useful.' : 'Please fill in all four so we can come back with something useful.'; if (bad) bad.focus(); else if (data.goal && missing) $('.chip', missing.group).focus(); return; }
       if (f.elements._honey && f.elements._honey.value) return;
       var btn = $('button[type=submit]', f); btn.disabled = true; var label = btn.textContent; btn.textContent = 'Sending…';
       var page = document.title.replace(/\s*\|.*$/, '');
       var q = f.dataset.q || 'Details'; var payload = { 'Name': data.name, 'Email or phone': data.contact, 'Property / business & location': data.property }; payload[q] = data.goal; Object.assign(payload, { 'Page': page, '_subject': (f.dataset.subject ? f.dataset.subject + ': ' + data.name : 'New shoot-day request: ' + data.property), '_template': 'table', '_captcha': 'false' });
+      extras.forEach(function (x) { payload[x.label] = x.value; });
       if (service) payload['Service'] = service;
       if (project) payload['Reference project'] = project;
       function done() {
@@ -329,9 +336,13 @@
         f.hidden = true; var ok = f.parentNode.querySelector('.ok'); if (ok) { ok.hidden = false; ok.focus(); }
         if (f.dataset.subject) track('SubmitApplication', 'crew_application', { role: data.goal });
         else track('Lead', 'generate_lead', { content_name: page, vision: data.goal, currency: 'USD', value: 1 });
+        /* ads count this one: the budget fits and the person can sign off */
+        if (extras.length && extras.every(function (x) { var c = $('.chip[aria-pressed=true]', x.group); return c && c.hasAttribute('data-qualified'); }))
+          track('QualifiedLead', 'qualify_lead', { content_name: page, currency: 'USD', value: 1 }, true);
       }
       function fallback() {
         var body = 'Name: ' + data.name + '\nEmail or phone: ' + data.contact + '\nProperty / business: ' + data.property + '\n' + (f.dataset.q || 'Details') + ' ' + data.goal + '\nPage: ' + page;
+        extras.forEach(function (x) { body += '\n' + x.label + ': ' + x.value; });
         if (service) body += '\nService: ' + service;
         if (project) body += '\nReference project: ' + project;
         btn.disabled = false; btn.textContent = label;
