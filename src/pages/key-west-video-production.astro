@@ -1,0 +1,124 @@
+---
+import CommercialService from '../components/CommercialService.astro'
+import ContactDetails from '../components/ContactDetails.astro'
+import Guarantee from '../components/Guarantee.astro'
+import OrganizationSchema from '../components/OrganizationSchema.astro'
+import ServiceFeature from '../components/ServiceFeature.astro'
+import SiteLayout from '../layouts/SiteLayout.astro'
+import SiteStyles from '../components/SiteStyles.astro'
+import Testimonial from '../components/Testimonial.astro'
+import Timeline from '../components/Timeline.astro'
+import Tracking from '../components/Tracking.astro'
+
+const contactHref = '#contact'
+const title = 'Key West Video Production for Keys Businesses | Digital Peak'
+const description = 'Commercials, brand films and social content for businesses across the Florida Keys, from an Emmy-winning crew based in Key West. Brand films from $7,500.'
+const url = 'https://digitalpeakproductions.com/key-west-video-production'
+const image = 'https://digitalpeakproductions.com/media/keys-grassy-flats-resort-oceanfront-pool-marathon.webp'
+const player = (id: number) => `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800`
+const vision = ['Just an idea', 'Well thought out', 'Ready to shoot']
+const budgets = [
+  { label: 'Under $7,500', qualified: false },
+  { label: '$7,500 to $12,500', qualified: true },
+  { label: '$12,500 and up', qualified: true },
+  { label: 'Not sure yet', qualified: false },
+]
+const roles = [
+  { label: 'I make the call', qualified: true },
+  { label: 'I share the decision', qualified: true },
+  { label: 'I’m gathering options', qualified: false },
+]
+---
+<SiteLayout {contactHref}>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+<meta name="robots" content="noindex, follow">
+<meta property="og:site_name" content="Digital Peak Productions">
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content={image}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050506">
+<SiteStyles />
+<OrganizationSchema {image} />
+<Tracking />
+</Fragment>
+<main id="main">
+<CommercialService
+  {contactHref}
+  title="Key West video production."
+  intro="Commercials, brand films and social content for Florida Keys businesses, from an Emmy-winning crew based in Key West. Brand films start at $7,500."
+  heroVideo="/media/grassy-flats-resort-florida-keys-oceanfront-deck-loop.mp4"
+  booking="Plan your shoot"
+  project="Grassy Flats Resort, Marathon"
+  description="Four days, two locations, six interviews and about ten board sports. The resort came away with separate films for its rooms, its restaurant and its water park, plus a full overview for the website."
+  still="/media/keys-grassy-flats-resort-oceanfront-pool-marathon.webp"
+  alt="Oceanfront pool and balconies at Grassy Flats Resort in Marathon"
+  film={player(961425070)}
+  packagesHeading="What it costs"
+  packages={[
+    { name: 'Brand Film', summary: 'From $7,500. One polished film, start to finish.', items: ['One day of pre-production', 'One production day with a director and DP', 'Two days of editing', 'Color, sound and licensed music', 'Two revision rounds'] },
+    { name: 'Signature Hospitality Day', summary: 'From $12,500. A content library for hotels, restaurants and attractions.', items: ['60 to 90-second hero film', 'Five or more short films', 'Lifestyle and property photography', 'Half day of aerials', 'Edit, color, sound and licensed music'] },
+  ]}
+>
+  <Fragment slot="second-feature">
+    <ServiceFeature title="LungTank, Key West" still="/media/lungtank-hero.webp" film={player(1085792622)}>
+      <p>An Australian dive brand needed social ads that showed what its breathing tank feels like. We shot them here, above the water and below it.</p>
+      <a href="/project/lungtank">See the case study →</a>
+    </ServiceFeature>
+    <ServiceFeature title="Conch Republic Marine Army" still="/media/keys-conch-republic-marine-army-brand-film.webp" film={player(1145374266)}>
+      <p>A brand film for the volunteers who clean up our mangroves and shorelines, told by the people doing the work.</p>
+    </ServiceFeature>
+    <Testimonial author="LungTank">They had ideas we had never even thought about. It brought new life to our site and ads.</Testimonial>
+  </Fragment>
+</CommercialService>
+<Guarantee />
+<Timeline />
+<section class="sec" id="contact">
+  <div class="wrap formwrap">
+    <div>
+      <h2 class="h2">Tell us what you need. <em>We'll take it from there.</em></h2>
+      <p class="lead">Landon or a producer will reach out within one business day with dates, a shot plan and pricing.</p>
+      <ContactDetails />
+    </div>
+    <div class="card">
+      <form class="dp-form" data-service="Florida Keys (Google Ads)" novalidate action="https://formsubmit.co/info@digitalpeakproductions.com" method="POST" data-q="How developed is your vision?">
+        <div class="field"><label for="k-name">Your name</label><input id="k-name" name="name" type="text" autocomplete="name" placeholder="First and last…" required></div>
+        <div class="field"><label for="k-contact">Best email or phone</label><input id="k-contact" name="contact" type="text" autocomplete="email" placeholder="So we can reach you…" required></div>
+        <div class="field"><label for="k-prop">Business & location</label><input id="k-prop" name="property" type="text" placeholder="e.g. Restaurant in Marathon…" required></div>
+        <span class="fl" id="k-goal">How developed is your vision?</span>
+        <div class="chips" role="group" aria-labelledby="k-goal">
+          {vision.map(v => <button type="button" class="chip" aria-pressed="false" data-v={v}>{v}</button>)}
+        </div>
+        <input type="hidden" name="goal" value="">
+        <span class="fl" id="k-budget">What budget are you working with?</span>
+        <div class="chips" role="group" aria-labelledby="k-budget" data-for="budget" data-label="Budget">
+          {budgets.map(b => <button type="button" class="chip" aria-pressed="false" data-v={b.label} data-qualified={b.qualified ? '' : undefined}>{b.label}</button>)}
+        </div>
+        <input type="hidden" name="budget" value="">
+        <span class="fl" id="k-role">Who signs off on this?</span>
+        <div class="chips" role="group" aria-labelledby="k-role" data-for="role" data-label="Decision maker">
+          {roles.map(r => <button type="button" class="chip" aria-pressed="false" data-v={r.label} data-qualified={r.qualified ? '' : undefined}>{r.label}</button>)}
+        </div>
+        <input type="hidden" name="role" value="">
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn solid submit">Plan my shoot</button>
+        <p class="err" role="alert"></p>
+      </form>
+      <div class="ok" hidden tabindex="-1"><h3>You're on our call sheet.</h3><p>We'll reach out within one business day. Talk soon.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+</SiteLayout>
+
+<style>
+  .lead { margin-top: 20px; }
+  main :global(.feature a) { color: var(--t2); text-underline-offset: .2em; }
+</style>
