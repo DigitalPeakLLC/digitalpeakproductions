@@ -5,6 +5,9 @@ import OrganizationSchema from '../components/OrganizationSchema.astro'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import Tracking from '../components/Tracking.astro'
 import SiteStyles from '../components/SiteStyles.astro'
+import Passport from '../components/Passport.astro'
+import WrapReveal from '../components/WrapReveal.astro'
+import Snow from '../components/Snow.astro'
 ---
 <SiteLayout>
 <Fragment slot="head">
@@ -28,21 +31,44 @@ import SiteStyles from '../components/SiteStyles.astro'
 <OrganizationSchema />
 <Tracking />
 </Fragment>
+<WrapReveal />
+<Snow />
 <main id="main">
-<section class="xmas-hero"><div class="snow" aria-hidden="true"></div>
+<section class="xmas-hero">
 <div class="wrap">
 <h1 class="h1">The only thing we love more than production is <em>our clients.</em></h1>
-<p class="lead" style="margin:24px auto 0">Thank you for an incredible 2027 supporting the businesses around us. Watch a special message from Landon and <a href="https://www.thesunniside.com/" target="_blank" rel="noopener">George</a>.</p></div></section>
+<p class="lead" style="margin:24px auto 0">Thank you for an incredible year supporting the businesses around us. Watch a special message from Landon and George.</p></div></section>
 <section class="sec tight" aria-label="Holiday video" style="padding-top:0;text-align:center">
   <div class="wrap">
     <iframe class="holiday-film" src="https://player.vimeo.com/video/1145409493?dnt=1" title="Holiday message from Landon and George" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
-    <a href="https://vimeo.com/1145409493" target="_blank" rel="noopener">Watch on Vimeo ↗</a>
   </div>
 </section>
-<section class="sec"><div class="wrap"><div class="letter">
-<p>To the new ones: we are so excited to thrive together. To the old ones: let's keep grinding to the top.</p>
-<p>We have our sights set on new trends, AI-assisted content, faster deliverables and new (shiny) gear. Let's make 2027 epic.</p>
-<p class="sig">Landon &amp; the Digital Peak crew<span>Key West, Florida</span></p></div></div></section>
+<section class="sec miles" aria-labelledby="miles-h">
+<div class="wrap">
+  <div class="miles-head">
+    <span class="kick o">Our 2026, by the boarding pass</span>
+    <h2 class="h2" id="miles-h">160 flights. <em>Five laps</em> around the planet.</h2>
+    <div class="miles-stats">
+      <div><b>160</b><span>flights</span></div>
+      <div><b>126,987</b><span>miles</span></div>
+      <div><b>14d 13h</b><span>in the air</span></div>
+    </div>
+  </div>
+  <div class="passports">
+    <Passport map="landon" name="Landon Jones" initials="LJ" base="Key West · EYW" flights="86" miles="75,395" airtime="8d 7h" airports="27" airlines="6" countries="4"
+      chips={["ATL × 46", "Longest DFW → BNE · 8,305 mi", "3× around Earth"]}
+      mrz={["P<USAJONES<<LANDON<<<<<<EYW<ATL<<<<2026", "DIGITALPEAKPRODUCTIONS<<<86FLT<<75395MI<<"]} />
+    <Passport map="george" name="George Alexander" initials="GA" base="Tampa · TPA" flights="74" miles="51,592" airtime="6d 6h" airports="22" airlines="3" countries="1"
+      chips={["Hub ATL", "Coast to coast + Hawaii", "2× around Earth"]}
+      mrz={["P<USAALEXANDER<<GEORGE<<<<TPA<ATL<<<2026", "DIGITALPEAKPRODUCTIONS<<<74FLT<<51592MI<<"]} />
+  </div>
+  <div class="letter">
+    <p>Every one of those miles was for you. Thank you for trusting us with your stories this year.</p>
+    <p>To the new ones: we are so excited to thrive together. To the old ones: let's keep grinding to the top.</p>
+    <p>We have our sights set on new trends, AI-assisted content, faster deliverables and new (shiny) gear. Most of all, we look forward to experiencing another side of the world together. Let's make 2027 epic.</p>
+    <p class="sig">Landon &amp; the Digital Peak crew<span>Key West, Florida</span></p>
+  </div>
+</div></section>
 <div class="wrap">
   <img class="holiday-card" src="/images/christmas-card-2027.webp" width="1280" height="1791" loading="lazy" decoding="async" alt="Landon and George form a snowflake against a starry sky. Happy holidays from your favorite dynamic duo." />
 </div>
@@ -79,6 +105,22 @@ import SiteStyles from '../components/SiteStyles.astro'
 </main>
 </SiteLayout>
 <style>
+  .miles { padding-top: 40px; }
+  .miles-head { text-align: center; max-width: 900px; margin: 0 auto 40px; }
+  .miles-head .h2 { font-size: clamp(36px, 9vw, 72px); }
+  .miles-stats { display: flex; justify-content: center; gap: clamp(18px, 6vw, 56px); margin-top: 28px; flex-wrap: wrap; }
+  .miles-stats b { display: block; font-family: var(--hd); font-weight: 800; font-size: clamp(28px, 7.5vw, 44px); line-height: 1; color: var(--t2); }
+  .miles-stats span { display: block; margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--m); }
+  .passports { display: grid; gap: 28px; max-width: 1180px; margin: 0 auto 72px; }
+  @media (min-width: 900px) {
+    .passports { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .passports > :first-child { transform: rotate(-1.5deg); }
+    .passports > :last-child { transform: rotate(1.5deg) translateY(24px); }
+  }
+  @media (max-width: 600px) {
+    .miles .wrap { padding: 0 16px; }
+    .letter { font-size: 18px; }
+  }
   .holiday-card { display: block; width: min(100%, 640px); height: auto; margin-inline: auto; }
   .holiday-film {
     display: block;
