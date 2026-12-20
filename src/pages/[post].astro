@@ -1,0 +1,94 @@
+---
+import { getEntry, render } from 'astro:content'
+import OrganizationSchema from '../components/OrganizationSchema.astro'
+import PostAction from '../components/PostAction.astro'
+import PostHeader from '../components/PostHeader.astro'
+import SiteLayout from '../layouts/SiteLayout.astro'
+import SiteStyles from '../components/SiteStyles.astro'
+import Tracking from '../components/Tracking.astro'
+import { getPosts, longDate } from '../data/posts'
+
+export async function getStaticPaths() {
+  const posts = await getPosts()
+  return posts.map((post, i) => ({
+    params: { post: post.id },
+    props: { post, more: [1, 2, 3].map(n => posts[(i + n) % posts.length]) },
+  }))
+}
+
+const { post, more } = Astro.props
+const { Content, headings } = await render((await getEntry('posts', post.id))!)
+const sections = headings.filter(h => h.depth === 2)
+const site = 'https://digitalpeakproductions.com'
+const url = `${site}${post.href}`
+const image = `${site}${post.image}`
+const json = (data: object) => JSON.stringify({ '@context': 'https://schema.org', ...data }).replaceAll('<', '\\u003c')
+const article = json({
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.description,
+  datePublished: post.date.toISOString().slice(0, 10),
+  author: { '@type': 'Person', name: 'Landon Jones', url: `${site}/about-us` },
+  publisher: { '@id': `${site}/#org` },
+  mainEntityOfPage: url,
+  image,
+})
+const crumbs = json({
+  '@type': 'BreadcrumbList',
+  itemListElement: [['Home', `${site}/`], ['Blog', `${site}/blog`], [post.title, url]]
+    .map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+})
+---
+<SiteLayout active="/blog" contactHref="/#contact">
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{post.seoTitle}</title>
+<meta name="description" content={post.description}>
+<link rel="canonical" href={url}>
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Digital Peak Productions">
+<meta property="og:type" content="article">
+<meta property="og:title" content={post.seoTitle}>
+<meta property="og:description" content={post.description}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content={image}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050506">
+<SiteStyles />
+<OrganizationSchema {image} />
+<script is:inline type="application/ld+json" set:html={article} />
+<script is:inline type="application/ld+json" set:html={crumbs} />
+<Tracking />
+</Fragment>
+<main id="main">
+<article>
+<PostHeader title={post.title} category={post.category} date={longDate(post.date)} readTime={`${post.minutes} min read`} />
+<div class="wrap post-body">
+  <div class="prose">
+    <img class="lead-image" src={post.image} alt={post.alt} fetchpriority="high" />
+    <Content />
+    <PostAction href={post.cta.href} label={post.cta.label} />
+  </div>
+  <aside><div class="toc"><span class="mono" style="color:var(--m)">In this article</span><ol>{sections.map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></div></aside>
+</div>
+</article>
+<section class="sec"><div class="wrap">
+  <div class="sh"><div><h2 class="h2">More from the blog.</h2></div></div>
+  <div class="posts">{more.map(p => <a class="post" href={p.href}>
+    <div class="ph" data-img={p.image} data-alt={p.alt} role="img" aria-label={p.alt}></div>
+    <div class="pb"><span class="mono">{p.category} · {p.minutes} min</span><h3>{p.title}</h3><span class="more">Read →</span></div>
+  </a>)}</div>
+</div></section>
+</main>
+</SiteLayout>
+
+<style>
+  .lead-image { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 14px; margin-bottom: 30px; }
+  .prose :global(figure img) { width: 100%; max-height: 720px; object-fit: cover; border-radius: 14px; }
+  .prose :global(.vframe) { margin: 40px 0; }
+  .prose :global(.vframe img) { width: 100%; height: 100%; object-fit: cover; }
+  .prose :global(table) { display: block; width: 100%; margin: 0 0 1.6em; overflow-x: auto; border-collapse: collapse; font-size: 16.5px; line-height: 1.5; }
+  .prose :global(th), .prose :global(td) { min-width: 120px; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .prose :global(th) { color: var(--w); font-family: var(--hd); font-size: 14px; }
+</style>
