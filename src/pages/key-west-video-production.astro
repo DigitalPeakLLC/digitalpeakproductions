@@ -63,7 +63,7 @@ const roles = [
 >
   <Fragment slot="title">Built in the <span class="keys">Florida Keys.</span> Globally Competitive.</Fragment>
 </ServiceHero>
-<section class="phone intro"><p class="wrap">{intro}</p></section>
+<section class="phone intro"><p class="wrap">TV commercials, <strong>25+ resorts around the world</strong>, <strong>national product launches</strong>, and more. <strong>Based in Key West</strong> and choosing our community every opportunity. Get <strong>agency-level quality</strong> at the <strong>local, homegrown price</strong>. <strong>Book today.</strong></p></section>
 <section class="wrap films" aria-label="Florida Keys films">
   {films.map(f => <div class="card-film">
     <a class="film" href={`https://vimeo.com/${f.id}`} data-film={player(f.id)}>
@@ -242,7 +242,7 @@ const roles = [
     .full { display: none; }
     p.phone, section.phone { display: block; }
     a.phone { display: flex; }
-    .book { width: max-content; min-width: 230px; margin-inline: auto; }
+    .book { margin-inline: 20px; }
 
     /* hero: headline and button over the loop, copy in its own section */
     main :global(.service-hero) { min-height: min(66svh, 560px); }
@@ -253,7 +253,8 @@ const roles = [
     main :global(.service-hero p) { display: none; }
     main :global(.service-hero .btn) { margin-top: 20px; }
     .intro { padding-block: 56px 72px; }
-    .intro p { margin: 0 auto; font-size: 18px; line-height: 1.6; color: #dcdce0; text-wrap: pretty; }
+    .intro p { margin: 0 auto; font-size: 21px; line-height: 1.5; color: var(--m); text-wrap: pretty; }
+    .intro strong { color: var(--w); font-weight: 700; }
 
     /* looping films */
     .vloop { display: block; position: absolute; inset: 0; overflow: hidden; container-type: size; opacity: 0; transition: opacity .8s; pointer-events: none; }
@@ -294,10 +295,12 @@ const roles = [
     .band { position: relative; height: 62svh; max-height: 520px; }
     .band img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
     .band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#050506, #05050600 22% 60%, #050506); }
-    .band .book { position: absolute; z-index: 1; left: 50%; bottom: 56px; translate: -50%; }
+    .band .book { position: absolute; z-index: 1; inset: auto 0 56px; }
 
     .packages { padding-block: 40px 96px; }
     main :global(.guarantee) { padding-block: 64px; }
+    main :global(.guarantee .wrap p) { width: 100%; max-width: none; margin: 0; }
+    main :global(.guarantee .accent) { display: none; }
     main :global(#contact) { padding-block: 88px; }
 
     .lungtank .vframe { aspect-ratio: 4/5; max-height: 78svh; }
