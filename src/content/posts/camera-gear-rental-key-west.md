@@ -4,8 +4,8 @@ seoTitle: "Camera Gear Rental in Key West: Your Real Options"
 description: "Renting camera, lighting or grip gear in Key West? Your three real options are a local crew, Lensrentals by mail, or a Miami rental house. How to choose."
 category: "Guides"
 date: 2026-12-20
-image: /media/watersports-header.webp
-alt: "Watersports action on the water off the Florida Keys"
+image: /media/loading-gear-on-a-boat-florida-keys-canal.webp
+alt: "Loading gear onto a boat on a palm-lined canal in the Florida Keys"
 cta:
   label: "Ask about renting gear"
   href: /#contact

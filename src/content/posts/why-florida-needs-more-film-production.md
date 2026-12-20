@@ -4,8 +4,8 @@ seoTitle: "Why Florida Should Host More Film and TV Productions"
 description: "Florida has the locations, weather, crews and film schools. It also has no statewide film incentive. A Key West filmmaker on what we are missing."
 category: "Opinion"
 date: 2026-12-20
-image: /media/lungtank-underwater-breathing-key-west-reef-loop.webp
-alt: "Diver swimming over a reef off Key West in clear blue water"
+image: /media/lungtank-hero.webp
+alt: "Swimmer just below the surface in clear green water off Key West"
 cta:
   label: "Bring your production to the Keys"
   href: /#contact

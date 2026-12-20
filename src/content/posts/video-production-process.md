@@ -5,7 +5,7 @@ description: "How a video project works from the first call to the final invoice
 category: "Guides"
 date: 2026-12-20
 image: /media/hyatt-centric-south-beach-rooftop-pool-loop.webp
-alt: "Rooftop pool at a South Beach hotel during a brand film shoot"
+alt: "Man lowering his sunglasses on a rooftop with the South Beach skyline behind him"
 cta:
   label: "Book a kickoff call"
   href: /#contact

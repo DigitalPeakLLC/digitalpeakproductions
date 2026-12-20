@@ -5,7 +5,7 @@ description: "Your video crew brings the cameras. Here is what you should bring:
 category: "Guides"
 date: 2026-12-20
 image: /media/caribbean-hammock-home-hero.webp
-alt: "Guest relaxing in a hammock by the water during a resort film shoot"
+alt: "Couple laughing together in a hammock by the water at a resort"
 cta:
   label: "Start planning your shoot"
   href: /#contact

@@ -4,8 +4,8 @@ seoTitle: "How to Make Your Video Stand Out (and Not Be Bland)"
 description: "Most business videos are forgettable for the same reasons. How to find a better angle, write a hook that works in two seconds, and cut the bland stuff."
 category: "Creative"
 date: 2026-12-20
-image: /media/bad-birdie-hero.webp
-alt: "Aerial of a golf course at sunrise with light coming through the pines"
+image: /media/bad-birdie-caddie-open-chicken-hat.webp
+alt: "Golfer in a hat with a chicken on it laughing beside his caddie at the Troon Caddie Open"
 cta:
   label: "Find your angle"
   href: /#contact
