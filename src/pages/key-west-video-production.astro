@@ -160,30 +160,39 @@ const roles = [
 (function () {
   var conn = navigator.connection || {};
   if (!matchMedia('(max-width: 700px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  var VIMEO = 'https://player.vimeo.com';
+  var VIMEO = 'https://player.vimeo.com', api;
+  function vimeo() {
+    return api = api || new Promise(function (resolve, reject) {
+      var tag = document.createElement('script');
+      tag.src = VIMEO + '/api/player.js'; tag.onload = function () { resolve(window.Vimeo.Player); }; tag.onerror = reject;
+      document.head.appendChild(tag);
+    });
+  }
+  function quiet() {} /* blocked autoplay or a dropped connection just leaves the still showing */
 
   function loop(box) {
-    var frame, from = +box.dataset.from, to = +box.dataset.to;
-    function send(method, value) { frame.contentWindow.postMessage(JSON.stringify({ method: method, value: value }), VIMEO); }
-    addEventListener('message', function (e) {
-      if (!frame || e.origin !== VIMEO || e.source !== frame.contentWindow) return;
-      var d = e.data;
-      if (typeof d === 'string') { try { d = JSON.parse(d); } catch (_) { return; } }
-      if (d.event === 'ready') send('addEventListener', 'timeupdate');
-      if (d.event !== 'timeupdate') return;
-      var t = d.data.seconds;
-      if (t >= to || t < from - 1) send('setCurrentTime', from);
-      else if (t > from) box.classList.add('on'); /* stays on the still if the phone blocks autoplay */
-    });
+    var from = +box.dataset.from, to = +box.dataset.to, frame, player, seen = false, seeking = false;
+    function start(Player) {
+      player = new Player(frame);
+      player.on('timeupdate', function (d) {
+        if (seeking) return;
+        if (d.seconds >= to || d.seconds < from - 1) {
+          seeking = true;
+          player.setCurrentTime(from).catch(quiet).then(function () { seeking = false; });
+        } else box.classList.add('on');
+      });
+      follow();
+    }
+    function follow() { if (player) (seen ? player.play() : player.pause()).catch(quiet); }
     new IntersectionObserver(function (entries) {
-      var seen = entries[entries.length - 1].isIntersecting;
-      if (frame) return send(seen ? 'play' : 'pause');
+      seen = entries[entries.length - 1].isIntersecting;
+      if (frame) return follow();
       if (!seen) return;
       frame = document.createElement('iframe');
-      frame.allow = 'autoplay'; frame.tabIndex = -1; frame.title = '';
-      frame.src = VIMEO + '/video/' + box.dataset.id + '?background=1&autoplay=1&loop=1&muted=1&dnt=1#t=' + from + 's';
-      frame.addEventListener('load', function () { send('addEventListener', 'timeupdate'); });
+      frame.allow = 'autoplay; encrypted-media'; frame.tabIndex = -1; frame.title = '';
+      frame.src = VIMEO + '/video/' + box.dataset.id + '?background=1&autoplay=1&loop=1&muted=1&dnt=1#t=' + Math.floor(from) + 's';
       box.appendChild(frame);
+      vimeo().then(start).catch(quiet);
     }, { rootMargin: '200px 0px' }).observe(box);
   }
   if (!conn.saveData && !/(^|-)[23]g/.test(conn.effectiveType || '')) document.querySelectorAll('.vloop').forEach(loop);
