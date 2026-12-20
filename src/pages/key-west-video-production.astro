@@ -51,8 +51,8 @@ const roles = [
 <main id="main">
 <CommercialService
   {contactHref}
-  title="Locally Crafted. Globally Competitive."
-  intro="Get agency quality at the local rate. Your homegrown team ready to grow their hometown."
+  title="Built in the Florida Keys. Globally Competitive."
+  intro="25+ resorts around the world but we choose to work local. Get agency quality at a hometown rate."
   heroVideo="/media/hospitality-header.mp4"
   booking="Plan your shoot"
   project="Grassy Flats Resort, Marathon"
@@ -72,7 +72,7 @@ const roles = [
       <p>An Australian dive brand needed social ads that showed what its breathing tank feels like. We shot them here, above the water and below it.</p>
       <a href="/project/lungtank">See the case study →</a>
     </ServiceFeature>
-    <ServiceFeature title="Conch Republic Marine Army" still="/media/keys-conch-republic-marine-army-brand-film.webp" film={player(1145374266)}>
+    <ServiceFeature title="Conch Republic Marine Army" still="/media/keys-conch-republic-marine-army-brand-film.webp" film={player(1256785405)}>
       <p>A brand film for the volunteers who clean up our mangroves and shorelines, told by the people doing the work.</p>
     </ServiceFeature>
   </Fragment>
@@ -119,5 +119,6 @@ const roles = [
 
 <style>
   .lead { margin-top: 20px; }
+  main :global(.service-hero .h1) { max-width: 22ch; font-size: clamp(30px, 4vw, 56px); }
   main :global(.feature a) { color: var(--t2); text-underline-offset: .2em; }
 </style>
