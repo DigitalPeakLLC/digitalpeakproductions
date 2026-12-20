@@ -1,19 +1,23 @@
 ---
 interface Props {
   heading: string
-  packages: { name: string; summary: string; items: string[]; cta?: string }[]
+  packages: { name: string; summary: string; items: string[]; cta?: string; loop?: string }[]
+  /** Phones only: adds this button to every card that has no cta, and lays the cards out as a swipe row. */
+  phoneCta?: string
   contactHref: string
 }
 
-const { heading, packages, contactHref } = Astro.props
+const { heading, packages, contactHref, phoneCta } = Astro.props
 ---
-<section class="choices">
+<section class:list={['choices', { swipe: phoneCta }]}>
   <h2 class="h2">{heading}</h2>
   <div class="pkgs">
-    {packages.map(({ name, summary, items, cta }) => <div class="pkg">
+    {packages.map(({ name, summary, items, cta, loop }) => <div class="pkg">
+      {loop && <div class="loop has-media pkg-loop" data-video={`${loop}.mp4`} data-bg={`${loop}.webp`} aria-hidden="true"></div>}
       <h3>{name}</h3>{summary && <p>{summary}</p>}
       {items.length > 0 && <ul>{items.map(item => <li>{item}</li>)}</ul>}
       {cta && <a class="btn solid pkg-cta" href={contactHref}>{cta}</a>}
+      {!cta && phoneCta && <a class="btn solid pkg-cta phone-cta" href={contactHref}>{phoneCta}</a>}
     </div>)}
   </div>
 </section>
@@ -24,4 +28,17 @@ const { heading, packages, contactHref } = Astro.props
   .choices .pkgs { margin-top: 22px; }
   .pkg p { margin: 14px 0; color: var(--m); }
   .pkg-cta { margin-top: 20px; }
+  .pkg-loop, .phone-cta { display: none; }
+  @media (max-width: 700px) {
+    .swipe .pkgs { display: flex; gap: 14px; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
+    .swipe .pkgs::-webkit-scrollbar { display: none; }
+    .swipe .pkg { flex: 0 0 82%; display: flex; flex-direction: column; overflow: hidden; scroll-snap-align: start; padding: 0 20px 22px; }
+    .swipe .pkg-loop { display: block; aspect-ratio: 16/10; margin: 0 -20px 20px; background-size: cover; background-position: center; }
+    .swipe .pkg:has(ul) p { display: none; }
+    .swipe .pkg ul { margin-top: 12px; }
+    .swipe .pkg li { font-size: 16px; padding-block: 8px; }
+    .swipe .pkg li::before { top: 19px; }
+    .swipe .pkg-cta { display: flex; margin-top: auto; }
+    .swipe .pkg ul { margin-bottom: 20px; }
+  }
 </style>
