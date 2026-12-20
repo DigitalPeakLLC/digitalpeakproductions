@@ -1,0 +1,71 @@
+---
+// 2026 flight passport card. Scales as one piece to whatever width it gets (phone first).
+import landonMap from './passport/map-landon.svg.txt?raw'
+import georgeMap from './passport/map-george.svg.txt?raw'
+
+const maps = { landon: landonMap, george: georgeMap }
+const { map, name, initials, base, flights, miles, airtime, airports, airlines, countries, chips = [], mrz = [] } = Astro.props
+---
+<article class="pp" aria-label={`${name} 2026 flight passport`}>
+  <div class="pp-card">
+    <div class="pp-top">
+      <span class="pp-brand">
+        <svg width="20" height="18" viewBox="0 0 20 18" aria-hidden="true"><rect x="0" y="4" width="4.5" height="14" rx="1.5" fill="#02aab4"/><rect x="7.75" y="0" width="4.5" height="18" rx="1.5" fill="#ff4800"/><rect x="15.5" y="6" width="4.5" height="12" rx="1.5" fill="#0a2467"/></svg>
+        Flight passport
+      </span>
+      <span class="pp-year">2026</span>
+    </div>
+    <Fragment set:html={maps[map]} />
+    <div class="pp-body">
+      <div class="pp-who">
+        <div><h3>{name}</h3><p>Home base {base}</p></div>
+        <span class="pp-badge" aria-hidden="true">{initials}</span>
+      </div>
+      <div class="pp-big">
+        <div><span>Flights</span><b>{flights}</b></div>
+        <div><span>Distance</span><b>{miles}<small> mi</small></b></div>
+      </div>
+      <div class="pp-small">
+        <div><span>Air time</span><b>{airtime}</b></div>
+        <div><span>Airports</span><b>{airports}</b></div>
+        <div><span>Airlines</span><b>{airlines}</b></div>
+        <div><span>Countries</span><b>{countries}</b></div>
+      </div>
+      <div class="pp-chips">{chips.map((c, i) => <span class={i === 0 ? 'hot' : undefined}>{c}</span>)}</div>
+      <div class="pp-mrz" aria-hidden="true">{mrz.map(l => <div>{l}</div>)}</div>
+    </div>
+  </div>
+</article>
+
+<style>
+  /* Everything is sized in --u (1/552 of the card's width) so the card shrinks as one piece on phones. */
+  .pp { container-type: inline-size; width: 100%; }
+  .pp-card {
+    --u: calc(100cqi / 552);
+    background: #fff; color: #0a2467; border-radius: calc(28 * var(--u)); overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45); font-family: var(--bd);
+  }
+  .pp-top { display: flex; justify-content: space-between; align-items: center; padding: calc(24 * var(--u)) calc(28 * var(--u)) calc(8 * var(--u)); font-size: calc(13 * var(--u)); font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+  .pp-brand { display: flex; align-items: center; gap: calc(10 * var(--u)); }
+  .pp-brand svg { width: calc(20 * var(--u)); height: auto; }
+  .pp-year { color: #ff4800; }
+  .pp :global(.pp-map) { display: block; width: 100%; height: auto; aspect-ratio: 544 / 288; }
+  .pp-body { padding: calc(8 * var(--u)) calc(28 * var(--u)) calc(28 * var(--u)); display: flex; flex-direction: column; gap: calc(22 * var(--u)); }
+  .pp-who { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: calc(10 * var(--u)); }
+  .pp-who h3 { font-size: calc(32 * var(--u)); letter-spacing: -.01em; color: #0a2467; }
+  .pp-who p { margin: calc(4 * var(--u)) 0 0; font-size: calc(14 * var(--u)); color: #5a6b85; }
+  .pp-badge { flex: none; width: calc(52 * var(--u)); height: calc(52 * var(--u)); border-radius: 50%; background: #02aab4; display: grid; place-items: center; font-family: var(--hd); font-weight: 800; font-size: calc(18 * var(--u)); }
+  .pp-big span, .pp-small span { display: block; }
+  .pp-big { display: grid; grid-template-columns: 1fr 1fr; gap: calc(12 * var(--u)); }
+  .pp-big > div { background: #f2f6fa; border-left: calc(4 * var(--u)) solid #02aab4; border-radius: calc(18 * var(--u)); padding: calc(16 * var(--u)) calc(18 * var(--u)); }
+  .pp-big span, .pp-small span { font-size: calc(12 * var(--u)); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #5a6b85; }
+  .pp-big b { display: block; font-family: var(--hd); font-size: calc(46 * var(--u)); line-height: 1.1; white-space: nowrap; }
+  .pp-big small { font-size: calc(19 * var(--u)); font-weight: 500; color: #5a6b85; }
+  .pp-small { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(10 * var(--u)); }
+  .pp-small span { font-size: calc(11 * var(--u)); }
+  .pp-small b { font-family: var(--hd); font-size: calc(25 * var(--u)); white-space: nowrap; }
+  .pp-chips { display: flex; flex-wrap: wrap; gap: calc(8 * var(--u)); }
+  .pp-chips span { font-size: calc(13 * var(--u)); font-weight: 600; border: 1px solid #02aab4; border-radius: 999px; padding: calc(6 * var(--u)) calc(12 * var(--u)); }
+  .pp-chips span.hot { background: #ff4800; border-color: #ff4800; color: #fff; }
+  .pp-mrz { font-family: var(--mono); font-size: calc(12 * var(--u)); line-height: 1.7; letter-spacing: .06em; color: #5a6b85; border-top: 1px solid #e3e8f0; padding-top: calc(16 * var(--u)); white-space: nowrap; overflow: hidden; }
+</style>
