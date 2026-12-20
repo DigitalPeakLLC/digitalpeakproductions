@@ -49,7 +49,7 @@ credits:
     url: http://lynnserulla.com/
   - label: Post-production
     value: George Alexander
-    url: https://www.georgearietvideo.com/
+    url: https://www.thesunniside.com/
 ---
 
 <p style="font-size:22px;color:var(--w)">Hyatt Centric sells a neighborhood as much as a hotel. For their South Beach property we blended Hyatt's brand tone with Miami Beach energy: rooftop, rooms, dining and the street outside.</p>

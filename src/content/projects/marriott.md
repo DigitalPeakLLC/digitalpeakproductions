@@ -45,9 +45,10 @@ credits:
     value: Digital Peak Productions
   - label: Styling
     value: Lynn Serulla
+    url: http://lynnserulla.com/
   - label: Post-production
     value: George Alexander
-    url: https://www.georgearietvideo.com/
+    url: https://www.thesunniside.com/
 ---
 
 The story for this page lives in `src/components/AtterburyStory.astro`. The hotel list lives in `src/data/hotels.ts`.

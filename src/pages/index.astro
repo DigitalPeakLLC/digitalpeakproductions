@@ -118,4 +118,17 @@ import Contact from '../components/Contact.astro'
   .studio-credentials li:nth-child(2) strong { color: var(--t2); }
   .studio-credentials li:nth-child(3) strong { color: var(--o2); }
   .studio-credentials a:is(:hover, :focus-visible) strong { text-decoration: underline; }
+  @media (max-width: 760px) {
+    .studio-credentials { padding-block: 10px; }
+    .studio-credentials ul { font-size: 11px; line-height: 1.2; }
+    .studio-credentials strong { margin-bottom: 1px; font-size: 14px; }
+    .home :global(.hin) { gap: 14px; padding-bottom: 24px; }
+    .home :global(.hin .plan-shoot) { min-height: 44px; gap: 12px; padding-left: 4px; }
+    .home :global(.hin .shutter) { width: 44px; height: 44px; }
+    .home :global(.hin .shutter .core) { width: 28px; height: 28px; }
+    .home :global(.hin .shutter .ring) { inset: -5px; }
+    .home :global(.hin .lbl) { font-size: 15px; }
+    .home :global(.hero .sub) { font-size: 16px; line-height: 1.45; margin-top: 14px; }
+    .home :global(.hero .fade) { background: linear-gradient(to top, var(--k), rgba(5, 5, 6, .66) 20%, rgba(5, 5, 6, .5) 40%, transparent 64%); }
+  }
 </style>

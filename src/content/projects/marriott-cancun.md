@@ -31,10 +31,12 @@ credits:
     url: https://www.isaacm.com/
   - label: Stylist
     value: Lynn Serulla
+    url: http://lynnserulla.com/
   - label: Director of Photography
     value: Landon Jones
   - label: 1st AC
     value: George Alexander
+    url: https://www.thesunniside.com/
 ---
 
 ## Two days with one family
