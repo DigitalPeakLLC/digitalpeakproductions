@@ -1,0 +1,33 @@
+---
+import Contact from '../components/Contact.astro'
+import OrganizationSchema from '../components/OrganizationSchema.astro'
+import SiteLayout from '../layouts/SiteLayout.astro'
+import SiteStyles from '../components/SiteStyles.astro'
+import Tracking from '../components/Tracking.astro'
+
+const title = 'Contact | Digital Peak Productions'
+const description = 'Book a shoot with Digital Peak Productions in Key West, FL. Call or text (305) 767-3465, email info@digitalpeakproductions.com or send the form.'
+const url = 'https://digitalpeakproductions.com/contact'
+---
+<SiteLayout active="/contact">
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Digital Peak Productions">
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content="https://digitalpeakproductions.com/images/digital-peak-productions-showreel-cover-key-west-video-production.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050506">
+<SiteStyles />
+<OrganizationSchema />
+<Tracking />
+</Fragment>
+<main id="main"><Contact page /></main>
+</SiteLayout>

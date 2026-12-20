@@ -8,7 +8,7 @@ const { active, light, contactHref } = Astro.props
 <nav class="menu" aria-label="Main">
 <a href="/work" aria-current={active === "/work" ? "page" : undefined}>Our Work</a>
 <ServicesMenu id="desktop-services" />
-<a href="/about-us" aria-current={active === "/about-us" ? "page" : undefined}>The Team</a><a href="/blog" aria-current={active === "/blog" ? "page" : undefined}>Blog</a>
+<a href="/about-us" aria-current={active === "/about-us" ? "page" : undefined}>About Us</a><a href="/blog" aria-current={active === "/blog" ? "page" : undefined}>Blog</a>
 <a class="btn solid" href={contactHref}>Book It</a>
 </nav>
 <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
@@ -16,5 +16,5 @@ const { active, light, contactHref } = Astro.props
 <nav class="mnav" id="mnav" inert aria-label="Mobile">
 <a href="/">Home</a><a href="/work" aria-current={active === "/work" ? "page" : undefined}>Our Work</a>
 <ServicesMenu id="mobile-services" />
-<a href="/about-us" aria-current={active === "/about-us" ? "page" : undefined}>The Team</a><a href="/blog" aria-current={active === "/blog" ? "page" : undefined}>Blog</a><a href={contactHref}>Book It</a>
+<a href="/about-us" aria-current={active === "/about-us" ? "page" : undefined}>About Us</a><a href="/blog" aria-current={active === "/blog" ? "page" : undefined}>Blog</a><a href={contactHref}>Book It</a>
 </nav>

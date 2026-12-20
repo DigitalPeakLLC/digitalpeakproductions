@@ -40,7 +40,7 @@ const roles = [
 <title>{title}</title>
 <meta name="description" content={description}>
 <link rel="canonical" href={url}>
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:site_name" content="Digital Peak Productions">
 <meta property="og:type" content="website">
 <meta property="og:title" content={title}>
@@ -107,7 +107,7 @@ const roles = [
       <ContactDetails />
     </div>
     <div class="card">
-      <form class="dp-form" data-service="Florida Keys (Google Ads)" novalidate action="https://formsubmit.co/info@digitalpeakproductions.com" method="POST" data-q="How developed is your vision?">
+      <form class="dp-form" data-service="Florida Keys" novalidate action="https://formsubmit.co/info@digitalpeakproductions.com" method="POST" data-q="How developed is your vision?">
         <div class="field"><label for="k-name">Your name</label><input id="k-name" name="name" type="text" autocomplete="name" placeholder="First and last…" required></div>
         <div class="field"><label for="k-contact">Best email or phone</label><input id="k-contact" name="contact" type="text" autocomplete="email" placeholder="So we can reach you…" required></div>
         <div class="field"><label for="k-prop">Business & location</label><input id="k-prop" name="property" type="text" placeholder="e.g. Restaurant in Marathon…" required></div>
@@ -156,6 +156,8 @@ const roles = [
 </section>
 </main>
 <script is:inline>
+/* Mark leads that came from an ad click */
+if (/[?&](gclid|gbraid|wbraid)=/.test(location.search)) document.querySelector('.dp-form').dataset.service += ' (Google Ads)';
 /* Phones only: silent loops cut from the case study films, and a timeline that plays until someone grabs it. */
 (function () {
   var conn = navigator.connection || {};
