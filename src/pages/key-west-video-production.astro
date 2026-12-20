@@ -23,9 +23,10 @@ const budgets = [
   { label: 'Set it for us', qualified: false },
 ]
 const films = [
-  { title: 'Grassy Flats Resort', text: 'Commercials, website headers, social ads, and so much more. See how we shaped this resort’s content to their tailored audience.', site: 'https://www.grassyflats.com/', cta: 'Visit Grassy Flats', still: '/media/keys-grassy-flats-resort-oceanfront-pool-marathon.webp', id: 961425070 },
-  { title: 'Conch Republic Marine Army', text: 'We choose to protect the Florida Keys. See how we shaped content for visitors, stakeholders, and sponsors.', site: 'https://www.conchrepublicmarinearmy.org/about-who-we-are', cta: 'Visit CRMA', still: '/media/keys-conch-republic-marine-army-brand-film.webp', id: 1256785405 },
+  { title: 'Grassy Flats Resort', text: 'Commercials, website headers, social ads, and so much more. See how we shaped this resort’s content to their tailored audience.', site: 'https://www.grassyflats.com/', cta: 'Visit Grassy Flats', short: 'Commercials, website headers and social ads.', still: '/media/keys-grassy-flats-resort-oceanfront-pool-marathon.webp', phoneStill: '/media/keys-grassy-flats-resort-oceanfront-pool-marathon.webp', loop: [0, 21], id: 961425070 },
+  { title: 'Conch Republic Marine Army', text: 'We choose to protect the Florida Keys. See how we shaped content for visitors, stakeholders, and sponsors.', site: 'https://www.conchrepublicmarinearmy.org/about-who-we-are', cta: 'Visit CRMA', short: 'Content for visitors, stakeholders and sponsors.', still: '/media/keys-conch-republic-marine-army-brand-film.webp', phoneStill: '/media/keys-conch-republic-marine-army-volunteers.webp', loop: [45, 66], id: 1256785405 },
 ]
+const intro = 'TV commercials, 25+ resorts around the world, national product launches, and more. Based in Key West and choosing our community every opportunity. Get agency-level quality at the local, homegrown price. Book today.'
 const roles = [
   { label: 'I make the call', qualified: true },
   { label: 'I share the decision', qualified: true },
@@ -56,31 +57,44 @@ const roles = [
 <ServiceHero
   {contactHref}
   compact
-  intro="TV commercials, 25+ resorts around the world, national product launches, and more. Based in Key West and choosing our community every opportunity. Get agency-level quality at the local, homegrown price. Book today."
+  {intro}
   video="/media/key-west-watersports-24fps.mp4"
   booking="Plan your shoot"
 >
   <Fragment slot="title">Built in the <span class="keys">Florida Keys.</span> Globally Competitive.</Fragment>
 </ServiceHero>
+<section class="phone intro"><p class="wrap">TV commercials, <strong>25+ resorts around the world</strong>, <strong>national product launches</strong>, and more. <strong>Based in Key West</strong> and choosing our community every opportunity. Get <strong>agency-level quality</strong> at the <strong>local, homegrown price</strong>. <strong>Book today.</strong></p></section>
 <section class="wrap films" aria-label="Florida Keys films">
   {films.map(f => <div class="card-film">
     <a class="film" href={`https://vimeo.com/${f.id}`} data-film={player(f.id)}>
-      <span class="still"><img src={f.still} alt="" loading="lazy" /><span class="play" aria-hidden="true"></span></span>
+      <span class="still">
+        <picture><source media="(max-width: 700px)" srcset={f.phoneStill} /><img src={f.still} alt="" loading="lazy" /></picture>
+        <span class="vloop" data-id={f.id} data-from={f.loop[0]} data-to={f.loop[1]} aria-hidden="true"></span>
+        <span class="play" aria-hidden="true"></span>
+      </span>
       <h3>{f.title}</h3>
     </a>
-    <p>{f.text}</p>
+    <p class="full">{f.text}</p>
+    <p class="phone">{f.short}</p>
     <a class="btn solid sm visit" href={f.site} target="_blank" rel="noopener">{f.cta}</a>
   </div>)}
+  <a class="btn solid phone book" href={contactHref}>Book your shoot</a>
 </section>
 <Timeline />
+<section class="phone band">
+  <img src="/media/lungtank-boat-keys-channel.webp" alt="Boat running a mangrove channel in the Florida Keys" loading="lazy" />
+  <span class="vloop" data-id="1085792622" data-from="9.1" data-to="17" aria-hidden="true"></span>
+  <a class="btn solid book" href={contactHref}>Book your shoot</a>
+</section>
 <div class="wrap packages">
   <Packages
     {contactHref}
     heading="Pick your package"
+    phoneCta="Book this package"
     packages={[
-      { name: 'Content Rebuild', summary: 'A full refresh of your ads, your social and your photos.', items: ['30-second streaming commercial', 'Brand anthem', 'Three retargeting ads', 'Two pinned social posts', 'Photos'] },
-      { name: 'Refresher', summary: 'A smaller, faster shoot to get you on screen.', items: ['Streaming ad', 'Retargeting content', '20+ photos'] },
-      { name: 'Build Your Own Package', summary: 'Got something else in mind? Tell us what you need and we’ll build the shoot around it.', items: [], cta: 'Let’s make it happen' },
+      { name: 'Content Rebuild', summary: 'A full refresh of your ads, your social and your photos.', items: ['30-second streaming commercial', 'Brand anthem', 'Three retargeting ads', 'Two pinned social posts', 'Photos'], loop: '/media/key-west-package-dining' },
+      { name: 'Refresher', summary: 'A smaller, faster shoot to get you on screen.', items: ['Streaming ad', 'Retargeting content', '20+ photos'], loop: '/media/key-west-package-waterfront' },
+      { name: 'Build Your Own Package', summary: 'Got something else in mind? Tell us what you need and we’ll build the shoot around it.', items: [], cta: 'Let’s make it happen', loop: '/media/key-west-package-watersports' },
     ]}
   />
 </div>
@@ -123,6 +137,7 @@ const roles = [
 <section class="lungtank" aria-labelledby="lungtank-title">
   <div class="vframe">
     <img src="/media/lungtank-hero.webp" alt="" loading="lazy" />
+    <span class="vloop" data-id="1085792622" data-from="24" data-to="45" aria-hidden="true"></span>
     <button class="vplay" type="button" data-src={player(1085792622)} data-track="LungTank, Key West" aria-label="Play the film: LungTank, Key West">
       <span class="pbtn" aria-hidden="true"></span><span class="mono">Play the film</span>
     </button>
@@ -132,14 +147,69 @@ const roles = [
     <div>
       <p>LungTank is an Australian dive brand with a product you have to see to understand: a mini dive tank that lets you breathe underwater. Their ads went viral, and our content helped those ads convert.</p>
       <p>They shipped their product to the Keys and we handled everything from there: talent, locations, filming, post-production, and more.</p>
-      <p>Landon and George worked the reefs with underwater housings and GoPros, keeping the product front and center in every frame. Drones covered the action above the surface, so the ads move between open water and a diver’s point of view.</p>
-      <p>Then we edited, graded and tailored each ad to its platform. LungTank came away with a full suite of social ads, a library of underwater and aerial footage, and new content for their website.</p>
+      <p class="full">Landon and George worked the reefs with underwater housings and GoPros, keeping the product front and center in every frame. Drones covered the action above the surface, so the ads move between open water and a diver’s point of view.</p>
+      <p class="full">Then we edited, graded and tailored each ad to its platform. LungTank came away with a full suite of social ads, a library of underwater and aerial footage, and new content for their website.</p>
       <a href="/project/lungtank">See the case study →</a>
     </div>
   </div>
-  <div class="more"><a class="btn solid" href="/work">See our other work</a></div>
+  <div class="more"><a class="btn line phone" href={contactHref}>Book your shoot</a><a class="btn solid" href="/work">See our other work</a></div>
 </section>
 </main>
+<script is:inline>
+/* Phones only: silent loops cut from the case study films, and a timeline that plays until someone grabs it. */
+(function () {
+  var conn = navigator.connection || {};
+  if (!matchMedia('(max-width: 700px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var VIMEO = 'https://player.vimeo.com';
+
+  function loop(box) {
+    var frame, from = +box.dataset.from, to = +box.dataset.to;
+    function send(method, value) { frame.contentWindow.postMessage(JSON.stringify({ method: method, value: value }), VIMEO); }
+    addEventListener('message', function (e) {
+      if (!frame || e.origin !== VIMEO || e.source !== frame.contentWindow) return;
+      var d = e.data;
+      if (typeof d === 'string') { try { d = JSON.parse(d); } catch (_) { return; } }
+      if (d.event === 'ready') send('addEventListener', 'timeupdate');
+      if (d.event !== 'timeupdate') return;
+      var t = d.data.seconds;
+      if (t >= to || t < from - 1) send('setCurrentTime', from);
+      else if (t > from) box.classList.add('on'); /* stays on the still if the phone blocks autoplay */
+    });
+    new IntersectionObserver(function (entries) {
+      var seen = entries[entries.length - 1].isIntersecting;
+      if (frame) return send(seen ? 'play' : 'pause');
+      if (!seen) return;
+      frame = document.createElement('iframe');
+      frame.allow = 'autoplay'; frame.tabIndex = -1; frame.title = '';
+      frame.src = VIMEO + '/video/' + box.dataset.id + '?background=1&autoplay=1&loop=1&muted=1&dnt=1#t=' + from + 's';
+      frame.addEventListener('load', function () { send('addEventListener', 'timeupdate'); });
+      box.appendChild(frame);
+    }, { rootMargin: '200px 0px' }).observe(box);
+  }
+  if (!conn.saveData && !/(^|-)[23]g/.test(conn.effectiveType || '')) document.querySelectorAll('.vloop').forEach(loop);
+
+  var lanes = document.querySelector('#process .lanes'), step = document.querySelector('#process .stepd');
+  if (!lanes) return;
+  var LABEL = 64, SWEEP = 12000, p = 0, last = 0, raf = 0, held = false;
+  step.setAttribute('aria-live', 'off');
+  function tick(now) {
+    p = (p + Math.min(now - (last || now), 100) / SWEEP) % 1; last = now;
+    var r = lanes.getBoundingClientRect();
+    lanes.dispatchEvent(new PointerEvent('pointermove', { clientX: r.left + LABEL + p * (r.width - LABEL) }));
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() { cancelAnimationFrame(raf); raf = 0; last = 0; lanes.dispatchEvent(new PointerEvent('pointerleave')); }
+  var view = new IntersectionObserver(function (entries) {
+    var seen = entries[entries.length - 1].isIntersecting;
+    if (seen && !raf && !held) raf = requestAnimationFrame(tick); else if (!seen && raf) stop();
+  }, { threshold: .4 });
+  view.observe(lanes);
+  lanes.addEventListener('pointerdown', function (e) {
+    if (!e.isTrusted || held) return;
+    held = true; cancelAnimationFrame(raf); raf = 0; view.disconnect(); step.setAttribute('aria-live', 'polite');
+  }, true);
+})();
+</script>
 </SiteLayout>
 
 <style>
@@ -167,11 +237,75 @@ const roles = [
   .visit { margin-top: auto; }
   .more { display: flex; justify-content: center; padding: 0 20px clamp(40px, 5vw, 68px); }
   .lungtank .wrap a { color: var(--t2); text-underline-offset: .2em; }
+  .phone, .vloop { display: none; }
   @media (max-width: 700px) {
-    .card-film p { font-size: 14px; }
-    .visit { width: 100%; padding-inline: 8px; font-size: 11px; white-space: nowrap; }
-    .play { width: 42px; height: 42px; }
-    .play::after { left: 16px; top: 13px; border-left-width: 13px; border-block-width: 8px; }
-    .lungtank .wrap { grid-template-columns: minmax(0, 1fr); }
+    .full { display: none; }
+    p.phone, section.phone { display: block; }
+    a.phone { display: flex; }
+    .book { margin-inline: 20px; }
+
+    /* hero: headline and button over the loop, copy in its own section */
+    main :global(.service-hero) { min-height: min(66svh, 560px); }
+    main :global(.service-hero::before) { background: linear-gradient(0deg, #050506 2%, #050506b0 34%, #05050600 72%); }
+    main :global(.service-hero .wrap) { padding-block: 0 44px; }
+    main :global(.service-hero .h1.compact) { font-size: clamp(22px, 6.3vw, 27px); line-height: 1.08; max-width: none; }
+    .keys { white-space: nowrap; }
+    main :global(.service-hero p) { display: none; }
+    main :global(.service-hero .btn) { margin-top: 20px; }
+    .intro { padding-block: 56px 72px; }
+    .intro p { margin: 0 auto; font-size: 21px; line-height: 1.5; color: var(--m); text-wrap: pretty; }
+    .intro strong { color: var(--w); font-weight: 700; }
+
+    /* looping films */
+    .vloop { display: block; position: absolute; inset: 0; overflow: hidden; container-type: size; opacity: 0; transition: opacity .8s; pointer-events: none; }
+    .vloop:global(.on) { opacity: 1; }
+    .vloop :global(iframe) { position: absolute; inset: auto; left: 50%; top: 50%; width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw); translate: -50% -50%; border: 0; }
+
+    .films { display: block; padding: 0; }
+    .card-film { display: block; margin-bottom: 64px; }
+    .film { position: relative; }
+    .still { aspect-ratio: 4/3; border-radius: 0; }
+    .still::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(0deg, #050506 2%, #05050600); }
+    .film h3 { position: absolute; left: 20px; right: 92px; bottom: 12px; margin: 0; font-size: 21px; line-height: 1.1; }
+    .play { z-index: 1; inset: auto 20px 12px auto; width: 52px; height: 52px; }
+    .play::after { left: 20px; top: 16px; border-left-width: 16px; border-block-width: 10px; }
+    .card-film p { margin: 8px 20px 16px; font-size: 16px; }
+    .visit { margin-left: 20px; background: none; color: var(--w); border: 1px solid rgba(255, 255, 255, .35); }
+
+    main :global(#process) { padding-block: 104px 88px; }
+    main :global(#process .tl) { padding: 18px 14px 20px; border: 1px solid var(--line); border-radius: 14px; background: #0b0b0d; user-select: none; }
+    main :global(#process .mlist) { display: none; }
+    main :global(#process .tlbar), main :global(#process .ruler) { display: flex; }
+    main :global(#process .tlbar) { margin-bottom: 18px; }
+    main :global(#process .tlbar .mono) { font-size: 0; }
+    main :global(#process .tlbar .mono::after) { content: "Drag to scrub"; font-size: 11px; }
+    main :global(#process .ruler) { font-size: 10px; letter-spacing: .04em; }
+    main :global(#process .lanes) { display: block; padding-block: 4px; }
+    main :global(#process .lane) { gap: 3px; }
+    main :global(#process .lane.audio) { gap: 2px; }
+    main :global(#process .lane.audio i:nth-child(even)) { display: none; }
+    main :global(#process .clip) { display: block; height: 36px; padding: 0 8px; font-size: 13px; line-height: 36px; white-space: normal; word-spacing: 100vw; }
+    main :global(#process .clip.v2a) { font-size: 0; word-spacing: 0; white-space: nowrap; }
+    main :global(#process .clip.v2a::after) { content: "Shot plan"; font-size: 13px; word-spacing: 0; white-space: nowrap; }
+    main :global(#process .stepd) { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 14px; min-height: 148px; margin-top: 24px; }
+    main :global(#process .stepd .big) { font-size: 58px; }
+    main :global(#process .stepd h3) { font-size: 21px; margin-top: 4px; }
+    main :global(#process .stepd p) { font-size: 16px; line-height: 1.45; }
+
+    .band { position: relative; height: 62svh; max-height: 520px; }
+    .band img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+    .band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#050506, #05050600 22% 60%, #050506); }
+    .band .book { position: absolute; z-index: 1; inset: auto 0 56px; }
+
+    .packages { padding-block: 40px 96px; }
+    main :global(.guarantee) { padding-block: 64px; }
+    main :global(.guarantee .wrap p) { width: 100%; max-width: none; margin: 0; }
+    main :global(.guarantee .accent) { display: none; }
+    main :global(#contact) { padding-block: 88px; }
+
+    .lungtank .vframe { aspect-ratio: 4/5; max-height: 78svh; }
+    .lungtank .vframe:not(:has(.vplay)) { aspect-ratio: 16/9; }
+    .lungtank .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 32px 40px; }
+    .more { flex-direction: column; gap: 14px; padding-bottom: 80px; }
   }
 </style>
