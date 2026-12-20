@@ -6,13 +6,12 @@ import OrganizationSchema from '../components/OrganizationSchema.astro'
 import ServiceFeature from '../components/ServiceFeature.astro'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import SiteStyles from '../components/SiteStyles.astro'
-import Testimonial from '../components/Testimonial.astro'
 import Timeline from '../components/Timeline.astro'
 import Tracking from '../components/Tracking.astro'
 
 const contactHref = '#contact'
 const title = 'Key West Video Production for Keys Businesses | Digital Peak'
-const description = 'Commercials, brand films and social content for businesses across the Florida Keys, from an Emmy-winning crew based in Key West. Brand films from $7,500.'
+const description = 'Commercials, brand films and social content for businesses across the Florida Keys, from an Emmy-winning crew based in Key West.'
 const url = 'https://digitalpeakproductions.com/key-west-video-production'
 const image = 'https://digitalpeakproductions.com/media/keys-grassy-flats-resort-oceanfront-pool-marathon.webp'
 const player = (id: number) => `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800`
@@ -52,19 +51,21 @@ const roles = [
 <main id="main">
 <CommercialService
   {contactHref}
-  title="Key West video production."
-  intro="Commercials, brand films and social content for Florida Keys businesses, from an Emmy-winning crew based in Key West. Brand films start at $7,500."
-  heroVideo="/media/grassy-flats-resort-florida-keys-oceanfront-deck-loop.mp4"
+  title="Built in the Florida Keys. Globally Competitive."
+  compactTitle
+  intro="25+ resorts around the world but we choose to work local. Get agency quality at a hometown rate."
+  heroVideo="/media/hospitality-header.mp4"
   booking="Plan your shoot"
   project="Grassy Flats Resort, Marathon"
   description="Four days, two locations, six interviews and about ten board sports. The resort came away with separate films for its rooms, its restaurant and its water park, plus a full overview for the website."
   still="/media/keys-grassy-flats-resort-oceanfront-pool-marathon.webp"
   alt="Oceanfront pool and balconies at Grassy Flats Resort in Marathon"
   film={player(961425070)}
-  packagesHeading="What it costs"
+  packagesHeading="Pick your package"
   packages={[
-    { name: 'Brand Film', summary: 'From $7,500. One polished film, start to finish.', items: ['One day of pre-production', 'One production day with a director and DP', 'Two days of editing', 'Color, sound and licensed music', 'Two revision rounds'] },
-    { name: 'Signature Hospitality Day', summary: 'From $12,500. A content library for hotels, restaurants and attractions.', items: ['60 to 90-second hero film', 'Five or more short films', 'Lifestyle and property photography', 'Half day of aerials', 'Edit, color, sound and licensed music'] },
+    { name: 'Content Rebuild', summary: 'A full refresh of your ads, your social and your photos.', items: ['30-second streaming commercial', 'Brand anthem', 'Three retargeting ads', 'Two pinned social posts', 'Photos'] },
+    { name: 'Quick Hit', summary: 'A smaller, faster shoot to get you on screen.', items: ['Streaming ad', 'Retargeting content', '20+ photos'] },
+    { name: 'Build Your Own Package', summary: 'Got something else in mind? Tell us what you need and we’ll build the shoot around it.', items: [], cta: 'Let’s make it happen' },
   ]}
 >
   <Fragment slot="second-feature">
@@ -72,10 +73,9 @@ const roles = [
       <p>An Australian dive brand needed social ads that showed what its breathing tank feels like. We shot them here, above the water and below it.</p>
       <a href="/project/lungtank">See the case study →</a>
     </ServiceFeature>
-    <ServiceFeature title="Conch Republic Marine Army" still="/media/keys-conch-republic-marine-army-brand-film.webp" film={player(1145374266)}>
+    <ServiceFeature title="Conch Republic Marine Army" still="/media/keys-conch-republic-marine-army-brand-film.webp" film={player(1256785405)}>
       <p>A brand film for the volunteers who clean up our mangroves and shorelines, told by the people doing the work.</p>
     </ServiceFeature>
-    <Testimonial author="LungTank">They had ideas we had never even thought about. It brought new life to our site and ads.</Testimonial>
   </Fragment>
 </CommercialService>
 <Guarantee />

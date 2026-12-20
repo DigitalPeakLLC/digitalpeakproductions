@@ -1,6 +1,7 @@
 ---
 interface Props {
   title: string
+  compactTitle?: boolean
   intro: string
   heroVideo?: string
   heroImage?: string
@@ -13,16 +14,16 @@ interface Props {
   film?: string
   caseStudy?: string
   packagesHeading: string
-  packages: { name: string; summary: string; items: string[] }[]
+  packages: { name: string; summary: string; items: string[]; cta?: string }[]
   detailHeading?: string
 }
 
-const { title, intro, heroVideo, heroImage, booking, contactHref, project, description, still, alt, film, caseStudy, packagesHeading, packages, detailHeading } = Astro.props
+const { title, compactTitle = false, intro, heroVideo, heroImage, booking, contactHref, project, description, still, alt, film, caseStudy, packagesHeading, packages, detailHeading } = Astro.props
 ---
 <section class="service-hero" data-video={heroVideo}>
   {(heroImage || heroVideo) && <img src={heroImage ?? heroVideo?.replace(/\.mp4$/, ".webp")} alt="" fetchpriority="high" />}
   <div class="wrap">
-    <h1 class="h1">{title}</h1>
+    <h1 class:list={['h1', { compact: compactTitle }]}>{title}</h1>
     <p>{intro}</p>
     <a class="btn solid" href={contactHref}>{booking}</a>
   </div>
@@ -47,9 +48,10 @@ const { title, intro, heroVideo, heroImage, booking, contactHref, project, descr
   <section class="choices">
     <h2 class="h2">{packagesHeading}</h2>
     <div class="pkgs">
-      {packages.map(({ name, summary, items }) => <div class="pkg">
+      {packages.map(({ name, summary, items, cta }) => <div class="pkg">
         <h3>{name}</h3>{summary && <p>{summary}</p>}
         {items.length > 0 && <ul>{items.map(item => <li>{item}</li>)}</ul>}
+        {cta && <a class="btn solid pkg-cta" href={contactHref}>{cta}</a>}
       </div>)}
     </div>
   </section>
@@ -67,6 +69,7 @@ const { title, intro, heroVideo, heroImage, booking, contactHref, project, descr
   .service-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #050506ed, #05050636), linear-gradient(90deg, #05050688, transparent); z-index: -1; }
   .service-hero .wrap { width: 100%; padding-block: clamp(36px, 6vw, 80px); }
   .service-hero .h1 { max-width: 17ch; font-size: clamp(36px, 5.6vw, 78px); text-wrap: balance; }
+  .service-hero .h1.compact { max-width: 30ch; font-size: clamp(28px, 3.8vw, 54px); }
   .service-hero p { max-width: 57ch; margin: 16px 0 22px; font-size: clamp(17px, 2vw, 21px); }
   .service-body { padding-block: clamp(42px, 6vw, 80px); }
   .service-body .h2, .service-body :global(.feature .h2) { font-size: clamp(28px, 3.5vw, 48px); text-wrap: balance; }
@@ -77,6 +80,7 @@ const { title, intro, heroVideo, heroImage, booking, contactHref, project, descr
   .story-link, .detail-copy :global(a) { color: var(--t2); text-underline-offset: .2em; }
   .choices, .detail { margin-top: clamp(38px, 6vw, 78px); }
   .choices .pkgs { margin-top: 22px; }
+  .pkg-cta { margin-top: 20px; }
   .detail { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); align-items: start; border-top: 1px solid var(--line); padding-top: 28px; margin-bottom: 24px; }
   .detail-copy { display: grid; gap: 18px; max-width: 64ch; }
   .detail-copy :global(p) { margin: 0; }
