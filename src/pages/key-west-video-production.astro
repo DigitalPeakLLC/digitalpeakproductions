@@ -1,9 +1,9 @@
 ---
-import CommercialService from '../components/CommercialService.astro'
 import ContactDetails from '../components/ContactDetails.astro'
 import Guarantee from '../components/Guarantee.astro'
 import OrganizationSchema from '../components/OrganizationSchema.astro'
-import ServiceFeature from '../components/ServiceFeature.astro'
+import Packages from '../components/Packages.astro'
+import ServiceHero from '../components/ServiceHero.astro'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import SiteStyles from '../components/SiteStyles.astro'
 import Timeline from '../components/Timeline.astro'
@@ -17,10 +17,14 @@ const image = 'https://digitalpeakproductions.com/media/keys-grassy-flats-resort
 const player = (id: number) => `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800`
 const vision = ['Just an idea', 'Well thought out', 'Ready to shoot']
 const budgets = [
-  { label: 'Under $7,500', qualified: false },
-  { label: '$7,500 to $12,500', qualified: true },
-  { label: '$12,500 and up', qualified: true },
-  { label: 'Not sure yet', qualified: false },
+  { label: 'Under $5,000', qualified: false },
+  { label: '$5,000 to $10,000', qualified: true },
+  { label: '$10,000+', qualified: true },
+  { label: 'Set it for us', qualified: false },
+]
+const films = [
+  { title: 'Grassy Flats Resort', text: 'Separate films for the rooms, the restaurant and the water park in Marathon.', still: '/media/keys-grassy-flats-resort-oceanfront-pool-marathon.webp', id: 961425070 },
+  { title: 'Conch Republic Marine Army', text: 'The volunteers who clean up our mangroves and shorelines.', still: '/media/keys-conch-republic-marine-army-brand-film.webp', id: 1256785405 },
 ]
 const roles = [
   { label: 'I make the call', qualified: true },
@@ -49,37 +53,35 @@ const roles = [
 <Tracking />
 </Fragment>
 <main id="main">
-<CommercialService
+<ServiceHero
   {contactHref}
-  title="Built in the Florida Keys. Globally Competitive."
-  compactTitle
-  intro="25+ resorts around the world but we choose to work local. Get agency quality at a hometown rate."
-  heroVideo="/media/hospitality-header.mp4"
+  compact
+  intro="TV commercials, 25+ resorts around the world, national product launches, and more. Based in Key West and choosing our community every opportunity. Get agency-level quality at the local, homegrown price. Book today."
+  video="/media/key-west-watersports-24fps.mp4"
   booking="Plan your shoot"
-  project="Grassy Flats Resort, Marathon"
-  description="Four days, two locations, six interviews and about ten board sports. The resort came away with separate films for its rooms, its restaurant and its water park, plus a full overview for the website."
-  still="/media/keys-grassy-flats-resort-oceanfront-pool-marathon.webp"
-  alt="Oceanfront pool and balconies at Grassy Flats Resort in Marathon"
-  film={player(961425070)}
-  packagesHeading="Pick your package"
-  packages={[
-    { name: 'Content Rebuild', summary: 'A full refresh of your ads, your social and your photos.', items: ['30-second streaming commercial', 'Brand anthem', 'Three retargeting ads', 'Two pinned social posts', 'Photos'] },
-    { name: 'Quick Hit', summary: 'A smaller, faster shoot to get you on screen.', items: ['Streaming ad', 'Retargeting content', '20+ photos'] },
-    { name: 'Build Your Own Package', summary: 'Got something else in mind? Tell us what you need and we’ll build the shoot around it.', items: [], cta: 'Let’s make it happen' },
-  ]}
 >
-  <Fragment slot="second-feature">
-    <ServiceFeature title="LungTank, Key West" still="/media/lungtank-hero.webp" film={player(1085792622)}>
-      <p>An Australian dive brand needed social ads that showed what its breathing tank feels like. We shot them here, above the water and below it.</p>
-      <a href="/project/lungtank">See the case study →</a>
-    </ServiceFeature>
-    <ServiceFeature title="Conch Republic Marine Army" still="/media/keys-conch-republic-marine-army-brand-film.webp" film={player(1256785405)}>
-      <p>A brand film for the volunteers who clean up our mangroves and shorelines, told by the people doing the work.</p>
-    </ServiceFeature>
-  </Fragment>
-</CommercialService>
-<Guarantee />
+  <Fragment slot="title">Built in the <span class="keys">Florida Keys.</span> Globally Competitive.</Fragment>
+</ServiceHero>
+<section class="wrap films" aria-label="Florida Keys films">
+  {films.map(f => <a class="film" href={`https://vimeo.com/${f.id}`} data-film={player(f.id)}>
+    <span class="still"><img src={f.still} alt="" loading="lazy" /><span class="play" aria-hidden="true"></span></span>
+    <h3>{f.title}</h3>
+    <p>{f.text}</p>
+  </a>)}
+</section>
 <Timeline />
+<div class="wrap packages">
+  <Packages
+    {contactHref}
+    heading="Pick your package"
+    packages={[
+      { name: 'Content Rebuild', summary: 'A full refresh of your ads, your social and your photos.', items: ['30-second streaming commercial', 'Brand anthem', 'Three retargeting ads', 'Two pinned social posts', 'Photos'] },
+      { name: 'Quick Hit', summary: 'A smaller, faster shoot to get you on screen.', items: ['Streaming ad', 'Retargeting content', '20+ photos'] },
+      { name: 'Build Your Own Package', summary: 'Got something else in mind? Tell us what you need and we’ll build the shoot around it.', items: [], cta: 'Let’s make it happen' },
+    ]}
+  />
+</div>
+<Guarantee />
 <section class="sec" id="contact">
   <div class="wrap formwrap">
     <div>
@@ -115,10 +117,50 @@ const roles = [
     </div>
   </div>
 </section>
+<section class="lungtank" aria-labelledby="lungtank-title">
+  <div class="vframe">
+    <img src="/media/lungtank-hero.webp" alt="" loading="lazy" />
+    <button class="vplay" type="button" data-src={player(1085792622)} data-track="LungTank, Key West" aria-label="Play the film: LungTank, Key West">
+      <span class="pbtn" aria-hidden="true"></span><span class="mono">Play the film</span>
+    </button>
+  </div>
+  <div class="wrap">
+    <h2 class="h2" id="lungtank-title">LungTank, Key West</h2>
+    <div>
+      <p>An Australian dive brand needed social ads that showed what its breathing tank feels like. We shot them here, above the water and below it.</p>
+      <a href="/project/lungtank">See the case study →</a>
+    </div>
+  </div>
+</section>
 </main>
 </SiteLayout>
 
 <style>
   .lead { margin-top: 20px; }
-  main :global(.feature a) { color: var(--t2); text-underline-offset: .2em; }
+  .keys { color: var(--o); }
+  .films { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 28px); max-width: 1000px; padding-top: clamp(28px, 4vw, 48px); }
+  .film { color: var(--w); text-decoration: none; }
+  .film:hover { color: var(--w); }
+  .still { position: relative; display: block; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: var(--k2); }
+  .still img { width: 100%; height: 100%; object-fit: cover; }
+  .play { position: absolute; inset: 0; margin: auto; width: 54px; height: 54px; border-radius: 50%; background: rgba(245, 245, 242, .95); transition: background .3s; }
+  .play::after { content: ""; position: absolute; left: 21px; top: 16px; border-left: 17px solid #050506; border-block: 11px solid transparent; }
+  .film:hover .play { background: var(--o); }
+  .film h3 { margin-top: 14px; font-size: clamp(13px, 1.7vw, 20px); text-transform: uppercase; text-wrap: balance; }
+  .film p { margin: 6px 0 0; color: var(--m); font-size: 16px; line-height: 1.45; }
+  main :global(#process) { padding-block: clamp(44px, 6vw, 80px) 0; }
+  .packages { padding-bottom: clamp(42px, 6vw, 80px); }
+  .lungtank { border-top: 1px solid var(--line); }
+  .lungtank .vframe { border-radius: 0; max-height: 86vh; width: 100%; }
+  .lungtank .vframe img { width: 100%; height: 100%; object-fit: cover; }
+  .lungtank .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 4vw, 56px); padding-block: clamp(28px, 4vw, 52px); }
+  .lungtank .h2 { font-size: clamp(28px, 3.5vw, 48px); }
+  .lungtank p { color: var(--m); }
+  .lungtank a { color: var(--t2); text-underline-offset: .2em; }
+  @media (max-width: 700px) {
+    .film p { display: none; }
+    .play { width: 42px; height: 42px; }
+    .play::after { left: 16px; top: 13px; border-left-width: 13px; border-block-width: 8px; }
+    .lungtank .wrap { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>
