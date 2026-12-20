@@ -4,8 +4,8 @@ seoTitle: "How to Light an Interview: A Modern LED Setup"
 description: "How to light an interview that looks modern: one big soft LED, real lamps in the background, a corner for depth, and framing that does half the work."
 category: "On set"
 date: 2026-12-20
-image: /media/interview-lighting-window-corner-practical.webp
-alt: "Interview subject in a blue shirt seated in the corner of a room with a window, plants and a wall clock behind him"
+image: /media/clark-university-techquest-apprenticeship-interviews-loop.webp
+alt: "Woman in a red Clark University shirt smiling during an interview in a bright hallway with hanging lights"
 cta:
   label: "Plan an interview shoot"
   href: /#contact
@@ -69,7 +69,7 @@ For [Clark University](/project/clark-university), we filmed 14 interviews in lo
 Watch how the backgrounds change and the faces still feel like one series:
 
 <div class="vframe">
-<img src="/media/clark-university-techquest-apprenticeship-interviews-loop.webp" alt="" loading="lazy">
+<img src="/media/interview-lighting-window-corner-practical.webp" alt="" loading="lazy">
 <button class="vplay" type="button" data-src="https://player.vimeo.com/video/1085834130?autoplay=1&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;color=ff4800" data-track="Clark University apprenticeships" aria-label="Play the film: Clark University apprenticeships"><span class="pbtn" aria-hidden="true"></span><span class="mono">Play the film</span></button>
 </div>
 
