@@ -37,6 +37,7 @@ credits:
     value: Digital Peak Productions
   - label: Producer
     value: Angel Avalos, Cloud Cap Films
+    url: https://www.instagram.com/angel_a_avalos/
   - label: Cinematography
     value: George Alexander
     url: https://www.thesunniside.com/

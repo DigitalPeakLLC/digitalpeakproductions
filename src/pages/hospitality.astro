@@ -2,88 +2,96 @@
 import Contact from '../components/Contact.astro'
 import Guarantee from '../components/Guarantee.astro'
 import Timeline from '../components/Timeline.astro'
-import ServiceFeature from '../components/ServiceFeature.astro'
-import CommercialService from '../components/CommercialService.astro'
+import Packages from '../components/Packages.astro'
+import ServiceHero from '../components/ServiceHero.astro'
 import OrganizationSchema from '../components/OrganizationSchema.astro'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import Tracking from '../components/Tracking.astro'
 import SiteStyles from '../components/SiteStyles.astro'
 import { marriottCount } from '../data/hotels'
 const contactHref = "#contact"
+const films = [
+  { title: ['Hyatt Centric', 'South Beach'], text: 'The rooftop, the rooms and the neighborhood around them.', still: '/media/hyatt-centric-south-beach-rooftop-pool-loop.webp', id: 1085764023, href: '/project/hyatt' },
+  { title: ['Marriott Cancun', 'All-Inclusive'], text: 'Four days, one family and a resort full of reasons to stay.', still: '/media/marriott-cancun.webp', id: 1254573342, href: '/project/marriott-cancun' },
+]
 ---
 <SiteLayout {contactHref}>
 <Fragment slot="head">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hospitality Video Production: Florida Keys Hotels | Digital Peak</title>
-<meta name="description" content="Hotel and resort video production from the Emmy-winning crew behind 25+ Marriott films. Based in Key West, we film hotels and resorts across the Florida Keys and beyond.">
+<meta name="description" content="Hotel and resort video production from the Emmy-winning crew behind 25+ Marriott films. Based in the Florida Keys, filming in eight countries and counting.">
 <link rel="canonical" href="https://digitalpeakproductions.com/hospitality">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:site_name" content="Digital Peak Productions">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hospitality Video Production: Florida Keys Hotels | Digital Peak">
-<meta property="og:description" content="Hotel and resort video production from the Emmy-winning crew behind 25+ Marriott films. Based in Key West, we film hotels and resorts across the Florida Keys and beyond.">
+<meta property="og:description" content="Hotel and resort video production from the Emmy-winning crew behind 25+ Marriott films. Based in the Florida Keys, filming in eight countries and counting.">
 <meta property="og:url" content="https://digitalpeakproductions.com/hospitality">
 <meta property="og:image" content="https://digitalpeakproductions.com/images/digital-peak-productions-showreel-cover-key-west-video-production.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hospitality Video Production: Florida Keys Hotels | Digital Peak">
-<meta name="twitter:description" content="Hotel and resort video production from the Emmy-winning crew behind 25+ Marriott films. Based in Key West, we film hotels and resorts across the Florida Keys and beyond.">
+<meta name="twitter:description" content="Hotel and resort video production from the Emmy-winning crew behind 25+ Marriott films. Based in the Florida Keys, filming in eight countries and counting.">
 <meta name="theme-color" content="#050506">
 <SiteStyles />
 <OrganizationSchema />
 <Tracking />
 </Fragment>
 <main id="main">
-<CommercialService
+<ServiceHero
   {contactHref}
   title="Films for hotels and resorts."
-  intro="Based in Key West, we film hotels and resorts across the Florida Keys and beyond."
-  heroVideo="/media/hospitality-header.mp4"
+  intro="We’ve filmed in eight countries and counting, from the Caribbean to Italy. Home base is Key West. The next stop is up to you."
+  video="/media/hospitality-hero.mp4"
   booking="Book Your Shoot"
-  project="Hyatt Centric South Beach"
-  description="From the rooftop pool to the street outside, the crew filmed the hotel as part of its Miami neighborhood. The campaign included a hero film, amenity shorts, and lifestyle photography."
-  still="/media/hyatt-centric-south-beach-rooftop-pool-loop.webp"
-  alt="The rooftop pool at Hyatt Centric South Beach"
-  film="https://player.vimeo.com/video/1085764023?autoplay=1&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;color=ff4800"
-  caseStudy="/project/hyatt"
-  packagesHeading="Choose your resort shoot"
-  packages={[
-    {
-      name: "The Signature Package",
-      summary: "A two-day shoot covering the property and its amenities.",
-      items: ["One hero film", "Three amenity films", "One pinned social post"],
-    },
-    {
-      name: "The Pro Package",
-      summary: "A larger campaign built around a two-minute brand film.",
-      items: ["Two 45-second resort features", "Five 20-second social ads", "Lifestyle and property photography", "Property walkthrough", "Two sales films covering meetings and event spaces"],
-    },
-  ]}
->
-  <section slot="philosophy" style="max-width:62ch;margin-bottom:clamp(38px,6vw,78px)">
-    <h2 class="h2">Our philosophy</h2>
-    <p>Guests want to picture a day at your property. We follow the details that make that day yours, from the first walk through the lobby to dinner on the terrace.</p>
-    <p>For a waterfront resort, that story can continue offshore. See how we plan <a href="/underwater-video-production-for-key-west-resorts-and-hotels-5-reasons-why-it-works">underwater shoots for Key West hotels</a>.</p>
-  </section>
-  <p class="production-credit" slot="credit">Made Possible by <a href="https://www.isaacm.com/" target="_blank" rel="noopener">Isaac M</a></p>
-  <ServiceFeature slot="second-feature" title="Marriott Cancun, An All-Inclusive Resort" still="/media/marriott-cancun.webp" film="https://player.vimeo.com/video/1254573342?autoplay=1&amp;dnt=1">
-    <p>Four days capturing the beauty, energy, and what makes this resort top tier. By mixing lifestyle with architecture, we not only spoke to the audience but they listened.</p>
-    <p class="production-credit">Made Possible by <a href="https://www.isaacm.com/" target="_blank" rel="noopener">Isaac M</a></p>
-    <a href="/project/marriott-cancun">See the case study →</a>
-  </ServiceFeature>
-</CommercialService>
-<Timeline />
-<video poster="/media/caribbean-hammock-home-hero.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true" style="display:block;width:100%;height:480px;object-fit:cover">
+/>
+<section class="wrap philosophy">
+  <h2 class="h2">Our philosophy</h2>
+  <p>We start with the data. Who books your property, where do they come from, and what makes them stop scrolling?</p>
+  <p>Then we look for the one thing a guest can only get from you, and build the film around it. No two properties should ever feel the same on screen.</p>
+</section>
+<video class="resort-loop" poster="/media/caribbean-hammock-home-hero.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
   <source media="(max-width: 759px)" src="/media/caribbean-hammock-home-hero-m.mp4" type="video/mp4" />
   <source src="/media/caribbean-hammock-home-hero.mp4" type="video/mp4" />
 </video>
+<section class="wrap films" aria-label="Case studies">
+  <h2 class="proof-line">Don’t take our word for it. <span>Press <em>play</em>.</span></h2>
+  {films.map(({ title, text, still, id, href }) => <div>
+    <a class="film" href={`https://vimeo.com/${id}`} data-film={`https://player.vimeo.com/video/${id}?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800`} aria-label={`Play the film: ${title.join(' ')}`}>
+      <span class="still"><img src={still} alt="" loading="lazy" /><span class="play" aria-hidden="true"></span></span>
+      <h3>{title[0]}<br />{title[1]}</h3>
+    </a>
+    <p>{text}</p>
+    <a class="story" {href}>Case study →</a>
+  </div>)}
+  <p class="credit">Both films directed by <a href="https://www.isaacm.com/" target="_blank" rel="noopener">Isaac Maiselman</a>.</p>
+</section>
+<Timeline phonePlay />
+<div class="wrap packages">
+  <Packages
+    {contactHref}
+    heading="Choose your resort shoot"
+    packages={[
+      {
+        name: "The Signature Package",
+        summary: "A two-day shoot covering the property and its amenities.",
+        items: ["One hero film", "Three amenity films", "One pinned social post"],
+      },
+      {
+        name: "The Pro Package",
+        summary: "A larger campaign built around a two-minute brand film.",
+        items: ["Two 45-second resort features", "Five 20-second social ads", "Lifestyle and property photography", "Property walkthrough", "Two sales films covering meetings and event spaces"],
+      },
+  ]}
+  />
+</div>
 <Guarantee />
 <section class="wrap isaac">
   <img src="/media/atterbury-balcony-toast.webp" width="1600" height="896" loading="lazy" alt="Three friends toasting on a marble balcony in our film for The Atterbury, Autograph Collection" />
   <div>
-    <h2 class="h2">The Marriott connection</h2>
+    <h2 class="h2">Trusted Vendors</h2>
     <p>Isaac Maiselman is a Marriott-approved creator, and he’s the reason we’ve filmed {marriottCount} Marriott properties. He directs and our team shoots.</p>
-    <p>Between us, the parts that slow a hotel down are covered: brand standards, model and music licensing, and the right exports for every platform.</p>
+    <p>We handle all the logistics, from approvals to final exports. That keeps it easy and streamlined for your busy team.</p>
     <p><strong>With Marriott?</strong> Go straight to <a href="https://www.isaacm.com/contact" target="_blank" rel="noopener">Isaac</a>.<br><strong>With another brand?</strong> Reach out to <a href="https://www.isaacm.com/contact" target="_blank" rel="noopener">Isaac</a> or <a href={contactHref}>Digital Peak</a>.</p>
     <a href="/project/marriott">See The Atterbury and the full hotel list →</a>
   </div>
@@ -93,6 +101,30 @@ const contactHref = "#contact"
 </SiteLayout>
 
 <style>
+  main :global(.service-hero) { min-height: min(86svh, 820px); }
+  main :global(.service-hero::before) { background: linear-gradient(0deg, #050506 1%, #050506b8 26%, #05050640 52%, #05050614 78%); }
+  .philosophy { padding-block: clamp(44px, 6vw, 84px); }
+  .philosophy .h2 { margin-bottom: 20px; font-size: clamp(28px, 3.5vw, 48px); }
+  .philosophy p { max-width: 62ch; margin: 0 0 14px; font-size: clamp(18px, 1.5vw, 21px); text-wrap: pretty; }
+  .resort-loop { display: block; width: 100%; height: 480px; object-fit: cover; }
+  .films { display: grid; grid-template-columns: repeat(2, minmax(0, 480px)); gap: 24px clamp(14px, 2.4vw, 28px); padding-top: clamp(40px, 6vw, 80px); }
+  .proof-line { grid-column: 1 / -1; text-align: center; font: 500 clamp(14px, 4.4vw, 20px)/1.3 var(--hd); color: var(--m); }
+  .proof-line span { color: var(--w); }
+  .proof-line em { font-style: normal; color: var(--o); }
+  .films > div { display: flex; flex-direction: column; align-items: flex-start; }
+  .film { display: block; width: 100%; color: var(--w); text-decoration: none; }
+  .still { position: relative; display: block; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: var(--k2); }
+  .still img { width: 100%; height: 100%; object-fit: cover; }
+  .play { position: absolute; left: 16px; bottom: 16px; width: 54px; height: 54px; border-radius: 50%; background: rgba(245, 245, 242, .95); transition: background .3s; }
+  .play::after { content: ""; position: absolute; left: 21px; top: 16px; border-left: 17px solid #050506; border-block: 11px solid transparent; }
+  .film:hover .play { background: var(--o); }
+  .film h3 { margin: 14px 0 0; font-size: clamp(15px, 1.7vw, 22px); line-height: 1.15; text-wrap: balance; }
+  .films p { margin: 8px 0 10px; color: var(--m); line-height: 1.45; }
+  .story { margin-top: auto; color: var(--t2); text-underline-offset: .2em; }
+  .films .credit { grid-column: 1 / -1; margin: 0; }
+  .credit a { color: var(--t2); }
+  main :global(#process) { padding-bottom: 0; }
+  .packages { padding-bottom: clamp(42px, 6vw, 80px); }
   .isaac { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(22px, 4vw, 56px); padding-block: clamp(38px, 6vw, 78px); }
   .isaac h2 { font-size: clamp(28px, 3.5vw, 48px); }
   .isaac a { color: var(--t2); }
@@ -100,6 +132,15 @@ const contactHref = "#contact"
   .isaac p { margin: 14px 0; color: var(--m); }
   .isaac strong { color: var(--w); }
   @media (max-width: 700px) {
+    main :global(.service-hero) { min-height: min(80svh, 680px); }
+    main :global(.service-hero .wrap) { padding-bottom: 30px; }
+    main :global(.service-hero::before) { background: linear-gradient(0deg, #050506 1%, #050506cc 30%, #05050680 50%, #05050610 72%); }
+    .resort-loop { height: min(58svh, 460px); }
+    .still { aspect-ratio: 4/5; }
+    .play { left: 12px; bottom: 12px; width: 44px; height: 44px; }
+    .play::after { left: 17px; top: 13px; border-left-width: 14px; border-block-width: 9px; }
+    .films p { font-size: 15px; }
+    main :global(#process) { padding-top: 72px; }
     .isaac { grid-template-columns: minmax(0, 1fr); }
     .isaac img { min-height: 0; aspect-ratio: 16 / 10; }
   }

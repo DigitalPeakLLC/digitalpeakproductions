@@ -1,4 +1,11 @@
-<section class="sec" id="process">
+---
+interface Props {
+  /** Phones only: show the full editing timeline, playing on its own until someone drags it. */
+  phonePlay?: boolean
+}
+const { phonePlay } = Astro.props
+---
+<section class:list={['sec', { 'phone-play': phonePlay }]} id="process">
 <div class="wrap">
 <div class="sh"><div><h2 class="h2">Call to delivery in four weeks.</h2></div></div>
 <div class="tl" data-steps="[{&quot;n&quot;: &quot;01&quot;, &quot;w&quot;: &quot;Week 1&quot;, &quot;t&quot;: &quot;Kickoff call&quot;, &quot;d&quot;: &quot;We learn what you sell, who buys it and what success looks like.&quot;}, {&quot;n&quot;: &quot;02&quot;, &quot;w&quot;: &quot;Weeks 1\u20133&quot;, &quot;t&quot;: &quot;Pre-production&quot;, &quot;d&quot;: &quot;Script, shot list, locations, talent and a schedule built around your goals.&quot;}, {&quot;n&quot;: &quot;03&quot;, &quot;w&quot;: &quot;Shoot day&quot;, &quot;t&quot;: &quot;Production&quot;, &quot;d&quot;: &quot;One crew, every angle: ground, aerial and underwater if you want it.&quot;}, {&quot;n&quot;: &quot;04&quot;, &quot;w&quot;: &quot;Week 4&quot;, &quot;t&quot;: &quot;Delivery&quot;, &quot;d&quot;: &quot;Hero film, cutdowns and photos for web, social and paid. Two revision rounds.&quot;}]">
@@ -13,3 +20,51 @@
 <div class="stepd" aria-live="polite"><span class="big">01</span><div><span class="mono wk" style="color:var(--t)">Week 1</span><h3>Kickoff call</h3><p>We learn what you sell, who buys it and what success looks like.</p></div></div>
 <div class="mlist"><div><span class="mono" style="color:var(--t)">Week 1</span><b>Kickoff call</b><span>We learn what you sell, who buys it and what success looks like.</span></div><div><span class="mono" style="color:var(--t)">Weeks 1–3</span><b>Pre-production</b><span>Script, shot list, locations, talent and a schedule built around your goals.</span></div><div><span class="mono" style="color:var(--t)">Shoot day</span><b>Production</b><span>One crew, every angle: ground, aerial and underwater if you want it.</span></div><div><span class="mono" style="color:var(--t)">Week 4</span><b>Delivery</b><span>Hero film, cutdowns and photos for web, social and paid. Two revision rounds.</span></div></div>
 </div></div></section>
+{phonePlay && <script is:inline>
+(function () {
+  if (!matchMedia('(max-width: 700px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var lanes = document.querySelector('#process.phone-play .lanes'), step = document.querySelector('#process.phone-play .stepd');
+  if (!lanes) return;
+  var LABEL = 64, SWEEP = 12000, p = 0, last = 0, raf = 0, held = false;
+  step.setAttribute('aria-live', 'off');
+  function tick(now) {
+    p = (p + Math.min(now - (last || now), 100) / SWEEP) % 1; last = now;
+    var r = lanes.getBoundingClientRect();
+    lanes.dispatchEvent(new PointerEvent('pointermove', { clientX: r.left + LABEL + p * (r.width - LABEL) }));
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() { cancelAnimationFrame(raf); raf = 0; last = 0; lanes.dispatchEvent(new PointerEvent('pointerleave')); }
+  var view = new IntersectionObserver(function (entries) {
+    var seen = entries[entries.length - 1].isIntersecting;
+    if (seen && !raf && !held) raf = requestAnimationFrame(tick); else if (!seen && raf) stop();
+  }, { threshold: .4 });
+  view.observe(lanes);
+  lanes.addEventListener('pointerdown', function (e) {
+    if (!e.isTrusted || held) return;
+    held = true; cancelAnimationFrame(raf); raf = 0; view.disconnect(); step.setAttribute('aria-live', 'polite');
+  }, true);
+})();
+</script>}
+
+<style is:global>
+  @media (max-width: 700px) {
+    #process.phone-play .tl { padding: 18px 14px 20px; border: 1px solid var(--line); border-radius: 14px; background: #0b0b0d; user-select: none; }
+    #process.phone-play .mlist { display: none; }
+    #process.phone-play .tlbar, #process.phone-play .ruler { display: flex; }
+    #process.phone-play .tlbar { margin-bottom: 18px; }
+    #process.phone-play .tlbar .mono { font-size: 0; }
+    #process.phone-play .tlbar .mono::after { content: "Drag to scrub"; font-size: 11px; }
+    #process.phone-play .ruler { font-size: 10px; letter-spacing: .04em; }
+    #process.phone-play .lanes { display: block; padding-block: 4px; }
+    #process.phone-play .lane { gap: 3px; }
+    #process.phone-play .lane.audio { gap: 2px; }
+    #process.phone-play .lane.audio i:nth-child(even) { display: none; }
+    #process.phone-play .clip { display: block; height: 36px; padding: 0 8px; font-size: 13px; line-height: 36px; white-space: normal; word-spacing: 100vw; }
+    #process.phone-play .clip.v2a { font-size: 0; word-spacing: 0; white-space: nowrap; }
+    #process.phone-play .clip.v2a::after { content: "Shot plan"; font-size: 13px; word-spacing: 0; white-space: nowrap; }
+    #process.phone-play .stepd { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 14px; min-height: 148px; margin-top: 24px; }
+    #process.phone-play .stepd .big { font-size: 58px; }
+    #process.phone-play .stepd h3 { font-size: 21px; margin-top: 4px; }
+    #process.phone-play .stepd p { font-size: 16px; line-height: 1.45; }
+  }
+</style>

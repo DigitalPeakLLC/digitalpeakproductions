@@ -24,12 +24,10 @@ const { title, intro, heroVideo, heroImage, booking, contactHref, project, descr
 ---
 <ServiceHero {title} {intro} video={heroVideo} image={heroImage} {booking} {contactHref} />
 <div class="wrap service-body">
-  <slot name="philosophy" />
   <section class="featured">
     <div class="feature-copy">
       <h2 class="h2">{project}</h2>
       <p>{description}</p>
-      <slot name="credit" />
       {caseStudy && <a class="story-link" href={caseStudy}>See the case study →</a>}
     </div>
     <div class="vframe">
