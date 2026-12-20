@@ -55,7 +55,7 @@ const films = [
   <source src="/media/caribbean-hammock-home-hero.mp4" type="video/mp4" />
 </video>
 <section class="wrap films" aria-label="Case studies">
-  <h2 class="proof-line">Don’t take our word for it. <span>Press play.</span></h2>
+  <h2 class="proof-line">Don’t take our word for it. <span>Press <em>play</em>.</span></h2>
   {films.map(({ title, text, still, id, href }) => <div>
     <a class="film" href={`https://vimeo.com/${id}`} data-film={`https://player.vimeo.com/video/${id}?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ff4800`} aria-label={`Play the film: ${title.join(' ')}`}>
       <span class="still"><img src={still} alt="" loading="lazy" /><span class="play" aria-hidden="true"></span></span>
@@ -108,8 +108,9 @@ const films = [
   .philosophy p { max-width: 62ch; margin: 0 0 14px; font-size: clamp(18px, 1.5vw, 21px); text-wrap: pretty; }
   .resort-loop { display: block; width: 100%; height: 480px; object-fit: cover; }
   .films { display: grid; grid-template-columns: repeat(2, minmax(0, 480px)); gap: 24px clamp(14px, 2.4vw, 28px); padding-top: clamp(40px, 6vw, 80px); }
-  .proof-line { grid-column: 1 / -1; font: 500 clamp(14px, 4.4vw, 20px)/1.3 var(--hd); color: var(--m); }
+  .proof-line { grid-column: 1 / -1; text-align: center; font: 500 clamp(14px, 4.4vw, 20px)/1.3 var(--hd); color: var(--m); }
   .proof-line span { color: var(--w); }
+  .proof-line em { font-style: normal; color: var(--o); }
   .films > div { display: flex; flex-direction: column; align-items: flex-start; }
   .film { display: block; width: 100%; color: var(--w); text-decoration: none; }
   .still { position: relative; display: block; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: var(--k2); }
