@@ -3,6 +3,7 @@ export const marriottBrands = [
   { brand: 'JW Marriott', hotels: [
     'JW Marriott Costa Elena Resort & Spa, All-Inclusive, Costa Rica',
     'JW Marriott Cancun Resort & Spa',
+    'JW Marriott Los Cabos Beach Resort & Spa',
     'JW Marriott Parq Vancouver',
   ] },
   { brand: 'Autograph Collection', hotels: [
