@@ -13,7 +13,7 @@ interface Props {
   film?: string
   caseStudy?: string
   packagesHeading: string
-  packages: { name: string; summary: string; items: string[] }[]
+  packages: { name: string; summary: string; items: string[]; cta?: string }[]
   detailHeading?: string
 }
 
@@ -47,9 +47,10 @@ const { title, intro, heroVideo, heroImage, booking, contactHref, project, descr
   <section class="choices">
     <h2 class="h2">{packagesHeading}</h2>
     <div class="pkgs">
-      {packages.map(({ name, summary, items }) => <div class="pkg">
+      {packages.map(({ name, summary, items, cta }) => <div class="pkg">
         <h3>{name}</h3>{summary && <p>{summary}</p>}
         {items.length > 0 && <ul>{items.map(item => <li>{item}</li>)}</ul>}
+        {cta && <a class="btn solid pkg-cta" href={contactHref}>{cta}</a>}
       </div>)}
     </div>
   </section>
@@ -77,6 +78,7 @@ const { title, intro, heroVideo, heroImage, booking, contactHref, project, descr
   .story-link, .detail-copy :global(a) { color: var(--t2); text-underline-offset: .2em; }
   .choices, .detail { margin-top: clamp(38px, 6vw, 78px); }
   .choices .pkgs { margin-top: 22px; }
+  .pkg-cta { margin-top: 20px; }
   .detail { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); align-items: start; border-top: 1px solid var(--line); padding-top: 28px; margin-bottom: 24px; }
   .detail-copy { display: grid; gap: 18px; max-width: 64ch; }
   .detail-copy :global(p) { margin: 0; }
