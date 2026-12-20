@@ -80,7 +80,7 @@ const roles = [
   </div>)}
   <a class="btn solid phone book" href={contactHref}>Book your shoot</a>
 </section>
-<Timeline />
+<Timeline phonePlay />
 <section class="phone band">
   <img src="/media/lungtank-boat-keys-channel.webp" alt="Boat running a mangrove channel in the Florida Keys" loading="lazy" />
   <span class="vloop" data-id="1085792622" data-from="9.1" data-to="17" aria-hidden="true"></span>
@@ -158,7 +158,7 @@ const roles = [
 <script is:inline>
 /* Mark leads that came from an ad click */
 if (/[?&](gclid|gbraid|wbraid)=/.test(location.search)) document.querySelector('.dp-form').dataset.service += ' (Google Ads)';
-/* Phones only: silent loops cut from the case study films, and a timeline that plays until someone grabs it. */
+/* Phones only: silent loops cut from the case study films. */
 (function () {
   var conn = navigator.connection || {};
   if (!matchMedia('(max-width: 700px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
@@ -199,26 +199,6 @@ if (/[?&](gclid|gbraid|wbraid)=/.test(location.search)) document.querySelector('
   }
   if (!conn.saveData && !/(^|-)[23]g/.test(conn.effectiveType || '')) document.querySelectorAll('.vloop').forEach(loop);
 
-  var lanes = document.querySelector('#process .lanes'), step = document.querySelector('#process .stepd');
-  if (!lanes) return;
-  var LABEL = 64, SWEEP = 12000, p = 0, last = 0, raf = 0, held = false;
-  step.setAttribute('aria-live', 'off');
-  function tick(now) {
-    p = (p + Math.min(now - (last || now), 100) / SWEEP) % 1; last = now;
-    var r = lanes.getBoundingClientRect();
-    lanes.dispatchEvent(new PointerEvent('pointermove', { clientX: r.left + LABEL + p * (r.width - LABEL) }));
-    raf = requestAnimationFrame(tick);
-  }
-  function stop() { cancelAnimationFrame(raf); raf = 0; last = 0; lanes.dispatchEvent(new PointerEvent('pointerleave')); }
-  var view = new IntersectionObserver(function (entries) {
-    var seen = entries[entries.length - 1].isIntersecting;
-    if (seen && !raf && !held) raf = requestAnimationFrame(tick); else if (!seen && raf) stop();
-  }, { threshold: .4 });
-  view.observe(lanes);
-  lanes.addEventListener('pointerdown', function (e) {
-    if (!e.isTrusted || held) return;
-    held = true; cancelAnimationFrame(raf); raf = 0; view.disconnect(); step.setAttribute('aria-live', 'polite');
-  }, true);
 })();
 </script>
 </SiteLayout>
@@ -284,24 +264,6 @@ if (/[?&](gclid|gbraid|wbraid)=/.test(location.search)) document.querySelector('
     .visit { margin-left: 20px; background: none; color: var(--w); border: 1px solid rgba(255, 255, 255, .35); }
 
     main :global(#process) { padding-block: 104px 88px; }
-    main :global(#process .tl) { padding: 18px 14px 20px; border: 1px solid var(--line); border-radius: 14px; background: #0b0b0d; user-select: none; }
-    main :global(#process .mlist) { display: none; }
-    main :global(#process .tlbar), main :global(#process .ruler) { display: flex; }
-    main :global(#process .tlbar) { margin-bottom: 18px; }
-    main :global(#process .tlbar .mono) { font-size: 0; }
-    main :global(#process .tlbar .mono::after) { content: "Drag to scrub"; font-size: 11px; }
-    main :global(#process .ruler) { font-size: 10px; letter-spacing: .04em; }
-    main :global(#process .lanes) { display: block; padding-block: 4px; }
-    main :global(#process .lane) { gap: 3px; }
-    main :global(#process .lane.audio) { gap: 2px; }
-    main :global(#process .lane.audio i:nth-child(even)) { display: none; }
-    main :global(#process .clip) { display: block; height: 36px; padding: 0 8px; font-size: 13px; line-height: 36px; white-space: normal; word-spacing: 100vw; }
-    main :global(#process .clip.v2a) { font-size: 0; word-spacing: 0; white-space: nowrap; }
-    main :global(#process .clip.v2a::after) { content: "Shot plan"; font-size: 13px; word-spacing: 0; white-space: nowrap; }
-    main :global(#process .stepd) { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 14px; min-height: 148px; margin-top: 24px; }
-    main :global(#process .stepd .big) { font-size: 58px; }
-    main :global(#process .stepd h3) { font-size: 21px; margin-top: 4px; }
-    main :global(#process .stepd p) { font-size: 16px; line-height: 1.45; }
 
     .band { position: relative; height: 62svh; max-height: 520px; }
     .band img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
