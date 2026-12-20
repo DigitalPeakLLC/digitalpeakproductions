@@ -1,0 +1,150 @@
+---
+import { marriottBrands, marriottCount } from '../data/hotels'
+const { contactHref, credits } = Astro.props
+const isaac = 'https://www.isaacm.com/contact'
+const handled = [
+  ['Brand standards', 'An Autograph hotel shouldn’t look like a Westin. Isaac knows the rules for each brand, so we plan the shots around them before anyone unpacks a camera.'],
+  ['Model licensing', 'Talent agreements have to match where the content runs and for how long. That gets settled before the shoot, not after the ad is live.'],
+  ['Music licensing', 'The right track is one the hotel can use everywhere it plans to post. We pick from those first, then fall in love.'],
+  ['Platform exports', 'Website, paid social, vertical and big screens all want something different. We frame for them on set and deliver each one ready to upload.'],
+]
+---
+<section class="sec att-cred" id="approved"><div class="wrap">
+  <div class="att-head">
+    <span class="kick">Marriott-approved creator</span>
+    <h2 class="h2">Isaac is <em>the bridge.</em></h2>
+    <p>Isaac Maiselman is a Marriott-approved creator. He directs, Digital Peak shoots, and the hotel gets a team that already knows how Marriott works.</p>
+    <p>That’s a big reason our hotel work has gone as far as it has. He knows what the brand needs, what the property wants, and how to get both into the same frame.</p>
+    <p><a href={isaac} target="_blank" rel="noopener">Work at a Marriott property? Talk to Isaac →</a></p>
+  </div>
+  <dl class="att-handled">
+    {handled.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+  </dl>
+</div></section>
+
+<figure class="att-wide"><img src="/media/atterbury-balcony-toast.webp" width="1600" height="896" loading="lazy" alt="Three friends toasting on a marble balcony in a scene from The Atterbury film"></figure>
+
+<section class="sec att-story" id="the-shoot"><div class="wrap">
+  <div class="att-clip">
+    <video src="/media/atterbury-behind-the-scenes-entrance.mp4" poster="/media/atterbury-behind-the-scenes-entrance.webp" width="720" height="1280" autoplay muted loop playsinline preload="metadata" aria-label="Behind the scenes: the crew walks backward filming three women leaving the building at night"></video>
+    <p class="mono">Behind the scenes in Pittsburgh</p>
+  </div>
+  <div class="att-text">
+    <span class="kick">The shoot</span>
+    <h2 class="h2">Two days in <em>Pittsburgh.</em></h2>
+    <p class="lead">The Atterbury sits in the theater district, so the story wrote itself: a girls’ weekend that starts at the front door and ends up out in the city.</p>
+    <h3>Everybody has a job</h3>
+    <p>In the clip, one person is walking backward with the camera. Another is walking the light alongside the talent. Someone else is making sure nobody backs into a wall. It looks like chaos. It’s choreography.</p>
+    <h3>Two days means two days</h3>
+    <p>Lifestyle and architecture both had to fit. We built the shot list with Isaac before the trip, so the big decisions were made before day one.</p>
+    <h3>Keep the frame simple</h3>
+    <p>The building is the star. Pick one strong angle, give the light somewhere to come from, let three friends walk through it, and get out of the way.</p>
+    <h3>Pack what you can carry</h3>
+    <p>The story left the hotel, so the gear did too. We moved it through the city between locations, which is the fastest way to find out what you really need.</p>
+  </div>
+</div></section>
+
+<section class="att-pair"><div class="wrap">
+  <figure><img src="/media/atterbury-theater-lobby.webp" width="1600" height="896" loading="lazy" alt="A chandelier-lit theater lobby with the same three women walking on several levels"><figcaption>One frame. Same three friends, on every level.</figcaption></figure>
+  <figure><img src="/media/atterbury-bar-cocktails.webp" width="1600" height="896" loading="lazy" alt="Three friends raising cocktails at a marble table in the hotel bar"><figcaption>A table, a light and good company.</figcaption></figure>
+</div></section>
+
+<section class="sec att-scale" id="experience"><div class="wrap">
+  <span class="kick">The experience</span>
+  <h2 class="h2">{marriottCount} properties. <em>One team.</em></h2>
+  <div class="att-cols">
+    <p>The Atterbury is one stop on a long list. With Isaac directing, our team has filmed {marriottCount} Marriott properties across {marriottBrands.length} brands, from city hotels next to the airport to all-inclusives in Barbados, Cancun and Costa Rica.</p>
+    <p>We also built the Times Square launch ads for JW Marriott Costa Elena together. A cabin in the woods and a screen in Times Square need very different things. The same people know how to make both.</p>
+  </div>
+
+  <h3 class="att-listhead">Marriott properties we’ve filmed</h3>
+  <div class="att-brands">
+    {marriottBrands.map(({ brand, hotels }) => <details>
+      <summary><span>{brand}</span><span class="att-n">{hotels.length}</span></summary>
+      <ul>{hotels.map(hotel => <li>{hotel}</li>)}</ul>
+    </details>)}
+  </div>
+</div></section>
+
+<section class="sec att-contact" id="talk"><div class="wrap">
+  <h2 class="h2">Who should <em>you call?</em></h2>
+  <div class="att-choices">
+    <div>
+      <h3>You’re with Marriott</h3>
+      <p>Go straight to Isaac. He’s your approved creator, and we’re the crew he shoots with.</p>
+      <a class="btn solid" href={isaac} target="_blank" rel="noopener">Contact Isaac</a>
+    </div>
+    <div>
+      <h3>You’re with another brand</h3>
+      <p>Reach out to either of us. You’ll end up with the same team.</p>
+      <p class="att-btns"><a class="btn solid" href={contactHref}>Contact Digital Peak</a><a class="btn line" href={isaac} target="_blank" rel="noopener">Contact Isaac</a></p>
+    </div>
+  </div>
+  <p class="att-credits">{credits.map(({ label, value, url }) => <span>{label}: {url ? <a href={url} target="_blank" rel="noopener">{value}</a> : value}</span>)}</p>
+</div></section>
+
+<script>
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const clip = document.querySelector('.att-clip video') as HTMLVideoElement | null
+    if (clip) { clip.autoplay = false; clip.pause(); clip.controls = true }
+  }
+</script>
+
+<style>
+  section p, dd { font-size: 18.5px; line-height: 1.65; color: #dedee2; }
+  h3 { font-size: 22px; color: var(--w); line-height: 1.2; }
+  .att-cred .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 100px); align-items: start; }
+  .att-cred { padding-top: 60px; }
+  .att-head .h2 { margin-bottom: 28px; }
+  .att-handled { margin: 0; }
+  .att-handled div { padding: 24px 0; border-top: 1px solid var(--line); }
+  .att-handled div:last-child { border-bottom: 1px solid var(--line); }
+  dt { font: 700 20px/1.2 var(--hd); color: var(--w); margin-bottom: 8px; }
+  dd { margin: 0; font-size: 17px; line-height: 1.55; }
+  figure { margin: 0; }
+  .att-wide img { width: 100%; height: min(78vh, 820px); object-fit: cover; object-position: 70% 60%; }
+  .att-story .wrap { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(40px, 7vw, 100px); align-items: start; }
+  .att-clip { position: sticky; top: 98px; }
+  .att-clip video { width: 100%; height: auto; max-height: calc(100vh - 150px); object-fit: cover; border-radius: 18px; background: var(--k2); }
+  .att-clip p { margin: 12px 0 0; color: var(--m); font-size: 12px; }
+  .att-text .lead { margin: 26px 0 0; color: var(--w); font-size: 21px; line-height: 1.5; }
+  .att-text h3 { margin: 38px 0 10px; }
+  .att-text p { max-width: 60ch; margin-bottom: 0; }
+  .att-pair .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .att-pair img { width: 100%; height: auto; border-radius: 14px; }
+  figcaption { color: var(--m); font-size: 15px; margin-top: 10px; }
+  .att-scale .h2 { max-width: 16ch; }
+  .att-cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 70px); margin-top: 32px; }
+  .att-listhead { margin: 56px 0 18px; }
+  .att-brands { border-bottom: 1px solid var(--line); }
+  details { border-top: 1px solid var(--line); }
+  summary { display: flex; align-items: center; gap: 14px; min-height: 64px; cursor: pointer; list-style: none; font: 700 19px/1.2 var(--hd); color: var(--w); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; width: 9px; height: 9px; margin: -4px 6px 0 auto; border: solid var(--o); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  details[open] summary::after { transform: rotate(225deg); margin-top: 4px; }
+  summary:hover { color: var(--t2); }
+  summary:focus-visible { outline: 2px solid var(--t2); outline-offset: 3px; }
+  .att-n { color: var(--m); font: 400 16px/1 var(--bd); }
+  details ul { margin: 0; padding: 0 0 26px; list-style: none; columns: 2; column-gap: 40px; }
+  details li { break-inside: avoid; padding: 5px 0; color: #dedee2; }
+  .att-contact { background: var(--k2); }
+  .att-choices { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 90px); margin-top: 44px; }
+  .att-choices h3 { font-size: 26px; margin-bottom: 12px; }
+  .att-btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+  .att-credits { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 64px 0 0; padding-top: 22px; border-top: 1px solid var(--line); color: var(--m); font-size: 15px; }
+  @media (max-width: 900px) {
+    .att-cred .wrap, .att-story .wrap, .att-cols, .att-choices { grid-template-columns: minmax(0, 1fr); }
+    .att-cols { gap: 0; }
+    .att-cols p { margin-bottom: 1em; }
+    .att-clip { position: static; }
+    .att-clip video { max-height: 76vh; }
+    .att-wide img { height: 62vw; min-height: 300px; }
+  }
+  @media (max-width: 640px) {
+    section.sec { padding: 72px 0; }
+    section.att-cred { padding-top: 24px; }
+    .att-pair .wrap { grid-template-columns: 1fr; }
+    details ul { columns: 1; }
+    .att-choices .btn { width: 100%; }
+  }
+</style>

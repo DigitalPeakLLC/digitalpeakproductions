@@ -2,6 +2,7 @@
 import { render } from 'astro:content'
 import { getProjects } from '../../data/projects'
 import OrganizationSchema from '../../components/OrganizationSchema.astro'
+import AtterburyStory from '../../components/AtterburyStory.astro'
 import ProjectHero from '../../components/ProjectHero.astro'
 import NextProject from '../../components/NextProject.astro'
 import Testimonial from '../../components/Testimonial.astro'
@@ -78,7 +79,7 @@ const breadcrumbs = {
         <span class="vplay ghost" aria-hidden="true"><span class="pbtn"></span></span>
       </Fragment>}
     </ProjectHero>
-    <section class="sec"><div class="wrap cs-body">
+    {project.id === 'marriott' ? <AtterburyStory {contactHref} {credits} /> : <section class="sec"><div class="wrap cs-body">
       <article class="prose">
         <Content />
         {project.data.bodyVideo && <video src={project.data.bodyVideo} autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;height:auto"></video>}
@@ -101,7 +102,7 @@ const breadcrumbs = {
         {liveUrl && <a class="btn line" href={liveUrl} rel="noopener" style="width:100%" target="_blank">See the content live</a>}
         <a class="btn solid" href={contactHref} style="width:100%">Make one like this</a>
       </aside>
-    </div></section>
+    </div></section>}
     <NextProject href={`/project/${next.id}`} title={next.data.workTitle} />
   </main>
 </SiteLayout>
