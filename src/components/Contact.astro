@@ -1,10 +1,10 @@
 ---
 import ContactDetails from './ContactDetails.astro'
-const { service, placeholder = 'e.g. Resort, e-bike brand, restaurant' } = Astro.props
+const { service, placeholder = 'e.g. Resort, e-bike brand, restaurant', page = false } = Astro.props
 ---
 <section class="sec" id="contact">
 <div class="wrap formwrap">
-<div><h2 class="h2">Tell us four things. <em>We'll take it from there.</em></h2><p class="lead" style="margin-top:20px">Landon or a producer will reach out within one business day with dates, a shot plan and pricing.</p>
+<div>{page ? <h1 class="h2">Contact us. <em>We'll take it from there.</em></h1> : <h2 class="h2">Tell us four things. <em>We'll take it from there.</em></h2>}<p class="lead" style="margin-top:20px">Landon or a producer will reach out within one business day with dates, a shot plan and pricing.</p>
 <ContactDetails /></div>
 <div class="card">
 <form class="dp-form" data-service={service} novalidate action="https://formsubmit.co/info@digitalpeakproductions.com" method="POST" data-q="How developed is your vision?">
