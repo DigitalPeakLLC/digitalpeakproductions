@@ -1,6 +1,7 @@
 ---
-// Wrapping paper that rips open over the page in the first two seconds.
-// Pure CSS: runs even before JS loads, and removes itself at 2s.
+// Dark grey wrapping paper that rips open over the page in the first two seconds.
+// The rip runs on every device and setting (a gentler slide when the phone asks for reduced motion),
+// and a tiny script removes the paper at 2.3s no matter what, so it can never stay stuck on screen.
 let seed = 7
 const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
 const steps = 26
@@ -15,55 +16,76 @@ const right = (shift, j) => `polygon(${pts(shift, j).reverse().join(', ')}, 100%
 const leftEdge = left(1.1, 0.8), rightEdge = right(-1.1, 0.8)
 const leftPaper = left(0), rightPaper = right(0)
 ---
-<div class="wrapper" aria-hidden="true">
-  <div class="wp L edge" style={`clip-path:${leftEdge}`}></div>
-  <div class="wp R edge" style={`clip-path:${rightEdge}`}></div>
-  <div class="wp L paper" style={`clip-path:${leftPaper}`}></div>
-  <div class="wp R paper" style={`clip-path:${rightPaper}`}></div>
+<div class="wrapper" id="wrapper" aria-hidden="true">
+  <div class="wp L edge" style={`-webkit-clip-path:${leftEdge};clip-path:${leftEdge}`}></div>
+  <div class="wp R edge" style={`-webkit-clip-path:${rightEdge};clip-path:${rightEdge}`}></div>
+  <div class="wp L paper" style={`-webkit-clip-path:${leftPaper};clip-path:${leftPaper}`}></div>
+  <div class="wp R paper" style={`-webkit-clip-path:${rightPaper};clip-path:${rightPaper}`}></div>
   <div class="bow">
-    <svg viewBox="0 0 200 120" width="200" height="120">
-      <path d="M100 60 C70 10 20 5 18 38 C16 70 70 72 100 60Z" fill="#ff4800"/>
-      <path d="M100 60 C130 10 180 5 182 38 C184 70 130 72 100 60Z" fill="#ff4800"/>
-      <path d="M100 60 C78 30 40 26 38 42 C36 58 74 62 100 60Z" fill="#c93800" opacity=".55"/>
-      <path d="M100 60 C122 30 160 26 162 42 C164 58 126 62 100 60Z" fill="#c93800" opacity=".55"/>
-      <path d="M96 62 L70 118 L84 112 L92 120 L100 66Z M104 62 L130 118 L116 112 L108 120 L100 66Z" fill="#e24000"/>
-      <circle cx="100" cy="60" r="15" fill="#ff6a2b"/>
+    <svg viewBox="0 0 200 124" width="200" height="124">
+      <path d="M100 60 C70 12 22 8 20 38 C18 68 70 72 100 60Z" fill="#ff4800"/>
+      <path d="M100 60 C130 12 178 8 180 38 C182 68 130 72 100 60Z" fill="#ff4800"/>
+      <path d="M100 60 C78 32 42 28 40 42 C38 56 74 62 100 60Z" fill="#b83400" opacity=".5"/>
+      <path d="M100 60 C122 32 158 28 160 42 C162 56 126 62 100 60Z" fill="#b83400" opacity=".5"/>
+      <path d="M95 64 L72 122 L85 116 L93 124 L100 68Z M105 64 L128 122 L115 116 L107 124 L100 68Z" fill="#e24000"/>
+      <circle cx="100" cy="60" r="17" fill="#1d1d21" stroke="#ff4800" stroke-width="3"/>
+      <rect x="90.5" y="52" width="4.5" height="16" rx="1.4" fill="#02aab4"/>
+      <rect x="97.75" y="52" width="4.5" height="16" rx="1.4" fill="#ff4800"/>
+      <rect x="105" y="52" width="4.5" height="16" rx="1.4" fill="#f5f5f2"/>
     </svg>
     <span class="tag">To: you<br>From: Digital Peak</span>
   </div>
 </div>
+<script is:inline>
+  setTimeout(function () { var w = document.getElementById('wrapper'); if (w) w.remove(); }, 2300);
+</script>
 
 <style is:global>
-  .wrapper { position: fixed; inset: 0; z-index: 10000; pointer-events: none; overflow: hidden; animation: wrap-gone 0s linear 2s forwards; }
-  .wp { position: absolute; inset: -2px; will-change: transform; }
-  .wp.edge { background: #f6f1e6; }
+  .wrapper { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100lvh; z-index: 10000; pointer-events: none; overflow: hidden;
+    -webkit-animation: wrap-tug .4s ease-in-out .05s, wrap-gone 0s linear 2s forwards;
+            animation: wrap-tug .4s ease-in-out .05s, wrap-gone 0s linear 2s forwards; }
+  .wp { position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px; -webkit-transform: translateZ(0); transform: translateZ(0); }
+  .wp.edge { background: #d9d6cf; }
   .wp.paper {
-    background-color: #0a2467;
+    background-color: #1d1d21;
     background-image:
-      linear-gradient(90deg, transparent calc(50% - 30px), #ff4800 calc(50% - 30px), #ff4800 calc(50% - 24px), #ff6a2b calc(50% - 24px), #ff6a2b calc(50% + 24px), #ff4800 calc(50% + 24px), #ff4800 calc(50% + 30px), transparent calc(50% + 30px)),
-      linear-gradient(0deg, transparent calc(36% - 30px), #ff4800 calc(36% - 30px), #ff4800 calc(36% - 24px), #ff6a2b calc(36% - 24px), #ff6a2b calc(36% + 24px), #ff4800 calc(36% + 24px), #ff4800 calc(36% + 30px), transparent calc(36% + 30px)),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg transform='translate(14 16) rotate(-12)'%3E%3Crect x='0' y='4' width='5' height='14' rx='1.5' fill='%2302aab4'/%3E%3Crect x='8' y='0' width='5' height='18' rx='1.5' fill='%23ff4800'/%3E%3Crect x='16' y='6' width='5' height='12' rx='1.5' fill='%23ffffff' opacity='.85'/%3E%3C/g%3E%3Cg fill='%23fff' opacity='.55'%3E%3Ccircle cx='70' cy='22' r='1.6'/%3E%3Ccircle cx='38' cy='62' r='1.2'/%3E%3Ccircle cx='82' cy='78' r='1.8'/%3E%3Ccircle cx='10' cy='86' r='1.1'/%3E%3C/g%3E%3Cg transform='translate(62 52) rotate(14)'%3E%3Crect x='0' y='4' width='5' height='14' rx='1.5' fill='%23ffffff' opacity='.85'/%3E%3Crect x='8' y='0' width='5' height='18' rx='1.5' fill='%2302aab4'/%3E%3Crect x='16' y='6' width='5' height='12' rx='1.5' fill='%23ff4800'/%3E%3C/g%3E%3C/svg%3E"),
-      radial-gradient(120% 80% at 50% 40%, #12307f, #071a4d);
-    background-size: auto, auto, 96px 96px, auto;
-    box-shadow: inset 0 0 120px rgba(0,0,0,.35);
+      linear-gradient(90deg, transparent calc(50% - 26px), #02aab4 calc(50% - 26px), #02aab4 calc(50% - 22px), #ff4800 calc(50% - 22px), #ff4800 calc(50% + 22px), #02aab4 calc(50% + 22px), #02aab4 calc(50% + 26px), transparent calc(50% + 26px)),
+      linear-gradient(0deg, transparent calc(36% - 26px), #02aab4 calc(36% - 26px), #02aab4 calc(36% - 22px), #ff4800 calc(36% - 22px), #ff4800 calc(36% + 22px), #02aab4 calc(36% + 22px), #02aab4 calc(36% + 26px), transparent calc(36% + 26px)),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.022) 0 1px, transparent 1px 14px),
+      radial-gradient(120% 90% at 50% 36%, #2a2a30, #151518);
+    box-shadow: inset 0 0 140px rgba(0,0,0,.5);
   }
-  .bow { position: absolute; left: 50%; top: 36%; width: 180px; margin-left: -90px; margin-top: -78px; filter: drop-shadow(0 8px 14px rgba(0,0,0,.4)); }
-  .bow svg { width: 100%; height: auto; display: block; }
-  .bow .tag { position: absolute; left: 118px; top: 112px; background: #f6f1e6; color: #0a2467; font: 700 11px/1.35 var(--hd); letter-spacing: .04em; text-transform: uppercase; padding: 8px 12px 8px 16px; border-radius: 4px 10px 10px 4px; transform: rotate(9deg); white-space: nowrap; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+  .bow { position: absolute; left: 50%; top: 36%; width: 170px; margin-left: -85px; margin-top: -62px; }
+  .bow svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 8px 14px rgba(0,0,0,.5)); }
+  .bow .tag { position: absolute; left: 112px; top: 112px; background: #f5f5f2; color: #1d1d21; font: 700 11px/1.35 var(--hd); letter-spacing: .06em; text-transform: uppercase; padding: 8px 12px 8px 16px; border-left: 4px solid #02aab4; border-radius: 3px 8px 8px 3px; -webkit-transform: rotate(8deg); transform: rotate(8deg); white-space: nowrap; box-shadow: 0 4px 10px rgba(0,0,0,.4); }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .wp.L { animation: rip-l 1.45s cubic-bezier(.55,0,.75,.2) .45s forwards; transform-origin: 0 30%; }
-    .wp.R { animation: rip-r 1.45s cubic-bezier(.55,0,.75,.2) .5s forwards; transform-origin: 100% 30%; }
-    .bow { animation: bow-off 1s cubic-bezier(.5,-0.4,.7,.4) .25s forwards; }
-    .wrapper { animation: wrap-tug .4s ease-in-out .05s, wrap-gone 0s linear 2s forwards; }
-  }
+  .wp.L { -webkit-animation: rip-l 1.45s cubic-bezier(.55,0,.75,.2) .45s forwards; animation: rip-l 1.45s cubic-bezier(.55,0,.75,.2) .45s forwards; -webkit-transform-origin: 0 30%; transform-origin: 0 30%; }
+  .wp.R { -webkit-animation: rip-r 1.45s cubic-bezier(.55,0,.75,.2) .5s forwards; animation: rip-r 1.45s cubic-bezier(.55,0,.75,.2) .5s forwards; -webkit-transform-origin: 100% 30%; transform-origin: 100% 30%; }
+  .bow { -webkit-animation: bow-off 1s cubic-bezier(.5,-0.4,.7,.4) .25s forwards; animation: bow-off 1s cubic-bezier(.5,-0.4,.7,.4) .25s forwards; }
+
+  /* Phones set to reduce motion still see the paper open, just as a calm slide with no spin or shake.
+     The site-wide reduced-motion rule turns animations off with !important, so these use !important too. */
   @media (prefers-reduced-motion: reduce) {
-    .wrapper { animation: wrap-fade .6s ease .5s forwards; }
+    .wrapper { -webkit-animation: wrap-gone 0s linear 2s forwards !important; animation: wrap-gone 0s linear 2s forwards !important; }
+    .wp.L { -webkit-animation: slide-l 1.3s ease-in .5s forwards !important; animation: slide-l 1.3s ease-in .5s forwards !important; }
+    .wp.R { -webkit-animation: slide-r 1.3s ease-in .5s forwards !important; animation: slide-r 1.3s ease-in .5s forwards !important; }
+    .bow { -webkit-animation: bow-fade .5s ease .3s forwards !important; animation: bow-fade .5s ease .3s forwards !important; }
   }
+
+  @-webkit-keyframes rip-l { 0% { -webkit-transform: none } 12% { -webkit-transform: translate(-2%, .5%) rotate(-1deg) } 100% { -webkit-transform: translate(-115%, 12%) rotate(-16deg) } }
   @keyframes rip-l { 0% { transform: none } 12% { transform: translate(-2%, .5%) rotate(-1deg) } 100% { transform: translate(-115%, 12%) rotate(-16deg) } }
+  @-webkit-keyframes rip-r { 0% { -webkit-transform: none } 12% { -webkit-transform: translate(2%, -.5%) rotate(1deg) } 100% { -webkit-transform: translate(115%, 18%) rotate(14deg) } }
   @keyframes rip-r { 0% { transform: none } 12% { transform: translate(2%, -.5%) rotate(1deg) } 100% { transform: translate(115%, 18%) rotate(14deg) } }
-  @keyframes bow-off { 0% { transform: none } 25% { transform: translateY(14px) scale(1.06) } 100% { transform: translate(30vw, -90vh) rotate(160deg) scale(.7); opacity: .9 } }
+  @-webkit-keyframes slide-l { to { -webkit-transform: translateX(-110%) } }
+  @keyframes slide-l { to { transform: translateX(-110%) } }
+  @-webkit-keyframes slide-r { to { -webkit-transform: translateX(110%) } }
+  @keyframes slide-r { to { transform: translateX(110%) } }
+  @-webkit-keyframes bow-off { 0% { -webkit-transform: none } 25% { -webkit-transform: translateY(14px) scale(1.06) } 100% { -webkit-transform: translate(30vw, -90vh) rotate(160deg) scale(.7) } }
+  @keyframes bow-off { 0% { transform: none } 25% { transform: translateY(14px) scale(1.06) } 100% { transform: translate(30vw, -90vh) rotate(160deg) scale(.7) } }
+  @-webkit-keyframes bow-fade { to { opacity: 0 } }
+  @keyframes bow-fade { to { opacity: 0 } }
+  @-webkit-keyframes wrap-tug { 0%,100% { -webkit-transform: none } 30% { -webkit-transform: translateX(-4px) } 65% { -webkit-transform: translateX(5px) } }
   @keyframes wrap-tug { 0%,100% { transform: none } 30% { transform: translateX(-4px) } 65% { transform: translateX(5px) } }
+  @-webkit-keyframes wrap-gone { to { visibility: hidden } }
   @keyframes wrap-gone { to { visibility: hidden } }
-  @keyframes wrap-fade { to { opacity: 0; visibility: hidden } }
 </style>
