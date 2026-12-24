@@ -1,0 +1,205 @@
+---
+import d from '../../../data/ksu-proposal.json'
+const money = (n: number | string) => n === 'KSU' ? 'By KSU' : n ? `$${n.toLocaleString('en-US')}` : 'Covered'
+const total = (k: 'A' | 'B') => d.options[k].phases.reduce((s, p) => s + Number(p[1]), 0)
+const bars = Array.from({ length: 44 }, (_, i) => 28 + Math.round(Math.abs(Math.sin(i * 1.9) * Math.cos(i * .63)) * 70))
+const keys = ['A', 'B'] as const
+const day = (s: string) => new Date(`${s}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' })
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Where Motion Takes Flight | Digital Peak for Kennesaw State University</title>
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://use.typekit.net/atw5dsu.css">
+<style is:inline>
+:root{--k:#0b0b0d;--ink:#4a5160;--line:#dfe3ea;--gold:#ffc629;--hd:Montserrat,system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font:400 17px/1.55 proxima-nova,'Proxima Nova',system-ui,sans-serif;color:var(--ink);background:#fff}
+.w{max-width:1080px;margin:0 auto;padding:0 24px}a{color:var(--k)}p{margin:0 0 14px;max-width:620px}b{color:var(--k);font-weight:700}
+:focus-visible{outline:3px solid #02aab4;outline-offset:3px}
+.bar{position:sticky;top:0;background:var(--k);z-index:5}.bar .w{display:flex;align-items:center;justify-content:space-between;min-height:62px;gap:24px}.bar img{display:block;width:206px;height:12px}
+nav{display:flex;gap:24px;font-size:16px}nav a{color:#fff;text-decoration:none;padding:10px 0}
+h1,h2,h3{font-family:var(--hd);color:var(--k);margin:0}h1{font-size:clamp(46px,9.6vw,120px);line-height:.95;letter-spacing:-.04em;font-weight:800;color:#fff}
+h2{font-size:clamp(38px,6.2vw,68px);line-height:1;letter-spacing:-.03em;font-weight:800;margin-bottom:20px}h3{font-size:19px;font-weight:700;margin-bottom:4px}
+.hero{background:var(--k);color:#c9ccd4;padding:70px 0 54px;overflow:hidden}.hero p{font-size:21px;margin-top:26px;max-width:600px}.hero b{color:#fff}
+.g{fill:none;stroke:var(--gold);stroke-linecap:round;stroke-linejoin:round}.lw{position:relative;overflow:hidden;margin:26px 0 8px}.lt{position:relative;width:100%;height:clamp(170px,25vw,320px)}.lt svg{display:block;width:100%;height:100%}.lt .g{stroke-width:3.5}.ghost{stroke:#2c2d32;stroke-width:2;fill:none}
+.dot{position:absolute;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,198,41,.35),0 0 34px 10px rgba(255,198,41,.55);opacity:0}.run .dot{opacity:1}.run .lt{width:max(100%,1150px)}
+.pl{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;background:none;border:2px solid #6d7078;border-radius:99px;color:#fff;font:700 15px var(--hd);cursor:pointer}.pl i{width:0;height:0;border:7px solid transparent;border-left:12px solid var(--gold);border-right:0}.pl.on i{width:12px;height:13px;border:0;border-left:4px solid var(--gold);border-right:4px solid var(--gold)}
+@keyframes draw{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+.facts{display:flex;flex-wrap:wrap;gap:16px 56px}.facts div{font-size:16px}.facts b{display:block;font:700 22px/1.3 var(--hd)}
+section{padding:84px 0;border-bottom:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;background:var(--k);color:#fff;border:2px solid var(--k);border-radius:6px;font:700 15px var(--hd);text-decoration:none;cursor:pointer;margin:22px 10px 0 0}.btn.l{background:none;color:var(--k)}.hero .btn{background:var(--gold);border-color:var(--gold);color:var(--k)}.hero .btn.l{background:none;color:#fff;border-color:#6d7078}
+.film{background:var(--k);color:#c9ccd4;border:0}.film h2,.film h3,.film b{color:#fff}
+.tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:0;margin:34px 0 0}.tabs button{background:none;border:0;border-bottom:3px solid #3a3b40;color:#c9ccd4;font:600 15px var(--hd);padding:12px 4px;min-height:48px;text-align:left;cursor:pointer}.tabs button[aria-pressed=true]{color:#fff;border-color:var(--gold)}
+.pan{min-height:430px;padding-top:26px}.pan svg{display:block;width:100%;height:clamp(110px,17vw,200px)}.pan .g{stroke-width:3}.pan.go svg{animation:draw 1.8s ease-out both}.pan .vo{font:800 clamp(28px,4.6vw,50px)/1.1 var(--hd);letter-spacing:-.02em;color:#fff;max-width:900px;margin:20px 0 18px}
+table{width:100%;border-collapse:collapse}td{padding:13px 16px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}td small{display:block;font-size:15px}td.r{text-align:right;padding-right:0;font-weight:700;color:var(--k);white-space:nowrap}
+.sub{margin-top:52px}.sub h3{font-size:26px;letter-spacing:-.01em;margin-bottom:10px}
+.k{display:inline-block;font:700 17px var(--hd);color:#fff;border-bottom:4px solid var(--gold);padding-bottom:6px;margin-bottom:18px}.film .lead{font-size:22px;line-height:1.45;color:#e6e7ea;max-width:760px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:40px 0 0}.three p{margin:0}.film .sub h3{font-size:26px}.film .three h3{font-size:19px;border-top:3px solid var(--gold);padding-top:14px}
+.tline{background:var(--k);border-radius:12px;padding:26px 26px 30px;color:#c9ccd4;touch-action:pan-y;user-select:none}.rul{display:grid;grid-template-columns:repeat(4,1fr);margin-left:44px;font:600 13px var(--hd);color:#b0b3b2;padding-bottom:8px}
+.lanes{position:relative;cursor:ew-resize}.trk{display:grid;grid-template-columns:44px 1fr;align-items:center;margin-bottom:6px}.lab{font:700 13px var(--hd);color:#b0b3b2}.lane{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.clip{height:54px;display:flex;align-items:center;padding:0 14px;border:0;border-radius:5px;background:#2c2d32;color:#c9ccd4;font:700 15px var(--hd);text-align:left;cursor:pointer;min-width:0}.clip[aria-pressed=true]{background:var(--gold);color:var(--k)}.clip.s{height:36px;background:#b0b3b2;color:var(--k);font-size:14px;cursor:inherit}
+.sm{display:none}.aud{display:flex;align-items:center;gap:3px;height:52px}.aud i{flex:1;background:#5b5d63;border-radius:2px;height:var(--h)}.aud i.on{background:var(--gold)}.head{position:absolute;top:-6px;bottom:-4px;width:3px;background:#fff;left:calc(44px + (100% - 44px)*var(--p,.012));pointer-events:none}.head::before{content:"";position:absolute;top:-4px;left:-6px;width:15px;height:12px;background:#fff;border-radius:3px}
+.stp{display:grid;grid-template-columns:150px 1fr;gap:26px;margin-top:26px;min-height:124px}.stp .n{font:800 92px/1 var(--hd);letter-spacing:-.04em;color:var(--gold)}.stp h3{color:#fff;font-size:30px;letter-spacing:-.01em}.stp p{font-size:19px;margin:6px 0 0}.stp b{color:#b0b3b2;font-weight:600}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:64px;margin-top:18px;padding:0 24px;background:var(--gold);color:var(--k);border:0;border-radius:8px;font:800 19px var(--hd);cursor:pointer;text-align:left}.tog::after{content:"+";font-size:34px;line-height:1}.tog[aria-expanded=true]::after{content:"\2212"}
+.ph td{font:800 24px/1.25 var(--hd);color:var(--k);letter-spacing:-.01em;padding:17px 0}.ph td:last-child{text-align:right}.grp td{font:700 16px var(--hd);color:var(--k);padding-top:26px;border-bottom:2px solid var(--k)}
+.pw{position:relative;display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer;margin-bottom:14px}.work .pw img{margin:0;opacity:.86}.pw:hover img{opacity:1}.pw span{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--gold);display:grid;place-items:center}.pw span::after{content:"";border:15px solid transparent;border-left:25px solid var(--k);border-right:0;margin-left:7px}
+dialog{border:0;padding:0;background:#000;width:min(1100px,94vw);max-width:none}dialog::backdrop{background:rgba(0,0,0,.86)}dialog iframe{display:block;width:100%;aspect-ratio:16/9;border:0}dialog div{display:flex;justify-content:space-between;align-items:center;padding:8px 14px}dialog a,dialog button{color:#fff;font:700 15px var(--hd);background:none;border:0;min-height:44px;cursor:pointer;display:inline-flex;align-items:center}
+.ready{background:var(--gold);color:var(--k);border:0}.ready p{font-size:20px;max-width:700px}
+.seg{display:inline-flex;border:2px solid var(--k);border-radius:6px;overflow:hidden;margin:8px 0 30px}.seg button{font:700 16px var(--hd);border:0;background:#fff;color:var(--k);padding:13px 24px;min-height:48px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--k);color:#fff}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:start}.sum{position:sticky;top:90px}.sum output{display:block;font:800 clamp(54px,7vw,80px)/1 var(--hd);letter-spacing:-.04em;color:var(--k);margin:4px 0 16px}.sum ul{padding-left:19px;margin:12px 0 0}.sum li{margin-bottom:4px}
+.add label{display:grid;grid-template-columns:24px 1fr auto;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}.add input{width:20px;height:20px;accent-color:var(--k);margin:3px 0 0}.add small{display:block;font-size:15px}
+.tl .shoot td{background:var(--gold);color:var(--k)}.tl .shoot td:first-child{padding-left:12px}.tl td:first-child{width:150px;white-space:nowrap}
+.bios{display:grid;grid-template-columns:1fr 1fr;gap:44px}.bios img{width:170px;height:200px;object-fit:cover;object-position:top;display:block;margin-bottom:16px}.role{color:#017f88;font-weight:700;margin-bottom:6px}
+.work{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 28px}.work a{text-decoration:none;color:var(--ink)}.work img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:14px}
+.q label{display:block;padding:20px 0 0;max-width:760px}.q label b{display:block;font:700 19px/1.35 var(--hd)}.q label span{display:block;margin:2px 0 10px}.q textarea{width:100%;min-height:60px;font:400 17px proxima-nova,system-ui,sans-serif;padding:11px 13px;border:1px solid #8d97a9;border-radius:6px;resize:vertical}
+footer{background:var(--k);color:#c9ccd4;padding:72px 0}footer h2{color:#fff}footer a{color:#fff}
+@media(max-width:800px){.three{grid-template-columns:1fr;gap:24px}.tline{padding:18px 14px 22px}.rul{margin-left:28px;font-size:11px}.trk{grid-template-columns:28px 1fr}.lg{display:none}.sm{display:inline}.clip{padding:0 9px;font-size:14px;line-height:1.15;height:50px}.clip.s{font-size:12px;padding:0 9px}.aud{gap:2px}.aud i:nth-child(even){display:none}.head{left:calc(28px + (100% - 28px)*var(--p,.012))}.stp{grid-template-columns:74px 1fr;gap:14px;min-height:190px}.stp .n{font-size:60px}.stp h3{font-size:24px}.stp p{font-size:17px}.ph td{font-size:20px}nav{display:none}.hero{padding:48px 0 44px}section{padding:58px 0}.cols,.bios,.work{grid-template-columns:1fr;gap:34px}.sum{position:static;order:-1}.tabs{grid-template-columns:repeat(4,1fr)}.tabs button{font-size:14px}.pan{min-height:470px}.stk tr{display:block;padding:13px 0;border-bottom:1px solid var(--line)}.stk td{display:block;border:0;padding:0}.tl td:first-child{width:auto}.tl .shoot{background:var(--gold);padding:13px 12px}.tl .shoot td:first-child{padding-left:0}.seg{display:flex}.seg button{flex:1;padding:13px 6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="w"><a href="/" aria-label="Digital Peak home"><img src="/assets/logo-white.png" alt="Digital Peak" width="206" height="12"></a><nav aria-label="Sections"><a href="#film">Film</a><a href="#locations">Locations</a><a href="#budget">Budget</a><a href="#schedule">Schedule</a><a href="#questions">Questions</a></nav></div></div>
+<main>
+<div class="hero"><div class="w"><h1>Where Motion<br>Takes Flight</h1></div>
+<div class="lw" id="lw"><div class="lt"><svg viewBox="0 0 2400 200" preserveAspectRatio="none" aria-hidden="true"><path class="ghost" vector-effect="non-scaling-stroke" d={d.long} /><path class="g" id="lp" vector-effect="non-scaling-stroke" d={d.long} /></svg><div class="dot"></div></div></div>
+<div class="w"><button class="pl" type="button" id="pl"><i></i><span>Play the line</span></button><p>A film campaign for the labs where Kennesaw State studies how people move. One gold line carries it, from a footstep to takeoff.</p>
+<div class="facts"><div><b>Thu, January 28</b>Filming</div><div><b>Fri, February 26</b>Final delivery</div><div><b>{money(total('A'))} or {money(total('B'))}</b>Two options</div></div>
+<a class="btn" href="/quote/ksu-7m3q/digital-peak-ksu-proposal.pdf">Proposal PDF</a><a class="btn l" href="/quote/ksu-7m3q/digital-peak-ksu-shoot-overview.pdf">Shoot overview</a></div></div>
+
+<section class="film" id="film"><div class="w"><div class="k">Concept #1</div><h2>Follow the line</h2>
+<p class="lead">A runner's foot hits the grass and a gold line starts. It never lets go. It becomes her breath on the treadmill, the pause before a muscle fires, a heartbeat in a quiet room. Every cut lands where the line changes, so four locations feel like one unbroken move.</p>
+<div class="three">{d.moments.map(m => <div><h3>{m[0]}</h3><p>{m[1]}</p></div>)}</div>
+<div class="sub"><h3>Watch it scene by scene</h3></div>
+<div class="tabs" role="group" aria-label="Choose a scene">{d.script.map((s, i) => <button type="button" data-s={i} aria-pressed={i === 0 ? 'true' : 'false'}>{s[4]}</button>)}</div>
+<div class="pan" id="pan" aria-live="polite">{d.script.map((s, i) => <div data-p={i} hidden={i !== 0}><svg viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true">{d.signals[i].map(p => <path d={p} vector-effect="non-scaling-stroke" class="g" />)}</svg><p class="vo">{s[3]}</p><p><b>{s[1]}, {s[0]}.</b> {s[2]}</p></div>)}</div>
+<div class="sub"><h3>What it does for you</h3></div><div class="three" style="margin-top:20px">{d.outcomes.map(m => <div><h3>{m[0]}</h3><p>{m[1]}</p></div>)}</div>
+<p style="margin-top:36px">The line is a graphic, never presented as real test data. The KSU logo stays exactly as KSU draws it.</p></div></section>
+
+<section><div class="w"><h2>Vertical shorts</h2><table class="stk"><tbody>{d.shorts.map(s => <tr><td><b>{s[0]}</b></td><td>{s[1]}, {s[2]}</td><td>{s[3]}</td><td>Option {s[4]}</td></tr>)}</tbody></table></div></section>
+
+<section id="locations"><div class="w"><h2>Four locations</h2><table class="stk"><tbody>{d.locations.map(l => <tr><td><b>{l[0]}</b></td><td>{l[1]}</td><td>Option {l[3]}</td></tr>)}</tbody></table>
+<div class="sub"><h3>Two backups</h3><table class="stk"><tbody>{d.backups.map(l => <tr><td><b>{l[0]}</b></td><td>{l[1]}</td></tr>)}</tbody></table></div></div></section>
+
+<section class="ready"><div class="w"><h2>Light on our feet</h2><p>We travel light: 2 to 3 lights, one golf cart and two rolling carts. We load in at 7 AM and roll at 8. While one of us films, the other sets the next room. We just need the rooms cleared the day before.</p></div></section>
+
+<section id="budget"><div class="w"><h2>Budget</h2>
+<div class="seg" role="group" aria-label="Choose an option">{keys.map(k => <button type="button" data-o={k} aria-pressed={k === 'A' ? 'true' : 'false'}>{d.options[k].name}: {d.options[k].title}</button>)}</div>
+<div class="cols"><div>
+{keys.map(k => <div data-opt={k} hidden={k !== 'A'}><table><tbody>{d.options[k].phases.map(p => <tr class="ph"><td>{p[0]}</td><td>{money(p[1] as number)}</td></tr>)}</tbody></table>
+<button class="tog" type="button" aria-expanded="false" aria-controls={`li${k}`}>See every line item</button>
+<div id={`li${k}`} hidden><table><tbody>{d.options[k].phases.map(p => <Fragment><tr class="grp"><td colspan="2">{p[0]}</td></tr>{d.options[k].lines.filter(l => l[3] === p[0]).map(l => <tr><td><b>{l[0]}</b><small>{l[1]}</small></td><td class="r">{money(l[2])}</td></tr>)}</Fragment>)}</tbody></table></div></div>)}
+<div class="sub"><h3>Not in either total</h3><table><tbody>{d.outside.map(l => <tr><td><b>{l[0]}</b><small>{l[1]}</small></td><td class="r">about {money(Number(l[2]))}</td></tr>)}</tbody></table></div>
+<div class="sub add"><h3>Add-ons</h3>{d.addons.map(a => <label data-only={a[3]} hidden={a[3] === 'B'}><input type="checkbox" value={a[2]} data-n={a[0]}><span><b>{a[0]}</b><small>{a[1]}</small></span><b>{money(Number(a[2]))}</b></label>)}</div>
+</div><div class="sum"><h3 id="on">Option A: Full</h3><output id="tot">{money(total('A'))}</output>
+{keys.map(k => <div data-opt={k} hidden={k !== 'A'}><b>{d.options[k].shoot}.</b> {d.options[k].summary}<ul>{d.options[k].deliverables.map(x => <li>{x}</li>)}</ul></div>)}</div></div></div></section>
+
+<section id="schedule"><div class="w"><h2>Kickoff to final cut in six weeks</h2>
+<div class="tline" id="tline" data-steps={JSON.stringify(d.steps)}><div class="rul" aria-hidden="true"><span>Jan 19</span><span>Jan 21</span><span>Jan 28</span><span>Feb 26</span></div>
+<div class="lanes"><div class="trk"><span class="lab" aria-hidden="true">V1</span><div class="lane">{d.steps.map((s, i) => <button type="button" class="clip" data-c={i} aria-pressed={i === 0 ? 'true' : 'false'}><span class="lg">{s.t}</span><span class="sm">{['Kickoff', 'Prep', 'Shoot', 'Post'][i]}</span></button>)}</div></div>
+<div class="trk" aria-hidden="true"><span class="lab">V2</span><div class="lane"><span class="clip s">Call</span><span class="clip s">Script</span><span class="clip s"><span class="lg">4 locations</span><span class="sm">4 sets</span></span><span class="clip s"><span class="lg">Two rounds</span><span class="sm">Edits</span></span></div></div>
+<div class="trk" aria-hidden="true"><span class="lab">A1</span><div class="aud">{bars.map(b => <i style={`--h:${b}%`}></i>)}</div></div><div class="head"></div></div>
+<div class="stp" aria-live="polite"><div class="n">{d.steps[0].n}</div><div><b>{d.steps[0].w}</b><h3>{d.steps[0].t}</h3><p>{d.steps[0].d}</p></div></div></div>
+<button class="tog" type="button" aria-expanded="false" aria-controls="full">See the full schedule</button>
+<div id="full" hidden><table class="tl stk"><tbody>{d.timeline.map(t => <tr class={t[1] === 'Shoot day' ? 'shoot' : ''}><td><b>{day(t[0])}</b></td><td><b>{t[1]}</b>{t[3] && <small>{t[3]}</small>}</td><td>{t[2]}</td></tr>)}</tbody></table></div></div></section>
+
+<section><div class="w"><h2>Your crew</h2><div class="bios">{d.bios.map(b => <div><img src={`${b[3]}.webp`} alt={b[0]} width="170" height="200" loading="lazy"><h3>{b[0] === 'George Alexander' ? <a href="https://www.thesunniside.com/">{b[0]}</a> : b[0]}</h3><p class="role">{b[1]}</p><p>{b[2]}</p></div>)}</div></div></section>
+
+<section><div class="w"><h2>Related work</h2><div class="work">{d.work.map(w => <div><button class="pw" type="button" data-v={w[5]} data-t={w[0]} aria-label={`Play ${w[0]}`}><img src={w[3]} alt="" width="640" height="360" loading="lazy"><span></span></button><h3>{w[0]}</h3><p>{w[1]} <a href={w[2]} style="text-decoration:underline">Case study</a></p></div>)}</div></div></section>
+
+<section id="questions"><div class="w"><h2>Questions</h2><p>Answer what you can. The button opens an email to Landon, and nothing goes out until you send it.</p>
+<form class="q">{d.questions.map(q => <label><b>{q[0]}</b><span>{q[1]}</span><textarea data-q={q[0]}></textarea></label>)}
+<button class="btn" type="submit">Email my answers</button><button class="btn l" type="button" id="copy">Copy my answers</button><p role="status" id="st" style="margin-top:14px"></p></form></div></section>
+
+<section><div class="w"><h2>Terms</h2>{d.terms.map(t => <p style="max-width:760px"><b>{t[0]}.</b> {t[1]}</p>)}</div></section>
+</main>
+<dialog id="dlg" aria-label="Film"><div><a id="dv" target="_blank" rel="noopener">Open on Vimeo</a><button type="button" id="dx">Close</button></div></dialog>
+<footer><div class="w"><h2>Let's talk.</h2><p>Landon Jones<br><a href="mailto:landon@digitalpeakproductions.com">landon@digitalpeakproductions.com</a><br><a href="tel:+13057673465">(305) 767-3465</a></p></div></footer>
+<script is:inline define:vars={{ ys: d.longY, totals: { A: total('A'), B: total('B') }, names: { A: 'Option A: Full', B: 'Option B: Core' } }}>
+const $ = s => [...document.querySelectorAll(s)]; let opt = 'A';
+const picked = () => $('.add label:not([hidden]) input:checked');
+const sum = () => totals[opt] + picked().reduce((n, i) => n + Number(i.value), 0);
+const usd = n => '$' + n.toLocaleString('en-US');
+function draw() {
+  $('[data-o]').forEach(b => b.setAttribute('aria-pressed', b.dataset.o === opt));
+  $('[data-opt]').forEach(e => e.hidden = e.dataset.opt !== opt);
+  $('[data-only]').forEach(e => e.hidden = !!e.dataset.only && e.dataset.only !== opt);
+  document.getElementById('on').textContent = names[opt];
+  document.getElementById('tot').textContent = usd(sum());
+}
+$('[data-o]').forEach(b => b.onclick = () => { opt = b.dataset.o; draw(); });
+$('.add input').forEach(i => i.onchange = draw);
+const id = x => document.getElementById(x), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* the line: draws itself while the view follows it. Play works even with Reduce Motion on. */
+(() => {
+  const lw = id('lw'), lt = lw.firstElementChild, path = id('lp'), dot = lt.querySelector('.dot'), pl = id('pl');
+  let p = 0, last = 0, raf = 0;
+  const paint = () => {
+    const w = lt.offsetWidth, q = Math.min(p, 1), f = q * (ys.length - 1), a = Math.floor(f), y = ys[a] + ((ys[a + 1] ?? ys[a]) - ys[a]) * (f - a);
+    path.style.clipPath = `inset(-20% ${(1 - q) * 100}% -20% 0)`;
+    dot.style.transform = `translate(${q * w}px,${y / 200 * lt.offsetHeight}px)`;
+    lt.style.transform = `translateX(${-Math.max(0, Math.min(w - lw.offsetWidth, q * w - lw.offsetWidth * .62))}px)`;
+  };
+  const tick = t => { const dt = Math.min(t - (last || t), 80); last = t; p += dt / 9000; if (p > 1.16) p = 0; paint(); raf = requestAnimationFrame(tick); };
+  const play = on => {
+    cancelAnimationFrame(raf); raf = 0; last = 0; lw.classList.toggle('run', on); pl.classList.toggle('on', on); pl.lastElementChild.textContent = on ? 'Pause the line' : 'Play the line';
+    if (on) raf = requestAnimationFrame(tick); else { path.style.clipPath = ''; lt.style.transform = ''; }
+  };
+  pl.onclick = () => { if (!raf) p = 0; play(!raf); };
+  if (!calm) play(true);
+})();
+const pan = id('pan'); if (!calm) pan.classList.add('go');
+$('[data-s]').forEach(b => b.onclick = () => {
+  pan.classList.add('go');
+  $('[data-s]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('[data-p]').forEach(p => p.hidden = p.dataset.p !== b.dataset.s);
+});
+$('.tog').forEach(b => b.onclick = () => {
+  const box = id(b.getAttribute('aria-controls')), open = box.hidden; box.hidden = !open; b.setAttribute('aria-expanded', open);
+  b.textContent = b.textContent.replace(open ? 'See' : 'Hide', open ? 'Hide' : 'See');
+});
+/* timeline: tap a clip or drag across it */
+(() => {
+  const tl = id('tline'), steps = JSON.parse(tl.dataset.steps), lanes = tl.querySelector('.lanes'), bars = [...tl.querySelectorAll('.aud i')], n = tl.querySelector('.n'), box = tl.querySelector('.stp').lastElementChild;
+  let cur = 0, down = false;
+  const set = p => {
+    p = Math.max(0, Math.min(.995, p)); lanes.style.setProperty('--p', p); bars.forEach((b, i) => b.classList.toggle('on', i / bars.length <= p));
+    const i = Math.floor(p * 4); if (i === cur) return; cur = i;
+    tl.querySelectorAll('[data-c]').forEach((c, k) => c.setAttribute('aria-pressed', k === i));
+    n.textContent = steps[i].n; box.children[0].textContent = steps[i].w; box.children[1].textContent = steps[i].t; box.children[2].textContent = steps[i].d;
+  };
+  const at = e => { const r = lanes.getBoundingClientRect(), o = r.width < 600 ? 28 : 44; set((e.clientX - r.left - o) / (r.width - o)); };
+  lanes.onpointerdown = e => { down = true; at(e); }; addEventListener('pointerup', () => down = false); addEventListener('pointercancel', () => down = false);
+  lanes.onpointermove = e => { if (down || e.pointerType === 'mouse') at(e); };
+  tl.querySelectorAll('[data-c]').forEach((c, i) => c.onclick = e => { if (!e.detail) set(i / 4 + .012); });
+  set(.012);
+})();
+/* films */
+(() => {
+  const dlg = id('dlg');
+  $('.pw').forEach(b => b.onclick = () => {
+    dlg.querySelector('iframe')?.remove(); const f = document.createElement('iframe');
+    f.src = `https://player.vimeo.com/video/${b.dataset.v}?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=ffc629`; f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = b.dataset.t;
+    dlg.prepend(f); id('dv').href = 'https://vimeo.com/' + b.dataset.v; dlg.showModal();
+  });
+  id('dx').onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+  dlg.onclose = () => dlg.querySelector('iframe')?.remove();
+})();
+function answers() {
+  const a = $('textarea').filter(t => t.value.trim()).map(t => t.dataset.q + '\n' + t.value.trim());
+  const extra = picked().map(i => i.dataset.n);
+  return ['Leaning toward: ' + names[opt] + ', ' + usd(sum()) + (extra.length ? ' with ' + extra.join(', ') : ''), ...a].join('\n\n');
+}
+const st = document.getElementById('st');
+document.querySelector('.q').onsubmit = e => { e.preventDefault(); location.href = 'mailto:landon@digitalpeakproductions.com?subject=' + encodeURIComponent('KSU video project: answers') + '&body=' + encodeURIComponent(answers()); };
+document.getElementById('copy').onclick = async () => { try { await navigator.clipboard.writeText(answers()); st.textContent = 'Copied. Paste it into an email to landon@digitalpeakproductions.com.'; } catch { st.textContent = 'Copying was blocked by your browser. Use the email button instead.'; } };
+draw();
+</script>
+</body>
+</html>
