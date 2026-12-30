@@ -41,7 +41,7 @@ section{padding:84px 0;border-bottom:1px solid var(--line)}
 table{width:100%;border-collapse:collapse}td{padding:13px 16px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}td small{display:block;font-size:15px}td.r{text-align:right;padding-right:0;font-weight:700;color:var(--k);white-space:nowrap}
 .sub{margin-top:52px}.sub h3{font-size:26px;letter-spacing:-.01em;margin-bottom:10px}
 .k{display:inline-block;font:700 17px var(--hd);color:#fff;border-bottom:4px solid var(--gold);padding-bottom:6px;margin-bottom:18px}.film .lead{font-size:22px;line-height:1.45;color:#e6e7ea;max-width:760px}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:40px 0 0}.three p{margin:0}.film .sub h3{font-size:26px}.film .three h3{font-size:19px;border-top:3px solid var(--gold);padding-top:14px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:40px 0 0}.three p{margin:0}.film h2{font-size:clamp(30px,4vw,44px)}.four{grid-template-columns:repeat(4,1fr);gap:26px}.film .sub h3{font-size:26px}.film .three h3{font-size:19px;border-top:3px solid var(--gold);padding-top:14px}
 .tline{background:var(--k);border-radius:12px;padding:26px 26px 30px;color:#c9ccd4;touch-action:pan-y;user-select:none}.rul{display:grid;grid-template-columns:repeat(4,1fr);margin-left:44px;font:600 13px var(--hd);color:#b0b3b2;padding-bottom:8px}
 .lanes{position:relative;cursor:ew-resize}.trk{display:grid;grid-template-columns:44px 1fr;align-items:center;margin-bottom:6px}.lab{font:700 13px var(--hd);color:#b0b3b2}.lane{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .clip{height:54px;display:flex;align-items:center;padding:0 14px;border:0;border-radius:5px;background:#2c2d32;color:#c9ccd4;font:700 15px var(--hd);text-align:left;cursor:pointer;min-width:0}.clip[aria-pressed=true]{background:var(--gold);color:var(--k)}.clip.s{height:36px;background:#b0b3b2;color:var(--k);font-size:14px;cursor:inherit}
@@ -60,27 +60,36 @@ dialog{border:0;padding:0;background:#000;width:min(1100px,94vw);max-width:none}
 .work{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 28px}.work a{text-decoration:none;color:var(--ink)}.work img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:14px}
 .q label{display:block;padding:20px 0 0;max-width:760px}.q label b{display:block;font:700 19px/1.35 var(--hd)}.q label span{display:block;margin:2px 0 10px}.q textarea{width:100%;min-height:60px;font:400 17px proxima-nova,system-ui,sans-serif;padding:11px 13px;border:1px solid #8d97a9;border-radius:6px;resize:vertical}
 footer{background:var(--k);color:#c9ccd4;padding:72px 0}footer h2{color:#fff}footer a{color:#fff}
-@media(max-width:800px){.three{grid-template-columns:1fr;gap:24px}.tline{padding:18px 14px 22px}.rul{margin-left:28px;font-size:11px}.trk{grid-template-columns:28px 1fr}.lg{display:none}.sm{display:inline}.clip{padding:0 9px;font-size:14px;line-height:1.15;height:50px}.clip.s{font-size:12px;padding:0 9px}.aud{gap:2px}.aud i:nth-child(even){display:none}.head{left:calc(28px + (100% - 28px)*var(--p,.012))}.stp{grid-template-columns:74px 1fr;gap:14px;min-height:190px}.stp .n{font-size:60px}.stp h3{font-size:24px}.stp p{font-size:17px}.ph td{font-size:20px}nav{display:none}.hero{padding:48px 0 44px}section{padding:58px 0}.cols,.bios,.work{grid-template-columns:1fr;gap:34px}.sum{position:static;order:-1}.tabs{grid-template-columns:repeat(4,1fr)}.tabs button{font-size:14px}.pan{min-height:470px}.stk tr{display:block;padding:13px 0;border-bottom:1px solid var(--line)}.stk td{display:block;border:0;padding:0}.tl td:first-child{width:auto}.tl .shoot{background:var(--gold);padding:13px 12px}.tl .shoot td:first-child{padding-left:0}.seg{display:flex}.seg button{flex:1;padding:13px 6px}}
+@media(max-width:800px){.three,.four{grid-template-columns:1fr;gap:24px}.tline{padding:18px 14px 22px}.rul{margin-left:28px;font-size:11px}.trk{grid-template-columns:28px 1fr}.lg{display:none}.sm{display:inline}.clip{padding:0 9px;font-size:14px;line-height:1.15;height:50px}.clip.s{font-size:12px;padding:0 9px}.aud{gap:2px}.aud i:nth-child(even){display:none}.head{left:calc(28px + (100% - 28px)*var(--p,.012))}.stp{grid-template-columns:74px 1fr;gap:14px;min-height:190px}.stp .n{font-size:60px}.stp h3{font-size:24px}.stp p{font-size:17px}.ph td{font-size:20px}nav{display:none}.hero{padding:48px 0 44px}section{padding:58px 0}.cols,.bios,.work{grid-template-columns:1fr;gap:34px}.sum{position:static;order:-1}.tabs{grid-template-columns:repeat(4,1fr)}.tabs button{font-size:14px}.pan{min-height:470px}.stk tr{display:block;padding:13px 0;border-bottom:1px solid var(--line)}.stk td{display:block;border:0;padding:0}.tl td:first-child{width:auto}.tl .shoot{background:var(--gold);padding:13px 12px}.tl .shoot td:first-child{padding-left:0}.seg{display:flex}.seg button{flex:1;padding:13px 6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="bar"><div class="w"><a href="/" aria-label="Digital Peak home"><img src="/assets/logo-white.png" alt="Digital Peak" width="206" height="12"></a><nav aria-label="Sections"><a href="#film">Film</a><a href="#locations">Locations</a><a href="#budget">Budget</a><a href="#schedule">Schedule</a><a href="#questions">Questions</a></nav></div></div>
+<div class="bar"><div class="w"><a href="/" aria-label="Digital Peak home"><img src="/assets/logo-white.png" alt="Digital Peak" width="206" height="12"></a><nav aria-label="Sections"><a href="#film">Film</a><a href="#schedule">Schedule</a><a href="#locations">Locations</a><a href="#budget">Budget</a><a href="#questions">Questions</a></nav></div></div>
 <main>
 <div class="hero"><div class="w"><h1>Where Motion<br>Takes Flight</h1></div>
 <div class="lw" id="lw"><div class="lt"><svg viewBox="0 0 2400 200" preserveAspectRatio="none" aria-hidden="true"><path class="ghost" vector-effect="non-scaling-stroke" d={d.long} /><path class="g" id="lp" vector-effect="non-scaling-stroke" d={d.long} /></svg><div class="dot"></div></div></div>
-<div class="w"><button class="pl" type="button" id="pl"><i></i><span>Play the line</span></button><p>A film campaign for the labs where Kennesaw State studies how people move. One gold line carries it, from a footstep to takeoff.</p>
+<div class="w"><button class="pl" type="button" id="pl"><i></i><span>Play the line</span></button><p>{d.tag}</p>
 <div class="facts"><div><b>Thu, January 28</b>Filming</div><div><b>Fri, February 26</b>Final delivery</div><div><b>{money(total('A'))} or {money(total('B'))}</b>Two options</div></div>
 <a class="btn" href="/quote/ksu-7m3q/digital-peak-ksu-proposal.pdf">Proposal PDF</a><a class="btn l" href="/quote/ksu-7m3q/digital-peak-ksu-shoot-overview.pdf">Shoot overview</a></div></div>
 
 <section class="film" id="film"><div class="w"><div class="k">Concept #1</div><h2>Follow the line</h2>
-<p class="lead">A runner's foot hits the grass and a gold line starts. It never lets go. It becomes her breath on the treadmill, the pause before a muscle fires, a heartbeat in a quiet room. Every cut lands where the line changes, so four locations feel like one unbroken move.</p>
-<div class="three">{d.moments.map(m => <div><h3>{m[0]}</h3><p>{m[1]}</p></div>)}</div>
+<p class="lead">{d.goal}</p>
+<div class="three four">{d.moments.map(m => <div><h3>{m[0]}</h3><p>{m[1]}</p></div>)}</div>
 <div class="sub"><h3>Watch it scene by scene</h3></div>
 <div class="tabs" role="group" aria-label="Choose a scene">{d.script.map((s, i) => <button type="button" data-s={i} aria-pressed={i === 0 ? 'true' : 'false'}>{s[4]}</button>)}</div>
 <div class="pan" id="pan" aria-live="polite">{d.script.map((s, i) => <div data-p={i} hidden={i !== 0}><svg viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true">{d.signals[i].map(p => <path d={p} vector-effect="non-scaling-stroke" class="g" />)}</svg><p class="vo">{s[3]}</p><p><b>{s[1]}, {s[0]}.</b> {s[2]}</p></div>)}</div>
 <div class="sub"><h3>What it does for you</h3></div><div class="three" style="margin-top:20px">{d.outcomes.map(m => <div><h3>{m[0]}</h3><p>{m[1]}</p></div>)}</div>
 <p style="margin-top:36px">The line is a graphic, never presented as real test data. The KSU logo stays exactly as KSU draws it.</p></div></section>
+
+<section id="schedule"><div class="w"><h2>Kickoff to final cut in six weeks</h2>
+<div class="tline" id="tline" data-steps={JSON.stringify(d.steps)}><div class="rul" aria-hidden="true"><span>Jan 19</span><span>Jan 21</span><span>Jan 28</span><span>Feb 26</span></div>
+<div class="lanes"><div class="trk"><span class="lab" aria-hidden="true">V1</span><div class="lane">{d.steps.map((s, i) => <button type="button" class="clip" data-c={i} aria-pressed={i === 0 ? 'true' : 'false'}><span class="lg">{s.t}</span><span class="sm">{['Kickoff', 'Prep', 'Shoot', 'Post'][i]}</span></button>)}</div></div>
+<div class="trk" aria-hidden="true"><span class="lab">V2</span><div class="lane"><span class="clip s">Call</span><span class="clip s">Script</span><span class="clip s"><span class="lg">4 locations</span><span class="sm">4 sets</span></span><span class="clip s"><span class="lg">Two rounds</span><span class="sm">Edits</span></span></div></div>
+<div class="trk" aria-hidden="true"><span class="lab">A1</span><div class="aud">{bars.map(b => <i style={`--h:${b}%`}></i>)}</div></div><div class="head"></div></div>
+<div class="stp" aria-live="polite"><div class="n">{d.steps[0].n}</div><div><b>{d.steps[0].w}</b><h3>{d.steps[0].t}</h3><p>{d.steps[0].d}</p></div></div></div>
+<button class="tog" type="button" aria-expanded="false" aria-controls="full">See the full schedule</button>
+<div id="full" hidden><table class="tl stk"><tbody>{d.timeline.map(t => <tr class={t[1] === 'Shoot day' ? 'shoot' : ''}><td><b>{day(t[0])}</b></td><td><b>{t[1]}</b>{t[3] && <small>{t[3]}</small>}</td><td>{t[2]}</td></tr>)}</tbody></table></div></div></section>
 
 <section><div class="w"><h2>Vertical shorts</h2><table class="stk"><tbody>{d.shorts.map(s => <tr><td><b>{s[0]}</b></td><td>{s[1]}, {s[2]}</td><td>{s[3]}</td><td>Option {s[4]}</td></tr>)}</tbody></table></div></section>
 
@@ -99,15 +108,6 @@ footer{background:var(--k);color:#c9ccd4;padding:72px 0}footer h2{color:#fff}foo
 <div class="sub add"><h3>Add-ons</h3>{d.addons.map(a => <label data-only={a[3]} hidden={a[3] === 'B'}><input type="checkbox" value={a[2]} data-n={a[0]}><span><b>{a[0]}</b><small>{a[1]}</small></span><b>{money(Number(a[2]))}</b></label>)}</div>
 </div><div class="sum"><h3 id="on">Option A: Full</h3><output id="tot">{money(total('A'))}</output>
 {keys.map(k => <div data-opt={k} hidden={k !== 'A'}><b>{d.options[k].shoot}.</b> {d.options[k].summary}<ul>{d.options[k].deliverables.map(x => <li>{x}</li>)}</ul></div>)}</div></div></div></section>
-
-<section id="schedule"><div class="w"><h2>Kickoff to final cut in six weeks</h2>
-<div class="tline" id="tline" data-steps={JSON.stringify(d.steps)}><div class="rul" aria-hidden="true"><span>Jan 19</span><span>Jan 21</span><span>Jan 28</span><span>Feb 26</span></div>
-<div class="lanes"><div class="trk"><span class="lab" aria-hidden="true">V1</span><div class="lane">{d.steps.map((s, i) => <button type="button" class="clip" data-c={i} aria-pressed={i === 0 ? 'true' : 'false'}><span class="lg">{s.t}</span><span class="sm">{['Kickoff', 'Prep', 'Shoot', 'Post'][i]}</span></button>)}</div></div>
-<div class="trk" aria-hidden="true"><span class="lab">V2</span><div class="lane"><span class="clip s">Call</span><span class="clip s">Script</span><span class="clip s"><span class="lg">4 locations</span><span class="sm">4 sets</span></span><span class="clip s"><span class="lg">Two rounds</span><span class="sm">Edits</span></span></div></div>
-<div class="trk" aria-hidden="true"><span class="lab">A1</span><div class="aud">{bars.map(b => <i style={`--h:${b}%`}></i>)}</div></div><div class="head"></div></div>
-<div class="stp" aria-live="polite"><div class="n">{d.steps[0].n}</div><div><b>{d.steps[0].w}</b><h3>{d.steps[0].t}</h3><p>{d.steps[0].d}</p></div></div></div>
-<button class="tog" type="button" aria-expanded="false" aria-controls="full">See the full schedule</button>
-<div id="full" hidden><table class="tl stk"><tbody>{d.timeline.map(t => <tr class={t[1] === 'Shoot day' ? 'shoot' : ''}><td><b>{day(t[0])}</b></td><td><b>{t[1]}</b>{t[3] && <small>{t[3]}</small>}</td><td>{t[2]}</td></tr>)}</tbody></table></div></div></section>
 
 <section><div class="w"><h2>Your crew</h2><div class="bios">{d.bios.map(b => <div><img src={`${b[3]}.webp`} alt={b[0]} width="170" height="200" loading="lazy"><h3>{b[0] === 'George Alexander' ? <a href="https://www.thesunniside.com/">{b[0]}</a> : b[0]}</h3><p class="role">{b[1]}</p><p>{b[2]}</p></div>)}</div></div></section>
 
